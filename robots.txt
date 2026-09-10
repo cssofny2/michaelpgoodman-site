@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://michaelpgoodman.com/sitemap.xml
