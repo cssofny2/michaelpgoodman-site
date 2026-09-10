@@ -13,11 +13,26 @@ Professional personal website for Michael P. Goodman, Rochester, NY.
 7. In the Pages project, open **Custom domains → Set up a domain** and add `michaelpgoodman.com`.
 8. Set the apex domain as canonical and redirect `www` to the apex if desired.
 
+## Site structure
+
+```
+index.html                          Single-page site: hero, capabilities, projects,
+                                     engagement process, about, résumé, contact
+assets/site.css                     Design system (light + dark themes, responsive)
+assets/michael-p-goodman-resume.pdf One-page résumé, linked from the site
+assets/img/hero-bg.webp             Hero background illustration
+assets/img/project-*.webp           Project section illustrations
+assets/img/og-image.jpg             Social share preview image
+assets/img/mark.svg                 Monogram logo (source)
+assets/img/mark-512.png             Rasterized logo
+assets/img/favicon.ico              Favicon (16x16 + 32x32)
+assets/img/apple-touch-icon.png     iOS home screen icon
+```
+
+The site includes a light/dark theme toggle (auto-detects `prefers-color-scheme`, remembers the user's choice) and is fully responsive down to mobile widths.
+
 ## Customize next
 
-- Replace the placeholder GitHub URL if a different profile should be used.
-- Add a résumé PDF at `/assets/michael-p-goodman-resume.pdf` and link it from the navigation.
-- Add a professional headshot and Open Graph image.
 - Expand the project case studies with measured outcomes, diagrams, screenshots, and repository links.
 - Add a privacy-conscious analytics tool and submit the sitemap to Google Search Console.
 

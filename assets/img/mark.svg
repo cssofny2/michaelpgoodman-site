@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Michael P. Goodman monogram mark">
+  <rect width="512" height="512" rx="96" fill="#0e1116"/>
+  <g stroke="#e2872f" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M120 372 L120 176 L200 300 L256 200"/>
+    <path d="M256 200 L312 300 L392 176 L392 372"/>
+  </g>
+  <circle cx="120" cy="176" r="15" fill="#e2872f"/>
+  <circle cx="392" cy="176" r="15" fill="#e2872f"/>
+  <circle cx="256" cy="200" r="12" fill="#f4f3ef"/>
+  <circle cx="120" cy="372" r="10" fill="#f4f3ef" opacity="0.85"/>
+  <circle cx="392" cy="372" r="10" fill="#f4f3ef" opacity="0.85"/>
+</svg>
