@@ -167,15 +167,15 @@ nav a:not(.nav-cta):hover { color: var(--color-text); }
   content: '';
   position: absolute; inset: 0;
   background: url('img/hero-amber.jpg') center/cover no-repeat;
-  opacity: 0.62;
+  opacity: 0.95;
   z-index: -2;
 }
 .hero::after {
   content: '';
   position: absolute; inset: 0;
   background:
-    linear-gradient(100deg, #0b0d11 0%, rgba(11,13,17,0.92) 30%, rgba(11,13,17,0.55) 62%, rgba(11,13,17,0.3) 100%),
-    linear-gradient(180deg, rgba(11,13,17,0.1) 0%, #0b0d11 97%);
+    linear-gradient(100deg, rgba(11,13,17,0.78) 0%, rgba(11,13,17,0.52) 32%, rgba(11,13,17,0.22) 62%, rgba(11,13,17,0.06) 100%),
+    linear-gradient(180deg, rgba(11,13,17,0.05) 0%, rgba(11,13,17,0.85) 97%);
   z-index: -1;
 }
 .hero-inner { max-width: 780px; }
