@@ -480,3 +480,25 @@ nav a.is-current { color: var(--color-text); }
 .about-more a:hover { color: var(--color-primary-hover); }
 
 section[id] { scroll-margin-top: 76px; }
+
+/* MPG contrast correction v1 */
+:root,
+[data-theme='dark'] {
+  --color-text-faint: #a4a8b2;
+}
+[data-theme='light'] {
+  --color-text-faint: #62646d;
+  --color-primary: #8a4415;
+  --color-primary-hover: #74380f;
+  --color-primary-active: #62300e;
+  --color-primary-2: #8a4415;
+}
+.nav-cta,
+.button.primary {
+  background: linear-gradient(100deg, #ffb454, #e2872f);
+  color: #1a0f02 !important;
+}
+.hero .stats span,
+.hero .lede {
+  color: #d5d8df;
+}
