@@ -502,3 +502,12 @@ section[id] { scroll-margin-top: 76px; }
 .hero .lede {
   color: #d5d8df;
 }
+
+/* MPG circle identity v1 */
+.brand.mpg-brand { flex-shrink: 0; }
+.brand.mpg-brand img { width: 220px; height: auto; border-radius: 0; }
+[data-theme='light'] .mpg-brand img { filter: invert(1); }
+.mpg-footer-brand { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.mpg-footer-brand .mpg-brand img { width: 150px; height: auto; }
+@media(max-width:640px) { .brand.mpg-brand img { width: 170px; } }
+@media print { .mpg-brand img { filter: invert(1); } }
