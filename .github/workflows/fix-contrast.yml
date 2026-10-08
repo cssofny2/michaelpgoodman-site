@@ -1,0 +1,58 @@
+name: Apply guarded contrast correction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fix-contrast.yml']
+permissions:
+  contents: write
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify stylesheet and append overrides
+        run: |
+          set -eu
+          if grep -q 'MPG contrast correction v1' assets/site.css; then
+            echo 'Contrast correction already present.'
+            exit 0
+          fi
+          test "$(git hash-object assets/site.css)" = a2acf1cfa7bc1d38cb9960628b2394d1df1d9aeb
+          cat >> assets/site.css <<'CSS'
+
+          /* MPG contrast correction v1 */
+          :root,
+          [data-theme='dark'] {
+            --color-text-faint: #a4a8b2;
+          }
+          [data-theme='light'] {
+            --color-text-faint: #62646d;
+            --color-primary: #8a4415;
+            --color-primary-hover: #74380f;
+            --color-primary-active: #62300e;
+            --color-primary-2: #8a4415;
+          }
+          .nav-cta,
+          .button.primary {
+            background: linear-gradient(100deg, #ffb454, #e2872f);
+            color: #1a0f02 !important;
+          }
+          .hero .stats span,
+          .hero .lede {
+            color: #d5d8df;
+          }
+          CSS
+          git diff --check
+      - name: Commit stylesheet correction
+        run: |
+          set -eu
+          if git diff --quiet -- assets/site.css; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/site.css
+          git commit -m 'fix: improve light and dark theme text contrast'
+          git push origin HEAD:main
