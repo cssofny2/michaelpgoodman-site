@@ -1,0 +1,77 @@
+name: Apply approved MPG circle branding
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/apply-mpg-branding.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  branding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0 CairoSVG==2.8.2
+      - name: Generate approved logo assets and update existing pages
+        shell: python
+        run: |
+          from pathlib import Path
+          import base64, zlib, io, re, json
+          from PIL import Image
+          import cairosvg
+          svg = zlib.decompress(base64.b64decode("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")).decode()
+          assets = Path("assets/img")
+          assert assets.is_dir()
+          root_svg = svg.replace('viewBox="50 40 515 190"', 'viewBox="0 0 608 266"')
+          png = cairosvg.svg2png(bytestring=root_svg.encode(), output_width=608, output_height=266)
+          full = Image.open(io.BytesIO(png)).convert("RGBA")
+          full.crop((50,40,565,230)).save(assets / "mpg-logo.png")
+          icon = full.crop((43,31,250,238))
+          base = Image.new("RGBA", icon.size, "#181b1e")
+          base.alpha_composite(icon)
+          for size, name in [(512,"mark-512.png"),(180,"apple-touch-icon.png"),(32,"favicon-32.png")]:
+              base.resize((size,size), Image.Resampling.LANCZOS).save(assets / name)
+          base.resize((256,256), Image.Resampling.LANCZOS).save(assets / "favicon.ico", sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])
+          (assets / "mpg-logo.svg").write_text(svg)
+          icon_svg = root_svg.replace('viewBox="0 0 608 266"','viewBox="43 31 207 207"').replace('<path ', '<rect x="43" y="31" width="207" height="207" fill="#181b1e"/><path ', 1)
+          (assets / "favicon.svg").write_text(icon_svg)
+          (assets / "mark.svg").write_text(icon_svg)
+          links = '<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1"><link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1"><link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">'
+          brand = '<a class="brand mpg-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>'
+          css = """
+          /* MPG circle identity v1 */
+          .brand.mpg-brand { flex-shrink: 0; }
+          .brand.mpg-brand img { width: 220px; height: auto; border-radius: 0; }
+          [data-theme='light'] .mpg-brand img { filter: invert(1); }
+          .mpg-footer-brand { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+          .mpg-footer-brand .mpg-brand img { width: 150px; height: auto; }
+          @media(max-width:640px) { .brand.mpg-brand img { width: 170px; } }
+          @media print { .mpg-brand img { filter: invert(1); } }
+          """
+          for name in ["index.html", "about/index.html", "media-kit/index.html"]:
+              path = Path(name)
+              text = path.read_text()
+              text = re.sub(r'<link\b[^>]*rel=[\"\'](?:icon|shortcut icon|apple-touch-icon)[\"\'][^>]*>', '', text, flags=re.I)
+              text = text.replace('</head>', links + '</head>', 1)
+              if name != 'media-kit/index.html':
+                  text, count = re.subn(r'<a class="brand"[^>]*>.*?</a>', brand, text, count=1, flags=re.S)
+                  assert count == 1, f"Unexpected brand markup: {name}"
+                  text = text.replace('<span>© 2026 Michael P. Goodman</span>', '<span class="mpg-footer-brand">' + brand + '<span>© 2026 Michael P. Goodman</span></span>', 1)
+              else:
+                  text = text.replace('<main>', '<main>' + brand, 1)
+                  text = text.replace('</style>', '.mpg-brand{display:inline-block;margin-bottom:24px}.mpg-brand img{width:240px;height:auto;filter:invert(1)}' + '</style>', 1)
+                  text = text.replace('<footer>', '<footer>' + brand, 1)
+              path.write_text(text)
+          styles = Path('assets/site.css')
+          assert 'MPG circle identity v1' not in styles.read_text(), 'Brand update already applied'
+          styles.write_text(styles.read_text() + css)
+      - name: Commit branding assets and page updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html about/index.html media-kit/index.html assets/site.css assets/img/mpg-logo.png assets/img/mpg-logo.svg assets/img/favicon.svg assets/img/favicon.ico assets/img/favicon-32.png assets/img/apple-touch-icon.png assets/img/mark-512.png assets/img/mark.svg
+          git diff --cached --quiet || git commit -m "Apply Michael P. Goodman circle logo and favicon across website"
+          git push origin HEAD:main
