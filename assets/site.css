@@ -511,3 +511,8 @@ section[id] { scroll-margin-top: 76px; }
 .mpg-footer-brand .mpg-brand img { width: 150px; height: auto; }
 @media(max-width:640px) { .brand.mpg-brand img { width: 170px; } }
 @media print { .mpg-brand img { filter: invert(1); } }
+
+/* SEO/projects additions (2026-10-16) */
+.h1-name { display: block; font-family: var(--font-mono); font-size: var(--text-sm, 0.9rem); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-faint); margin-bottom: var(--space-3, 12px); }
+.project--text { grid-template-columns: 1fr; }
+.project-links { display: flex; flex-wrap: wrap; gap: var(--space-3, 12px) var(--space-6, 24px); }
