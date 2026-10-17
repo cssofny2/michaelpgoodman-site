@@ -516,3 +516,19 @@ section[id] { scroll-margin-top: 76px; }
 .h1-name { display: block; font-family: var(--font-mono); font-size: var(--text-sm, 0.9rem); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-faint); margin-bottom: var(--space-3, 12px); }
 .project--text { grid-template-columns: 1fr; }
 .project-links { display: flex; flex-wrap: wrap; gap: var(--space-3, 12px) var(--space-6, 24px); }
+
+/* Career roster, social links (2026-10-16) */
+.career { margin-top: clamp(var(--space-10), 5vw, var(--space-16)); padding-top: var(--space-10); border-top: 1px solid var(--color-divider); }
+.career h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.role-group { margin: var(--space-8) 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-faint); }
+.role-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: 0; }
+.role-list li { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; border-top: 1px solid var(--color-divider); }
+.role-badge { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--color-border); display: grid; place-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--color-text-muted); }
+.role-body h4 { font-size: var(--text-base); margin: 0 0 2px; }
+.role-body p { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.role-body a { color: var(--color-primary); }
+.role-years { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-faint); white-space: nowrap; }
+@media (max-width: 640px) { .role-list li { grid-template-columns: 48px 1fr; } .role-badge { width: 44px; height: 44px; font-size: 9px; } .role-years { grid-column: 2; } }
+.social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); font-size: var(--text-sm); }
+.social-links a { color: var(--color-text-muted); border-bottom: 1px solid var(--color-divider); }
+.social-links a:hover { color: var(--color-primary); border-bottom-color: var(--color-primary); }
