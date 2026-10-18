@@ -33,7 +33,8 @@
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018b">
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
   <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
@@ -148,16 +149,10 @@
 </head>
 <body class="bg-ink font-body text-slate-200 antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
-<header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-    <a href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-10 w-auto sm:h-12"></a>
-    <nav aria-label="Primary" class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm font-medium text-slate-300">
-      <a href="/services/" class="hover:text-accent aria-[current=page]:text-accent">Services</a>
-      <a href="/projects/sphere-desci-ai-infrastructure" class="hover:text-accent aria-[current=page]:text-accent" aria-current="page">Case Study</a>
-      <a href="/blog/" class="hover:text-accent aria-[current=page]:text-accent">Blog</a>
-      <a href="/about/" class="hover:text-accent aria-[current=page]:text-accent">About</a>
-      <a href="mailto:info@michaelpgoodman.com?subject=Website%20inquiry" class="rounded-lg bg-accent px-4 py-2 font-bold text-ink hover:bg-amber-300">Contact</a>
-    </nav>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/projects/sphere-virtual-lab">Virtual Lab</a><a href="/projects/sphere-desci-ai-infrastructure" aria-current="page">Case Study</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="mailto:info@michaelpgoodman.com?subject=Website%20inquiry">Contact</a></nav>
   </div>
 </header>
 
@@ -323,7 +318,7 @@
 <p>The same engineer who designs the AI layer also understands the servers, identity, and networks underneath it. That is the advantage of 28 years in infrastructure, and it is the same discipline behind my <a href="/services/it-infrastructure-automation">IT infrastructure automation</a> work.</p>
 
 <h2 id="scope">Scope and context</h2>
-<p>Project S.P.H.E.R.E. is also a public, proposal-stage research initiative with its own website at <a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a>. This page covers only the AI infrastructure behind the project's tooling and the reference architecture it demonstrates. It describes a reference build of my own and not a delivered client engagement, and it makes no claim about regulatory certification.</p>
+<p>Project S.P.H.E.R.E. is also a public, proposal-stage research initiative with its own website at <a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a>, and an interactive educational simulator, the <a href="/projects/sphere-virtual-lab">SPHERE Virtual Lab</a>. This page covers only the AI infrastructure behind the project's tooling and the reference architecture it demonstrates. It describes a reference build of my own and not a delivered client engagement, and it makes no claim about regulatory certification.</p>
   </div>
 </div>
 </article>
@@ -339,63 +334,12 @@
   </div>
 </section>
 </main>
-<footer class="border-t border-line bg-panel" aria-label="Site map">
-  <div class="mx-auto max-w-6xl px-6 pt-12">
-    <a href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-12 w-auto" loading="lazy"></a>
-    <p class="mt-4 max-w-xl text-sm text-muted">Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/sphere-virtual-lab">Virtual Lab</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssnewyork" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
   </div>
-  <div class="mx-auto grid max-w-6xl gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-5">
-    <nav aria-label="Footer: Explore" class="text-sm">
-      <h2 class="font-display text-base font-bold text-white">Explore</h2>
-      <ul class="mt-3 space-y-2 text-muted">
-        <li><a class="hover:text-accent" href="/">Home</a></li>
-        <li><a class="hover:text-accent" href="/about/">About</a></li>
-        <li><a class="hover:text-accent" href="/services/">Services</a></li>
-        <li><a class="hover:text-accent" href="/projects/sphere-desci-ai-infrastructure">Case Study</a></li>
-        <li><a class="hover:text-accent" href="/blog/">Blog</a></li>
-        <li><a class="hover:text-accent" href="/media-kit/">Media kit</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Footer: Services" class="text-sm">
-      <h2 class="font-display text-base font-bold text-white">Services</h2>
-      <ul class="mt-3 space-y-2 text-muted">
-        <li><a class="hover:text-accent" href="/services/">Sovereign IT &amp; AI Architecture</a></li>
-        <li><a class="hover:text-accent" href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li>
-        <li><a class="hover:text-accent" href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li>
-        <li><a class="hover:text-accent" href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Footer: On the homepage" class="text-sm">
-      <h2 class="font-display text-base font-bold text-white">On the homepage</h2>
-      <ul class="mt-3 space-y-2 text-muted">
-        <li><a class="hover:text-accent" href="/#capabilities">Capabilities</a></li>
-        <li><a class="hover:text-accent" href="/#projects">Projects</a></li>
-        <li><a class="hover:text-accent" href="/#process">Process</a></li>
-        <li><a class="hover:text-accent" href="/#about">Biography</a></li>
-        <li><a class="hover:text-accent" href="/#resume">R&eacute;sum&eacute;</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Footer: Writing" class="text-sm">
-      <h2 class="font-display text-base font-bold text-white">Writing</h2>
-      <ul class="mt-3 space-y-2 text-muted">
-        <li><a class="hover:text-accent" href="/blog/">All articles</a></li>
-        <li><a class="hover:text-accent" href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li>
-        <li><a class="hover:text-accent" href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Footer: Connect" class="text-sm">
-      <h2 class="font-display text-base font-bold text-white">Connect</h2>
-      <ul class="mt-3 space-y-2 text-muted">
-        <li><a class="hover:text-accent" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li>
-        <li><a class="hover:text-accent" href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li>
-        <li><a class="hover:text-accent" href="https://github.com/cssnewyork" rel="me noopener">GitHub</a></li>
-        <li><a class="hover:text-accent" href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li>
-        <li><a class="hover:text-accent" href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li>
-        <li><a class="hover:text-accent" href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="border-t border-line px-6 py-5 text-center text-xs text-muted">&copy; 2026 Michael P. Goodman &middot; Rochester, NY &middot; <a class="hover:text-accent" href="/sitemap.xml">XML sitemap</a> &middot; <a class="hover:text-accent" href="/">michaelpgoodman.com</a></div>
 </footer>
 </body>
 </html>

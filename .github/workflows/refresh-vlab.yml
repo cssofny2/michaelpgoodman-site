@@ -1,0 +1,41 @@
+name: Refresh SPHERE Virtual Lab snapshot
+
+# The Virtual Lab page already reads GitHub live in each visitor's browser.
+# This job keeps the pre-rendered copy (used by search engines and when JavaScript
+# or GitHub is unavailable) current, so new releases appear without anyone editing the site.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-vlab
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rebuild snapshot from the public repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/vlab-snapshot.mjs
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- projects/sphere-virtual-lab.html assets/data/vlab.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "vlab-snapshot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/sphere-virtual-lab.html assets/data/vlab.json
+          git commit -m "Refresh SPHERE Virtual Lab snapshot from GitHub"
+          git push
