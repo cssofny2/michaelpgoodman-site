@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Infrastructure Automation with AI | Michael P. Goodman</title>
+  <meta name="description" content="IT infrastructure automation for Windows Server, Active Directory, and helpdesk using PowerShell, Python, and local AI from a 28-year IT architect.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/services/it-infrastructure-automation">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="IT Infrastructure Automation with AI | Michael P. Goodman">
+  <meta property="og:description" content="IT infrastructure automation for Windows Server, Active Directory, and helpdesk using PowerShell, Python, and local AI from a 28-year IT architect.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/services/it-infrastructure-automation">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michael P. Goodman — sovereign IT and AI architecture, Rochester, NY">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IT Infrastructure Automation with AI | Michael P. Goodman">
+  <meta name="twitter:description" content="IT infrastructure automation for Windows Server, Active Directory, and helpdesk using PowerShell, Python, and local AI from a 28-year IT architect.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Michael P. Goodman — sovereign IT and AI architecture, Rochester, NY">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "url": "https://michaelpgoodman.com/",
+      "image": "https://michaelpgoodman.com/assets/img/mpg-portrait.webp",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssnewyork",
+        "https://github.com/cssofny2",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/services/it-infrastructure-automation#webpage",
+      "url": "https://michaelpgoodman.com/services/it-infrastructure-automation",
+      "name": "IT Infrastructure Automation with AI",
+      "description": "IT infrastructure automation for Windows Server, Active Directory, and helpdesk using PowerShell, Python, and local AI from a 28-year IT architect.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "datePublished": "2026-10-18",
+      "dateModified": "2026-10-18",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/services/it-infrastructure-automation#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://michaelpgoodman.com/assets/img/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://michaelpgoodman.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IT Infrastructure Automation",
+          "item": "https://michaelpgoodman.com/services/it-infrastructure-automation"
+        }
+      ],
+      "@id": "https://michaelpgoodman.com/services/it-infrastructure-automation#breadcrumb"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://michaelpgoodman.com/services/it-infrastructure-automation#service",
+      "name": "IT Infrastructure Automation",
+      "url": "https://michaelpgoodman.com/services/it-infrastructure-automation",
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "serviceType": "Windows Server, Active Directory, and helpdesk automation using PowerShell, Python, and AI",
+      "description": "Automation of Windows Server administration, Active Directory lifecycle management, and AI-assisted helpdesk workflows with human approval and audit logging.",
+      "isRelatedTo": {
+        "@type": "Service",
+        "name": "Secure Local LLM Deployment",
+        "url": "https://michaelpgoodman.com/services/#secure-local-llm-deployment"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is IT infrastructure automation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the practice of replacing repetitive manual administration, such as account provisioning, server health checks, patch reporting, and ticket routing, with scripted and monitored workflows. Done well, it reduces errors, shortens response times, and gives skilled staff time back for project work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to let AI touch Active Directory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only with strict guardrails. My designs start read-only, use dedicated least-privilege service accounts, require human approval before any change is applied, and log every action. AI proposes and explains. A person or a tested script with a narrow scope executes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI run without sending our tickets and directory data to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Helpdesk and directory data can be processed by a local language model on your own hardware, so ticket text, usernames, and configuration details never reach a public AI service. See the Project S.P.H.E.R.E. case study for the architecture."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should we start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with one high-volume, low-risk workflow, usually stale account reporting or ticket triage. A pilot of that size proves the value, exposes your real data quality, and builds trust in the approach before anything touches production changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you replace our IT staff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The goal is to remove repetitive work and leave your people with the judgment calls. Every automation I deliver comes with documentation and a runbook so your own team owns it."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <a href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-10 w-auto sm:h-12"></a>
+    <nav aria-label="Primary" class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm font-medium text-slate-300">
+      <a href="/services/" class="hover:text-accent">Services</a>
+      <a href="/projects/sphere-desci-ai-infrastructure" class="hover:text-accent">Case Study</a>
+      <a href="/about/" class="hover:text-accent">About</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Sovereign%20AI%20architecture%20inquiry" class="rounded-lg bg-accent px-4 py-2 font-bold text-ink hover:bg-amber-300">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/services/">Services</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">IT Infrastructure Automation</li></ol></nav>
+<main id="main">
+
+<section>
+  <div class="mx-auto max-w-5xl px-6 pb-16 pt-10">
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Windows Server · Active Directory · Helpdesk</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">IT Infrastructure Automation with AI: Windows Server, Active Directory &amp; Helpdesk</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-relaxed text-slate-300">I automate the repetitive work that consumes IT teams, using PowerShell, Python, and local AI, with human approval in front of every change that matters. The result is fewer errors, faster response, and skilled staff working on projects and not on routine tickets.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="mailto:info@michaelpgoodman.com?subject=IT%20infrastructure%20automation%20inquiry" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Discuss an automation pilot</a>
+      <a href="/projects/sphere-desci-ai-infrastructure" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">See proof of execution</a>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line bg-panel">
+  <div class="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-5">
+    <div class="md:col-span-3">
+      <h2 class="font-display text-3xl font-bold text-white">28 years of legacy knowledge, applied to modern AI</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-300">I started in IT when a server was a box in a closet and a directory was a new idea. My MCSE+I credential dates from the Windows NT era. I have since supported enterprise Windows environments, Active Directory, networking, virtualization, and disaster recovery through every generation that followed.</p>
+      <p class="mt-4 text-lg leading-relaxed text-slate-300">That history is the reason my automation is safe. AI is excellent at reading logs, classifying tickets, and drafting explanations. It is not a substitute for knowing why a domain controller must never be rebooted casually, or what a stale service account can do. I pair modern models with decades of hands-on operational judgment.</p>
+    </div>
+    <aside class="rounded-2xl border border-line bg-ink p-6 md:col-span-2">
+      <h3 class="font-display text-xl font-bold text-white">The bridge, in practice</h3>
+      <dl class="mt-4 space-y-4 text-slate-300">
+        <div><dt class="font-bold text-white">Legacy depth</dt><dd>Windows Server, Active Directory, DNS, DHCP, Group Policy, backup, and virtualization.</dd></div>
+        <div><dt class="font-bold text-white">Modern tooling</dt><dd>PowerShell, Python, REST APIs, and local language models.</dd></div>
+        <div><dt class="font-bold text-white">Operating rule</dt><dd>Read first. Propose second. Change only with approval and a log entry.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">What I automate</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-300">Three areas account for most of the routine load on a small or mid-sized IT team.</p>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+<article class="rounded-2xl border border-line bg-panel p-8">
+  <h3 class="font-display text-2xl font-bold text-white">Windows Server automation</h3>
+  <p class="mt-3 text-slate-300">Scripted checks and reports that tell you about problems before users do.</p>
+  <ul class="mt-5 space-y-3 text-slate-300">
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Daily health reports covering disk, services, event logs, and replication status</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Patch compliance reporting and maintenance-window orchestration</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Backup job verification and restore-test reminders</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>DNS and DHCP consistency checks</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>AI summaries that turn raw event log noise into a ranked list of issues worth reading</span></li>
+  </ul>
+</article>
+<article class="rounded-2xl border border-line bg-panel p-8">
+  <h3 class="font-display text-2xl font-bold text-white">Active Directory automation</h3>
+  <p class="mt-3 text-slate-300">Identity lifecycle work that is tedious, error-prone, and security-critical.</p>
+  <ul class="mt-5 space-y-3 text-slate-300">
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Stale user, computer, and service account reports with owner follow-up</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Onboarding and offboarding workflows with an approval step</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Group membership reviews and privileged-access reporting</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Password expiry notifications and lockout analysis</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Group Policy documentation generated from the live configuration</span></li>
+  </ul>
+</article>
+<article class="rounded-2xl border border-line bg-panel p-8">
+  <h3 class="font-display text-2xl font-bold text-white">AI-assisted helpdesk</h3>
+  <p class="mt-3 text-slate-300">Faster first response and cleaner tickets without removing the human.</p>
+  <ul class="mt-5 space-y-3 text-slate-300">
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Ticket classification, priority suggestion, and routing</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Suggested replies drawn from your own knowledge base using private RAG</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Ticket and thread summaries for escalations and shift handoffs</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Guided runbooks for common requests such as resets and access changes</span></li>
+<li class="flex gap-3"><span class="text-accent" aria-hidden="true">&#9656;</span><span>Trend reports that show which problems keep coming back</span></li>
+  </ul>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line bg-panel">
+  <div class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Guardrails: where AI helps and where it must not act alone</h2>
+    <p class="mt-4 max-w-3xl text-lg text-slate-300">Automation inside identity and server infrastructure carries real risk. These rules are built into every project.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Read-only first</h3><p class="mt-2 text-slate-300">New automations report what they would do before they are allowed to do it.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Human approval for changes</h3><p class="mt-2 text-slate-300">Account changes, group changes, and server actions wait for an explicit approval.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Least-privilege service accounts</h3><p class="mt-2 text-slate-300">Each workflow gets its own narrowly scoped identity, never a domain admin credential.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Full audit trail</h3><p class="mt-2 text-slate-300">Every proposal, approval, and action is logged with who, what, and when.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Local models for sensitive data</h3><p class="mt-2 text-slate-300">Ticket text and directory data can be processed on hardware you control, with no public AI service involved.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-5"><h3 class="font-display text-lg font-bold text-white">Tested rollback</h3><p class="mt-2 text-slate-300">Every change has a documented way back before it goes live.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="border-t border-line">
+  <div class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Proof of execution</h2>
+    <p class="mt-5 text-lg leading-relaxed text-slate-300">The same private-AI discipline applies to infrastructure automation. In the <a class="font-medium text-accent underline underline-offset-4 hover:text-amber-300" href="/projects/sphere-desci-ai-infrastructure">Project S.P.H.E.R.E. AI infrastructure case study</a>, I document a complete local stack: Ubuntu GPU nodes, Ollama for local inference, LlamaIndex and Qdrant for private retrieval, and a FastAPI and React interface, all designed so that no public AI API handles the data. That is the engine behind private helpdesk assistants and internal knowledge search.</p>
+    <p class="mt-4 text-lg leading-relaxed text-slate-300">If you want an assistant that reads your own runbooks and answers your own technicians, the <a class="font-medium text-accent underline underline-offset-4 hover:text-amber-300" href="/services/#private-enterprise-rag">private enterprise RAG service</a> is the companion to this one.</p>
+  </div>
+</section>
+
+<section class="border-t border-line bg-panel">
+  <div class="mx-auto max-w-5xl px-6 py-20">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">How a pilot works</h2>
+    <ol class="mt-10 grid gap-6 md:grid-cols-3">
+      <li class="rounded-xl border border-line bg-ink p-6"><p class="font-mono text-sm text-accent">Week 1</p><h3 class="mt-2 font-display text-xl font-bold text-white">Audit and select</h3><p class="mt-3 text-slate-300">I review your environment and pick one high-volume, low-risk workflow with a clear before-and-after.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-6"><p class="font-mono text-sm text-accent">Weeks 2 to 3</p><h3 class="mt-2 font-display text-xl font-bold text-white">Build read-only</h3><p class="mt-3 text-slate-300">The automation runs in report mode so your team can compare its output with reality.</p></li>
+      <li class="rounded-xl border border-line bg-ink p-6"><p class="font-mono text-sm text-accent">Week 4</p><h3 class="mt-2 font-display text-xl font-bold text-white">Approve and hand over</h3><p class="mt-3 text-slate-300">Approved actions are enabled, runbooks are delivered, and we decide what to automate next.</p></li>
+    </ol>
+    <p class="mt-8 text-slate-300">Timelines vary with the size of the environment. The pilot scope is fixed before work begins.</p>
+  </div>
+</section>
+
+<section class="border-t border-line">
+  <div class="mx-auto max-w-4xl px-6 py-20">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Frequently asked questions</h2>
+    <div class="mt-8 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What is IT infrastructure automation?</summary><p class="mt-3 leading-relaxed text-slate-300">It is the practice of replacing repetitive manual administration, such as account provisioning, server health checks, patch reporting, and ticket routing, with scripted and monitored workflows. Done well, it reduces errors, shortens response times, and gives skilled staff time back for project work.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is it safe to let AI touch Active Directory?</summary><p class="mt-3 leading-relaxed text-slate-300">Only with strict guardrails. My designs start read-only, use dedicated least-privilege service accounts, require human approval before any change is applied, and log every action. AI proposes and explains. A person or a tested script with a narrow scope executes.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Can the AI run without sending our tickets and directory data to the cloud?</summary><p class="mt-3 leading-relaxed text-slate-300">Yes. Helpdesk and directory data can be processed by a local language model on your own hardware, so ticket text, usernames, and configuration details never reach a public AI service. See the Project S.P.H.E.R.E. case study for the architecture.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Where should we start?</summary><p class="mt-3 leading-relaxed text-slate-300">Start with one high-volume, low-risk workflow, usually stale account reporting or ticket triage. A pilot of that size proves the value, exposes your real data quality, and builds trust in the approach before anything touches production changes.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Do you replace our IT staff?</summary><p class="mt-3 leading-relaxed text-slate-300">No. The goal is to remove repetitive work and leave your people with the judgment calls. Every automation I deliver comes with documentation and a runbook so your own team owns it.</p></details>
+    </div>
+    <p class="mt-8 text-slate-300">Explore the full range of <a class="font-medium text-accent underline underline-offset-4 hover:text-amber-300" href="/services/">sovereign IT and AI architecture services</a>.</p>
+  </div>
+</section>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Automate one workflow and see the result</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Tell me which routine task costs your team the most hours. I will propose a scoped pilot with clear guardrails and a measurable outcome.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="mailto:info@michaelpgoodman.com?subject=IT%20infrastructure%20automation%20inquiry" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Email about an automation pilot</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Sovereign%20AI%20architecture%20inquiry" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="border-t border-line bg-panel">
+  <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
+    <div>
+      <img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-12 w-auto" loading="lazy">
+      <p class="mt-4 text-sm text-muted">Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p>
+    </div>
+    <nav aria-label="Footer services" class="text-sm">
+      <h2 class="font-display text-base font-bold text-white">Services</h2>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-accent" href="/services/">Sovereign IT &amp; AI Architecture</a></li>
+        <li><a class="hover:text-accent" href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li>
+        <li><a class="hover:text-accent" href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li>
+        <li><a class="hover:text-accent" href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li>
+        <li><a class="hover:text-accent" href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Profiles and contact" class="text-sm">
+      <h2 class="font-display text-base font-bold text-white">Connect</h2>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-accent" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://github.com/cssnewyork">GitHub</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://www.facebook.com/profile.php?id=61594396594917">Facebook</a></li>
+        <li><a class="hover:text-accent" rel="noopener" href="https://spheredesci.org/">spheredesci.org</a></li>
+        <li><a class="hover:text-accent" href="/media-kit/">Media kit</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-line px-6 py-5 text-center text-xs text-muted">© 2026 Michael P. Goodman · Rochester, NY · <a class="hover:text-accent" href="/">michaelpgoodman.com</a></div>
+</footer>
+</body>
+</html>
