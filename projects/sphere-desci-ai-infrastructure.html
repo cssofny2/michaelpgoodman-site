@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project S.P.H.E.R.E. AI Infrastructure Case Study</title>
+  <meta name="description" content="Case study of the Project S.P.H.E.R.E. AI infrastructure: a local LLM and private RAG stack on Ubuntu with Ollama, LlamaIndex, Qdrant, FastAPI, and React.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Project S.P.H.E.R.E. AI Infrastructure Case Study">
+  <meta property="og:description" content="Case study of the Project S.P.H.E.R.E. AI infrastructure: a local LLM and private RAG stack on Ubuntu with Ollama, LlamaIndex, Qdrant, FastAPI, and React.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michael P. Goodman — sovereign IT and AI architecture, Rochester, NY">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project S.P.H.E.R.E. AI Infrastructure Case Study">
+  <meta name="twitter:description" content="Case study of the Project S.P.H.E.R.E. AI infrastructure: a local LLM and private RAG stack on Ubuntu with Ollama, LlamaIndex, Qdrant, FastAPI, and React.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Michael P. Goodman — sovereign IT and AI architecture, Rochester, NY">
+  <meta property="article:published_time" content="2026-10-18">
+  <meta property="article:modified_time" content="2026-10-18">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Case studies">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "url": "https://michaelpgoodman.com/",
+      "image": "https://michaelpgoodman.com/assets/img/mpg-portrait.webp",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssnewyork",
+        "https://github.com/cssofny2",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure#article",
+      "headline": "Project S.P.H.E.R.E. AI Infrastructure Case Study",
+      "description": "Case study of the Project S.P.H.E.R.E. AI infrastructure: a local LLM and private RAG stack on Ubuntu with Ollama, LlamaIndex, Qdrant, FastAPI, and React.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-10-18",
+      "dateModified": "2026-10-18",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure#webpage"
+      },
+      "image": "https://michaelpgoodman.com/assets/img/og-image.jpg",
+      "articleSection": "Case studies",
+      "keywords": "Project S.P.H.E.R.E. AI infrastructure, local LLM, private RAG, Ollama, LlamaIndex, Qdrant, FastAPI, sovereign AI",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Retrieval-augmented generation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Local large language model deployment"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure#webpage",
+      "url": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure",
+      "name": "Project S.P.H.E.R.E. AI Infrastructure Case Study",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://michaelpgoodman.com/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Project S.P.H.E.R.E. AI Infrastructure",
+          "item": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure"
+        }
+      ],
+      "@id": "https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure#breadcrumb"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <a href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-10 w-auto sm:h-12"></a>
+    <nav aria-label="Primary" class="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm font-medium text-slate-300">
+      <a href="/services/" class="hover:text-accent">Services</a>
+      <a href="/projects/sphere-desci-ai-infrastructure" class="hover:text-accent">Case Study</a>
+      <a href="/about/" class="hover:text-accent">About</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Sovereign%20AI%20architecture%20inquiry" class="rounded-lg bg-accent px-4 py-2 font-bold text-ink hover:bg-amber-300">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/services/">Services</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Project S.P.H.E.R.E. AI Infrastructure</li></ol></nav>
+<main id="main">
+<article>
+<header class="mx-auto max-w-4xl px-6 pb-10 pt-10">
+  <p class="font-mono text-sm uppercase tracking-widest text-accent">Case study · Reference build</p>
+  <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Project S.P.H.E.R.E. AI Infrastructure: A Sovereign Local AI Reference Build</h1>
+  <p class="mt-6 text-xl leading-relaxed text-slate-300">How a private language model, a vector database, and a retrieval pipeline were assembled so that prompts, documents, and embeddings never touch a public AI API. This is the architecture I adapt for law firms, healthcare organizations, and financial institutions.</p>
+  <p class="mt-6 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-18">October 18, 2026</time> · 8 min read</p>
+</header>
+
+<section class="mx-auto max-w-4xl px-6">
+  <dl class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+    <div class="bg-panel p-5"><dt class="text-sm text-muted">Project type</dt><dd class="mt-1 font-bold text-white">Internal reference build, not a client engagement</dd></div>
+    <div class="bg-panel p-5"><dt class="text-sm text-muted">Data boundary</dt><dd class="mt-1 font-bold text-white">No public LLM API in the data path</dd></div>
+    <div class="bg-panel p-5"><dt class="text-sm text-muted">Core stack</dt><dd class="mt-1 font-bold text-white">Ollama, LlamaIndex, Qdrant, FastAPI, React</dd></div>
+    <div class="bg-panel p-5"><dt class="text-sm text-muted">Platform</dt><dd class="mt-1 font-bold text-white">Ubuntu GPU nodes</dd></div>
+  </dl>
+</section>
+
+<div class="mx-auto max-w-4xl px-6 py-14">
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+
+<h2 id="business-problem">The business problem</h2>
+<p>Every regulated organization asking about AI arrives at the same wall. The useful tools are public cloud APIs, and the data that would make those tools valuable is the data that cannot leave the building. Privileged client files, protected health records, and nonpublic financial information are exactly what a knowledge assistant needs to read.</p>
+<p>The design brief for this build was therefore narrow and strict. Give a team a capable question-answering assistant over its own document collection. Cite the source passage for every answer. Keep every prompt, document, embedding, and log inside infrastructure the operator controls. Make the whole system reproducible, so it can be rebuilt on a client's own hardware.</p>
+<p>Three constraints shaped every decision that followed:</p>
+<ul>
+  <li><strong>Data sovereignty.</strong> No third-party model provider may process the data.</li>
+  <li><strong>Verifiability.</strong> Answers must point to the passages they came from, so a human can check them.</li>
+  <li><strong>Operability.</strong> A normal IT team must be able to run, patch, back up, and recover it.</li>
+</ul>
+
+<h2 id="architecture-and-stack">Architecture and stack</h2>
+<p>The system is a standard private retrieval-augmented generation pipeline. A React interface sends a question to a FastAPI service. LlamaIndex converts the question into a search against a Qdrant vector database, retrieves the most relevant passages, and assembles a prompt. Ollama serves a local model on an Ubuntu GPU node, which writes an answer grounded in those passages. The interface displays the answer next to its sources.</p>
+  </div>
+
+  <figure class="my-2 overflow-hidden rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <svg viewBox="0 0 900 470" role="img" aria-labelledby="archTitle archDesc" xmlns="http://www.w3.org/2000/svg" class="h-auto w-full">
+  <title id="archTitle">Project S.P.H.E.R.E. AI infrastructure architecture</title>
+  <desc id="archDesc">A user in a React web interface sends a question to a FastAPI service. FastAPI calls LlamaIndex, which retrieves relevant chunks from a Qdrant vector database and sends the question plus retrieved context to Ollama running a local model on an Ubuntu GPU node. The answer returns to the user with source citations. All components sit inside one data boundary with no public AI API.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+  </defs>
+  <rect x="10" y="10" width="880" height="450" rx="16" fill="none" stroke="#ffb454" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="30" y="40" fill="#ffb454" font-family="monospace" font-size="15">DATA BOUNDARY: no prompts, documents, or embeddings leave this line</text>
+  <g font-family="sans-serif" font-size="16" fill="#e6e8ec">
+    <rect x="40" y="90" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="125" y="125" text-anchor="middle" font-weight="700">React front end</text>
+    <text x="125" y="148" text-anchor="middle" fill="#a4a8b2" font-size="13">chat + citations</text>
+
+    <rect x="260" y="90" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="345" y="125" text-anchor="middle" font-weight="700">FastAPI service</text>
+    <text x="345" y="148" text-anchor="middle" fill="#a4a8b2" font-size="13">auth, routing, logging</text>
+
+    <rect x="480" y="90" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="565" y="125" text-anchor="middle" font-weight="700">LlamaIndex</text>
+    <text x="565" y="148" text-anchor="middle" fill="#a4a8b2" font-size="13">orchestration</text>
+
+    <rect x="700" y="90" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="785" y="125" text-anchor="middle" font-weight="700">Qdrant</text>
+    <text x="785" y="148" text-anchor="middle" fill="#a4a8b2" font-size="13">vector database</text>
+
+    <rect x="480" y="250" width="390" height="150" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="675" y="282" text-anchor="middle" font-weight="700">Ubuntu GPU node</text>
+    <rect x="510" y="300" width="150" height="70" rx="8" fill="#0b0d11" stroke="#3a4152"/>
+    <text x="585" y="330" text-anchor="middle" font-weight="700">Ollama</text>
+    <text x="585" y="352" text-anchor="middle" fill="#a4a8b2" font-size="13">local inference</text>
+    <rect x="690" y="300" width="150" height="70" rx="8" fill="#0b0d11" stroke="#3a4152"/>
+    <text x="765" y="330" text-anchor="middle" font-weight="700">Local model</text>
+    <text x="765" y="352" text-anchor="middle" fill="#a4a8b2" font-size="13">weights on node</text>
+
+    <rect x="40" y="250" width="390" height="150" rx="10" fill="#14171d" stroke="#3a4152"/>
+    <text x="235" y="282" text-anchor="middle" font-weight="700">Source documents</text>
+    <text x="235" y="320" text-anchor="middle" fill="#a4a8b2" font-size="14">ingest, chunk, embed, index</text>
+    <text x="235" y="345" text-anchor="middle" fill="#a4a8b2" font-size="14">stored only on controlled storage</text>
+  </g>
+  <g stroke="#ffb454" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+    <path d="M210 130H258"/>
+    <path d="M430 130H478"/>
+    <path d="M650 130H698"/>
+    <path d="M565 170V248"/>
+    <path d="M235 250C235 205 640 205 700 172"/>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#a4a8b2">
+    <text x="214" y="122">query</text>
+    <text x="434" y="122">task</text>
+    <text x="654" y="122">search</text>
+    <text x="575" y="215">prompt + context</text>
+    <text x="330" y="222">indexed vectors</text>
+  </g>
+</svg>
+    <figcaption class="mt-3 text-center text-sm text-muted">Request flow and data boundary for the Project S.P.H.E.R.E. AI infrastructure.</figcaption>
+  </figure>
+
+  <div class="prose prose-invert prose-lg mt-10 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h3>How a question moves through the system</h3>
+<ol>
+  <li>The user asks a question in the React interface.</li>
+  <li>FastAPI authenticates the request, applies rate limits, and records an audit entry.</li>
+  <li>LlamaIndex embeds the question and queries Qdrant for the closest passages, filtered by what that user is allowed to see.</li>
+  <li>LlamaIndex builds a prompt from the question and the retrieved passages and sends it to Ollama.</li>
+  <li>Ollama generates the answer on the local GPU using a model whose weights sit on the node.</li>
+  <li>The interface shows the answer with links to its source passages.</li>
+</ol>
+  </div>
+
+  <h3 class="mt-12 font-display text-2xl font-bold text-white">Stack decisions and why they were made</h3>
+  <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Technology stack for the Project S.P.H.E.R.E. AI infrastructure and the reason for each choice</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Layer</th><th scope="col" class="pb-3 pr-4 font-medium">Technology</th><th scope="col" class="pb-3 font-medium">Role in the design</th></tr></thead>
+      <tbody>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">Compute</th><td class="py-4 pr-4 text-slate-200">Ubuntu GPU nodes. Vast.ai rented GPU capacity was used for the build, with the architecture designed to move to client-owned or dedicated hardware.</td><td class="py-4 text-muted">Rented capacity is a different trust boundary from owned hardware. Regulated deployments run on infrastructure the client controls.</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">Model serving</th><td class="py-4 pr-4 text-slate-200">Ollama</td><td class="py-4 text-muted">Runs open-weight language models locally. No request is forwarded to an external model provider.</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">Orchestration</th><td class="py-4 pr-4 text-slate-200">LlamaIndex</td><td class="py-4 text-muted">Handles chunking, embedding, retrieval, and prompt assembly so the pipeline stays testable and swappable.</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">Vector database</th><td class="py-4 pr-4 text-slate-200">Qdrant</td><td class="py-4 text-muted">Stores embeddings and metadata and supports filtered search, which is how access boundaries are enforced at retrieval time.</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">API layer</th><td class="py-4 pr-4 text-slate-200">FastAPI</td><td class="py-4 text-muted">Exposes a typed, documented interface, adds authentication, rate limits, and writes the audit log.</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="whitespace-nowrap py-4 pr-4 text-left font-display text-white">User interface</th><td class="py-4 pr-4 text-slate-200">React</td><td class="py-4 text-muted">Delivers the chat experience and displays the source passages behind every answer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose prose-invert prose-lg mt-12 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="sovereignty-controls">Sovereignty and security controls</h2>
+<p>Sovereignty is a property you design for and then verify. These are the controls I specify for this architecture, and every client deployment is built and tested against the same list:</p>
+<ul>
+  <li><strong>No external model calls.</strong> Egress rules block the inference host from reaching public AI services, so the guarantee is enforced by the network and not by good intentions.</li>
+  <li><strong>Retrieval-time access control.</strong> Passage metadata carries permissions, and Qdrant filters apply them before any text reaches the model.</li>
+  <li><strong>Audit logging.</strong> Each query, the passages retrieved, and the response are logged for later review.</li>
+  <li><strong>Isolated services.</strong> Model serving, the vector store, and the API run as separate services with least-privilege credentials.</li>
+  <li><strong>Backup and recovery.</strong> Index data and configuration are backed up and the rebuild procedure is documented and tested.</li>
+</ul>
+<p><strong>A note on trust boundaries.</strong> Renting GPU capacity from a marketplace places your workload on hardware someone else operates. That is acceptable for a public research corpus and unacceptable for privileged or regulated records. For regulated clients the same stack is deployed on hardware the client owns or leases exclusively, inside the client's network.</p>
+
+<h2 id="roi">Return on investment</h2>
+<p>I do not publish invented savings figures for a reference build, and I would not trust a vendor who did. The return from a sovereign AI deployment comes from four levers, and each one can be measured against your own numbers:</p>
+<ul>
+  <li><strong>Predictable cost.</strong> Public APIs charge per token or per seat, so cost rises with usage. A local deployment replaces that metering with hardware you amortize and power you pay for, which makes the bill flat and forecastable.</li>
+  <li><strong>Avoided exposure.</strong> When no third party processes the data, a whole class of vendor risk reviews, data processing addenda, and breach scenarios disappears from your analysis.</li>
+  <li><strong>Reclaimed professional time.</strong> Cited answers over your own documents replace hours of manual searching. The value is the loaded hourly cost of the people who stop doing that searching.</li>
+  <li><strong>Reusable architecture.</strong> A documented, scripted build can be repeated for a second department or office at a fraction of the first deployment's design effort.</li>
+</ul>
+<p>The calculation I use in an assessment is simple enough to check on a napkin:</p>
+  </div>
+
+  <pre class="mt-4 overflow-x-auto rounded-xl border border-line bg-panel p-5 text-sm leading-relaxed text-slate-200"><code>Net annual return =
+    (annual API and license spend avoided)
+  + (hours reclaimed per year x loaded hourly rate)
+  - (hardware amortization + hosting + support)</code></pre>
+
+  <div class="prose prose-invert prose-lg mt-6 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p>In an assessment I replace each term with measurements from your organization: your query volume, your document counts, your staff costs, and a hardware quote. You see the model and the assumptions, and you decide whether the project pays back.</p>
+
+<h2 id="what-it-proves">What this build proves for regulated organizations</h2>
+<ul>
+  <li>A useful, cited AI assistant can run with no public AI API anywhere in the data path.</li>
+  <li>The components are mature, open, and replaceable, so you avoid dependence on a single vendor.</li>
+  <li>The system can be operated by a competent IT team with ordinary infrastructure skills.</li>
+</ul>
+<p>The same engineer who designs the AI layer also understands the servers, identity, and networks underneath it. That is the advantage of 28 years in infrastructure, and it is the same discipline behind my <a href="/services/it-infrastructure-automation">IT infrastructure automation</a> work.</p>
+
+<h2 id="scope">Scope and context</h2>
+<p>Project S.P.H.E.R.E. is also a public, proposal-stage research initiative with its own website at <a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a>. This page covers only the AI infrastructure behind the project's tooling and the reference architecture it demonstrates. It describes a reference build of my own and not a delivered client engagement, and it makes no claim about regulatory certification.</p>
+  </div>
+</div>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Deploy this architecture inside your organization</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">If your data cannot leave your control, the next step is an assessment of your documents, users, and hardware. See how the service works, then tell me what you need.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/#secure-local-llm-deployment" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore Secure Local LLM Deployment</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Sovereign%20AI%20architecture%20inquiry" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="border-t border-line bg-panel">
+  <div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
+    <div>
+      <img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190" class="h-12 w-auto" loading="lazy">
+      <p class="mt-4 text-sm text-muted">Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p>
+    </div>
+    <nav aria-label="Footer services" class="text-sm">
+      <h2 class="font-display text-base font-bold text-white">Services</h2>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-accent" href="/services/">Sovereign IT &amp; AI Architecture</a></li>
+        <li><a class="hover:text-accent" href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li>
+        <li><a class="hover:text-accent" href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li>
+        <li><a class="hover:text-accent" href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li>
+        <li><a class="hover:text-accent" href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Profiles and contact" class="text-sm">
+      <h2 class="font-display text-base font-bold text-white">Connect</h2>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-accent" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://github.com/cssnewyork">GitHub</a></li>
+        <li><a class="hover:text-accent" rel="me noopener" href="https://www.facebook.com/profile.php?id=61594396594917">Facebook</a></li>
+        <li><a class="hover:text-accent" rel="noopener" href="https://spheredesci.org/">spheredesci.org</a></li>
+        <li><a class="hover:text-accent" href="/media-kit/">Media kit</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-line px-6 py-5 text-center text-xs text-muted">© 2026 Michael P. Goodman · Rochester, NY · <a class="hover:text-accent" href="/">michaelpgoodman.com</a></div>
+</footer>
+</body>
+</html>
