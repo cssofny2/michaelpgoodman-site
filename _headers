@@ -13,3 +13,9 @@
 
 /assets/tailwind.css
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/chrome.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/vlab.js
+  Cache-Control: public, max-age=0, must-revalidate

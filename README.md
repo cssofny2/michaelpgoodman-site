@@ -27,16 +27,31 @@ assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
 assets/img/og-image.jpg             Social share preview image
 assets/img/michael-p-goodman-headshot-*   Professional headshot (AVIF/WebP/JPEG, 400/800/1200)
-assets/tailwind.css                 Compiled Tailwind CSS used by services, case study and blog pages
+assets/tailwind.css                 Compiled Tailwind CSS used by services, case study, blog and Virtual Lab pages
+assets/chrome.css                   Shared header and footer styles (all pages)
+assets/vlab-core.js  vlab.js        SPHERE Virtual Lab feed: shared renderer + live GitHub loader
+assets/data/vlab.json               Saved copy of the Virtual Lab feed (refreshed by the workflow below)
+scripts/vlab-snapshot.mjs           Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
+.github/workflows/refresh-vlab.yml  Runs the snapshot every 6 hours and commits changes
 assets/img/mark.svg                 Monogram logo (source)
 assets/img/mark-512.png             Rasterized logo
 assets/img/favicon.ico              Favicon (16x16 + 32x32)
 assets/img/apple-touch-icon.png     iOS home screen icon
 ```
 
-Every page shares the same primary navigation (Services, Case Study, Blog, About, Contact) and the same footer site map. When you add a page or post, add it to the footer site map on all pages and to `sitemap.xml`.
+Every page shares one header and one footer site map, styled by `assets/chrome.css` and fixed to the dark theme so the chrome is identical everywhere (Services, Virtual Lab, Case Study, Blog, About, Contact). The markup is generated from a single definition; when you add a page, update the nav and footer lists on every page together, add the page to `sitemap.xml`, and run an internal link audit.
 
-The homepage and About page include a light/dark theme toggle (auto-detects `prefers-color-scheme`, remembers the user's choice) and is fully responsive down to mobile widths.
+The homepage and About page body content still follow the visitor's light/dark preference (`prefers-color-scheme`); there is no manual theme toggle.
+
+## SPHERE Virtual Lab page (auto-updating)
+
+`/projects/sphere-virtual-lab` shows the version, release notes (from `CHANGELOG.md`) and recent commits of
+[cssofny2/sphere-control-room-v2](https://github.com/cssofny2/sphere-control-room-v2) without any manual posting:
+
+1. In the browser, `assets/vlab.js` reads `CHANGELOG.md` and `package.json` from `raw.githubusercontent.com` and commits from the GitHub API, caches the result for 15 minutes in `sessionStorage`, and re-renders the page.
+2. The same renderer pre-renders a saved copy into the HTML (for search engines, no-JavaScript visitors and GitHub outages). `.github/workflows/refresh-vlab.yml` refreshes that copy every 6 hours and commits only when something changed, which triggers a normal Cloudflare Pages deploy.
+
+To keep the feed useful, keep the app repository's `CHANGELOG.md` in the existing Keep-a-Changelog style (`## [x.y.z] - YYYY-MM-DD`, `### Added/Changed/Fixed`, `- bullets`). Manual refresh: `node scripts/vlab-snapshot.mjs`.
 
 ## Customize next
 
