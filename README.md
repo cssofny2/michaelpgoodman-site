@@ -16,20 +16,27 @@ Professional personal website for Michael P. Goodman, Rochester, NY.
 ## Site structure
 
 ```
-index.html                          Single-page site: hero, capabilities, projects,
-                                     engagement process, about, résumé, contact
+index.html                          Homepage: hero, capabilities, projects, process, about, résumé, contact
+about/  services/  projects/        Inner pages (services hub + spokes, case study)
+blog/                               Blog index and posts (/blog/<slug>/index.html)
+media-kit/                          Printable media kit
+sitemap.xml  robots.txt  _headers   Crawler files and Cloudflare headers
 assets/site.css                     Design system (light + dark themes, responsive)
 assets/michael-p-goodman-resume.pdf One-page résumé, linked from the site
 assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
 assets/img/og-image.jpg             Social share preview image
+assets/img/michael-p-goodman-headshot-*   Professional headshot (AVIF/WebP/JPEG, 400/800/1200)
+assets/tailwind.css                 Compiled Tailwind CSS used by services, case study and blog pages
 assets/img/mark.svg                 Monogram logo (source)
 assets/img/mark-512.png             Rasterized logo
 assets/img/favicon.ico              Favicon (16x16 + 32x32)
 assets/img/apple-touch-icon.png     iOS home screen icon
 ```
 
-The site includes a light/dark theme toggle (auto-detects `prefers-color-scheme`, remembers the user's choice) and is fully responsive down to mobile widths.
+Every page shares the same primary navigation (Services, Case Study, Blog, About, Contact) and the same footer site map. When you add a page or post, add it to the footer site map on all pages and to `sitemap.xml`.
+
+The homepage and About page include a light/dark theme toggle (auto-detects `prefers-color-scheme`, remembers the user's choice) and is fully responsive down to mobile widths.
 
 ## Customize next
 
