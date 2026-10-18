@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure Local LLM Deployment: Enterprise Hardening Guide</title>
+  <meta name="description" content="Secure local LLM deployment guide: network isolation, model supply-chain checks, authentication, logging, and OS hardening for on-premises AI servers.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/secure-local-llm-deployment/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Secure Local LLM Deployment: Enterprise Hardening Guide">
+  <meta property="og:description" content="Secure local LLM deployment guide: network isolation, model supply-chain checks, authentication, logging, and OS hardening for on-premises AI servers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/secure-local-llm-deployment/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Isolated on-premises LLM inference server behind a reverse proxy with outbound internet blocked">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Secure Local LLM Deployment: Enterprise Hardening Guide">
+  <meta name="twitter:description" content="Secure local LLM deployment guide: network isolation, model supply-chain checks, authentication, logging, and OS hardening for on-premises AI servers.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-og.jpg">
+  <meta name="twitter:image:alt" content="Isolated on-premises LLM inference server behind a reverse proxy with outbound internet blocked">
+  <meta property="article:published_time" content="2026-10-18T19:45:00-04:00">
+  <meta property="article:modified_time" content="2026-10-18T19:45:00-04:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Private AI infrastructure">
+  <meta property="article:tag" content="secure local LLM deployment">
+  <meta property="article:tag" content="on-premises LLM">
+  <meta property="article:tag" content="LLM hardening">
+  <link rel="preload" as="image" href="/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-800.webp" imagesrcset="/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.webp 1600w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-480.webp 480w" imagesizes="(min-width: 896px) 832px, 100vw">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "url": "https://michaelpgoodman.com/",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-1200.jpg",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssnewyork",
+        "https://github.com/cssofny2",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#article",
+      "headline": "Secure Local LLM Deployment: Enterprise Hardening Guide",
+      "description": "Secure local LLM deployment guide: network isolation, model supply-chain checks, authentication, logging, and OS hardening for on-premises AI servers.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-10-18T19:45:00-04:00",
+      "dateModified": "2026-10-18T19:45:00-04:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#webpage"
+      },
+      "image": [
+        "https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-square.jpg",
+        "https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg",
+        "https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-og.jpg"
+      ],
+      "articleSection": "Private AI infrastructure",
+      "keywords": "secure local llm deployment, on-premises llm, llm hardening, private llm, ollama security, vllm security",
+      "wordCount": 2315,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "@type": "WebPage",
+          "name": "NIST AI Risk Management Framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Ollama",
+          "url": "https://github.com/ollama/ollama"
+        },
+        {
+          "@type": "WebPage",
+          "name": "llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp"
+        },
+        {
+          "@type": "WebPage",
+          "name": "vLLM documentation",
+          "url": "https://docs.vllm.ai/"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#primaryimage",
+      "url": "https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg",
+      "width": 1600,
+      "height": 900,
+      "caption": "Isolated on-premises LLM inference server behind a reverse proxy with outbound internet blocked",
+      "creator": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "creditText": "Michael P. Goodman",
+      "copyrightNotice": "© 2026 Michael P. Goodman",
+      "license": "https://michaelpgoodman.com/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#webpage",
+      "url": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/",
+      "name": "Secure Local LLM Deployment: Enterprise Hardening Guide",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Secure Local LLM Deployment",
+          "item": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a local LLM more secure than a cloud LLM API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. A local deployment reduces third-party data exposure, but security depends on your network controls, authentication, patching, and logging. A misconfigured local server can be less secure than a well-run hosted service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ollama include authentication?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The standard Ollama server does not provide user-level authentication. Keep it bound to loopback and place an authenticating reverse proxy in front of it for any remote access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hardware does a secure local LLM deployment need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Requirements depend on model size and quantization. The main constraints are GPU memory for the model plus context cache, and system RAM for any offloaded layers. Size hardware from the model's published memory requirements and your concurrency target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a local LLM run fully air-gapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Transfer verified model files and updates on controlled media or through a one-way staging process, and disable all runtime network lookups so nothing attempts to reach the internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are GGUF and safetensors files safe to load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are data-oriented formats that do not rely on arbitrary code execution during loading, unlike pickle-based checkpoints. You should still verify hashes and sources, and keep parsers and runtimes patched."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/projects/sphere-virtual-lab">Virtual Lab</a><a href="/projects/sphere-desci-ai-infrastructure">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="mailto:info@michaelpgoodman.com?subject=Website%20inquiry">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Secure Local LLM Deployment</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Secure Local LLM Deployment: Enterprise Hardening Guide</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-18">October 18, 2026</time> · Updated <time datetime="2026-10-18">October 18, 2026</time> · 11 min read</p>
+  </header>
+  <figure class="my-8">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.avif 1600w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.webp 1600w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <img src="/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg" alt="Isolated on-premises LLM inference server behind a reverse proxy with outbound internet blocked" width="1600" height="900" decoding="async" fetchpriority="high" class="w-full rounded-2xl border border-line">
+    </picture>
+  </figure>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p><strong>A secure local LLM deployment keeps model weights, prompts, and outputs on infrastructure you control, with no inbound exposure beyond an authenticated proxy and no unrestricted outbound access. Running a model locally does not make it secure by default. The runtime, network, model files, and logs each need explicit controls.</strong></p>
+<p>This guide covers every layer of a <a href="/services/#secure-local-llm-deployment">secure local LLM deployment</a>, from host hardening to model verification, with configuration examples you can adapt. It reflects 28 years of building and securing infrastructure for organizations that cannot send sensitive data to public cloud APIs.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+  <li>Bind the model runtime to loopback and put an authenticating proxy in front of it.</li>
+  <li>Block all outbound traffic from the inference host except internal DNS, NTP, and a package mirror.</li>
+  <li>Download model files only on a staging host, verify hashes, and prefer safetensors or GGUF.</li>
+  <li>Log request metadata, not prompt content, unless an audit requirement says otherwise.</li>
+  <li>Treat prompt injection and output handling as application risks that local hosting does not remove.</li>
+</ul>
+
+<h2 id="what-is">What is a secure local LLM deployment?</h2>
+<p>It is an on-premises or private-cloud inference stack where:</p>
+<ul>
+  <li>Prompts, documents, and responses never leave your network boundary.</li>
+  <li>Only authenticated, authorized clients can reach the inference API.</li>
+  <li>Model files are verified, versioned, and stored read-only.</li>
+  <li>Every request is logged without leaking sensitive content into the logs.</li>
+  <li>The host receives patches on a defined schedule.</li>
+</ul>
+
+<h3>Why deploy an LLM locally instead of using a hosted API?</h3>
+<ul>
+  <li><strong>Data residency:</strong> regulated data (legal, medical, financial, client records) stays in-house.</li>
+  <li><strong>Control:</strong> you choose model version, update timing, and retention.</li>
+  <li><strong>Cost predictability:</strong> fixed hardware cost instead of per-token billing at sustained volume.</li>
+  <li><strong>Availability:</strong> inference continues if an external provider has an outage.</li>
+</ul>
+
+<h3>What does local deployment not solve?</h3>
+<ul>
+  <li>Prompt injection and insecure output handling remain application-layer risks.</li>
+  <li>Misconfigured runtimes can expose an unauthenticated API to the LAN.</li>
+  <li>Untrusted model files can contain malicious code if loaded with unsafe formats.</li>
+  <li>Insider access to prompts and logs still requires access control.</li>
+</ul>
+
+<h2 id="threat-model">What threats should a local LLM deployment defend against?</h2>
+<p>Define the threats before choosing controls. The OWASP Top 10 for LLM Applications and the NIST AI Risk Management Framework provide formal taxonomies for these risks (<a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP</a>, <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST</a>).</p>
+  </div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Threats to a local LLM deployment and their primary controls</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Threat</th><th scope="col" class="pb-3 pr-4 font-medium">Example</th><th scope="col" class="pb-3 pr-4 font-medium">Primary control</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Unauthenticated API access</th><td class="py-3 pr-4 text-slate-200">Runtime bound to 0.0.0.0 with no auth</td><td class="py-3 pr-4 text-slate-200">Loopback bind, authenticating reverse proxy</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Malicious model artifact</th><td class="py-3 pr-4 text-slate-200">Pickle-based checkpoint executes code on load</td><td class="py-3 pr-4 text-slate-200">Safetensors or GGUF only, hash verification, staging</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Data exfiltration</th><td class="py-3 pr-4 text-slate-200">Compromised host calls an external endpoint</td><td class="py-3 pr-4 text-slate-200">Default-deny egress</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Prompt injection</th><td class="py-3 pr-4 text-slate-200">Retrieved document instructs the model to leak data</td><td class="py-3 pr-4 text-slate-200">Least-privilege tools, output validation</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Sensitive data in logs</th><td class="py-3 pr-4 text-slate-200">Full prompts stored in plaintext</td><td class="py-3 pr-4 text-slate-200">Metadata-only logging, encryption, retention limits</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Resource exhaustion</th><td class="py-3 pr-4 text-slate-200">One client saturates the GPU</td><td class="py-3 pr-4 text-slate-200">Rate limits, concurrency caps, per-user quotas</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Unpatched components</th><td class="py-3 pr-4 text-slate-200">Known CVE in inference server or driver</td><td class="py-3 pr-4 text-slate-200">Patch cadence, version pinning, staging</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="architecture">What does a secure reference architecture look like?</h2>
+<p>Separate the stack into network tiers so that a compromise of one tier does not expose the others.</p>
+<ol>
+  <li><strong>Client VLAN:</strong> users and applications. Can reach only the reverse proxy on TCP 443.</li>
+  <li><strong>Proxy tier:</strong> terminates TLS, enforces authentication, applies rate limits, and writes access logs.</li>
+  <li><strong>Inference VLAN:</strong> GPU host running the model runtime on loopback or a private interface, with no route to the internet.</li>
+  <li><strong>Management VLAN:</strong> administrator SSH, monitoring, and patch staging only.</li>
+  <li><strong>Model staging host:</strong> the only system allowed to download weights. It transfers verified files inward.</li>
+</ol>
+<p>Virtualized deployments follow the same layout using separate virtual networks and hypervisor firewall rules. I used this tiered approach in the <a href="/projects/sphere-desci-ai-infrastructure">Project S.P.H.E.R.E. AI infrastructure case study</a>.</p>
+  </div>
+  <figure class="my-8">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <img src="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.jpg" alt="Network segmentation diagram: client VLAN, proxy tier, inference VLAN with default-deny egress, and management VLAN" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+    </picture>
+    <figcaption class="mt-3 text-center text-sm text-muted">Four network tiers, with default-deny egress from the inference VLAN.</figcaption>
+  </figure>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="host">How do you harden the host operating system?</h2>
+<ul>
+  <li>Use a minimal server install with no desktop environment and no unused services.</li>
+  <li>Enable automatic security updates for the OS. Hold GPU driver and runtime updates for staged testing.</li>
+  <li>Enforce SSH key authentication. Disable password login and direct root login.</li>
+  <li>Enable full-disk encryption (LUKS) on volumes holding models, prompts, vector stores, and logs.</li>
+  <li>Run the runtime as a dedicated unprivileged user with no shell.</li>
+  <li>Enable mandatory access control (AppArmor or SELinux) in enforcing mode.</li>
+  <li>Synchronize time from an internal NTP source for reliable log correlation.</li>
+</ul>
+<p>Much of this baseline can be applied repeatably with configuration management. See my notes on <a href="/services/it-infrastructure-automation">IT infrastructure automation</a> for how I keep server builds consistent.</p>
+
+<h3>Example: hardened systemd unit for Ollama</h3>
+<pre><code>[Unit]
+Description=Ollama inference server
+After=network-online.target
+
+[Service]
+User=ollama
+Group=ollama
+ExecStart=/usr/local/bin/ollama serve
+Environment="OLLAMA_HOST=127.0.0.1:11434"
+Environment="OLLAMA_MODELS=/var/lib/ollama/models"
+Restart=on-failure
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/ollama
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>Test GPU access after applying these directives. Some driver configurations require additional device permissions.</p>
+
+<h2 id="network">How do you isolate the network?</h2>
+<ul>
+  <li><strong>Bind to loopback.</strong> Ollama listens on 127.0.0.1:11434 by default, and the llama.cpp server also defaults to 127.0.0.1 (<a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a>, <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>). Changing the bind address to 0.0.0.0 exposes the API to every reachable host.</li>
+  <li><strong>Default-deny inbound.</strong> Allow only TCP 443 from the proxy and SSH from the management VLAN.</li>
+  <li><strong>Default-deny outbound.</strong> Block all egress from the inference host. Permit only internal DNS, internal NTP, and an internal package mirror.</li>
+  <li><strong>Disable runtime telemetry and online lookups</strong> where available. Set <code>HF_HUB_OFFLINE=1</code> for Hugging Face tooling so libraries do not fetch from the internet at runtime.</li>
+</ul>
+
+<h3>Example: nftables policy for the inference host</h3>
+<pre><code>table inet llm_host {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iif lo accept
+    ct state established,related accept
+    ip saddr 10.20.0.10 tcp dport 443 accept     # reverse proxy
+    ip saddr 10.99.0.0/24 tcp dport 22 accept    # management VLAN
+  }
+  chain output {
+    type filter hook output priority 0; policy drop;
+    oif lo accept
+    ct state established,related accept
+    ip daddr 10.99.0.53 udp dport 53 accept      # internal DNS
+    ip daddr 10.99.0.123 udp dport 123 accept    # internal NTP
+    ip daddr 10.99.0.80 tcp dport 443 accept     # internal package mirror
+  }
+}</code></pre>
+<p>Adjust the addresses to your environment, and log dropped packets so blocked egress attempts raise an alert.</p>
+
+<h2 id="runtime">How do you harden the inference runtime?</h2>
+<h3>What are the key settings for each runtime?</h3>
+  </div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Default exposure and hardening actions for common local LLM runtimes</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Runtime</th><th scope="col" class="pb-3 pr-4 font-medium">Default exposure</th><th scope="col" class="pb-3 pr-4 font-medium">Hardening actions</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Ollama</th><td class="py-3 pr-4 text-slate-200">Loopback, no built-in user authentication</td><td class="py-3 pr-4 text-slate-200">Keep <code>OLLAMA_HOST</code> on loopback. Place an authenticating proxy in front for remote access.</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">llama.cpp server</th><td class="py-3 pr-4 text-slate-200">Loopback by default</td><td class="py-3 pr-4 text-slate-200">Use the API key option if exposed beyond loopback. Run as an unprivileged user.</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">vLLM</th><td class="py-3 pr-4 text-slate-200">OpenAI-compatible HTTP server</td><td class="py-3 pr-4 text-slate-200">Use the <code>--api-key</code> option, bind to a private interface, and front with a TLS proxy (<a href="https://docs.vllm.ai/" target="_blank" rel="noopener">vLLM docs</a>).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<ul>
+  <li>Pin runtime versions. Do not auto-update production.</li>
+  <li>Set maximum context length, maximum output tokens, and concurrency limits to bound resource use.</li>
+  <li>Disable any model-pull or remote-registry features on the production host.</li>
+  <li>If you use containers, run non-root with a read-only root filesystem, drop all capabilities, and mount model directories read-only.</li>
+</ul>
+
+<h2 id="supply-chain">How do you secure the model supply chain?</h2>
+<p>Model files are executable-adjacent inputs. Treat them like third-party software.</p>
+<ol>
+  <li><strong>Download only on the staging host</strong>, from the publisher's official repository.</li>
+  <li><strong>Record and verify the SHA-256 hash</strong> against the value published by the source.</li>
+  <li><strong>Prefer safe formats.</strong> Use safetensors or GGUF. Avoid pickle-based PyTorch checkpoints from untrusted sources, because unpickling can execute arbitrary code.</li>
+  <li><strong>Review the license</strong> for commercial use and redistribution restrictions.</li>
+  <li><strong>Test in an isolated sandbox</strong> with no network access before promotion.</li>
+  <li><strong>Promote to production</strong> by copying the verified file to a read-only location. Record the model name, version, hash, and approval date in a registry.</li>
+  <li><strong>Never run <code>trust_remote_code=True</code></strong> on unreviewed repositories in production.</li>
+</ol>
+  </div>
+  <figure class="my-8">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <img src="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.jpg" alt="Workflow: download model weights, verify SHA-256 hash, check format, sandbox test, and promote to production" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+    </picture>
+    <figcaption class="mt-3 text-center text-sm text-muted">Model files move through five gates before they reach production.</figcaption>
+  </figure>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<pre><code>sha256sum -c model.sha256
+chown root:ollama /var/lib/ollama/models/model.gguf
+chmod 0440 /var/lib/ollama/models/model.gguf</code></pre>
+
+<h2 id="auth">How do you authenticate and authorize clients?</h2>
+<p>Most local runtimes ship without user-level authentication. Add it at the proxy tier.</p>
+<ul>
+  <li><strong>mTLS or SSO (OIDC)</strong> for human users and internal applications.</li>
+  <li><strong>Per-client API keys</strong> stored in a secrets manager and rotated on a schedule.</li>
+  <li><strong>Role-based access:</strong> restrict which clients may call which models and endpoints.</li>
+  <li><strong>Block administrative endpoints</strong> (model pull, delete, create) at the proxy for all non-admin clients.</li>
+  <li><strong>Rate limit</strong> per client to protect GPU capacity.</li>
+</ul>
+
+<h3>Example: nginx proxy with client certificates and an endpoint allow-list</h3>
+<pre><code>limit_req_zone $ssl_client_s_dn zone=llm:10m rate=5r/s;   # http context
+
+server {
+  listen 443 ssl;
+  server_name llm.internal.example.com;
+
+  ssl_certificate         /etc/ssl/llm/server.crt;
+  ssl_certificate_key     /etc/ssl/llm/server.key;
+  ssl_protocols           TLSv1.2 TLSv1.3;
+  ssl_client_certificate  /etc/ssl/llm/internal-ca.crt;
+  ssl_verify_client       on;
+
+  location ~ ^/(api/chat|api/generate|v1/chat/completions)$ {
+    limit_req zone=llm burst=10 nodelay;
+    proxy_pass http://127.0.0.1:11434;
+    proxy_read_timeout 300s;
+    proxy_buffering off;
+  }
+
+  location / { return 403; }   # blocks pull, delete, create and all other paths
+}</code></pre>
+
+<h2 id="data">How do you protect data at rest and in transit?</h2>
+<ul>
+  <li><strong>In transit:</strong> TLS 1.2 or higher between clients and proxy, and TLS or a loopback-only hop between proxy and runtime.</li>
+  <li><strong>At rest:</strong> LUKS encryption on volumes holding models, vector databases, conversation stores, and logs.</li>
+  <li><strong>Retention:</strong> define a maximum retention period for conversation history and delete on schedule.</li>
+  <li><strong>Classification:</strong> document which data classes may be sent to which model.</li>
+  <li><strong>Backups:</strong> encrypt backups and test restores.</li>
+</ul>
+
+<h2 id="app">How do you handle application-layer risks?</h2>
+<ul>
+  <li><strong>Prompt injection:</strong> treat all retrieved and user-supplied text as untrusted input.</li>
+  <li><strong>Insecure output handling:</strong> never execute model output as code or shell commands without validation. Escape output before rendering it in HTML.</li>
+  <li><strong>Excessive agency:</strong> give tool-using agents the minimum permissions and require human approval for destructive or external actions.</li>
+  <li><strong>RAG access control:</strong> enforce document-level permissions at retrieval time, not only in the user interface.</li>
+  <li><strong>System prompt secrecy:</strong> do not store secrets or credentials in prompts.</li>
+</ul>
+<p>The <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a> covers these categories in detail. If you are deciding who should own these controls, my article on <a href="/blog/ai-transformation-advisor-vs-fractional-cto/">choosing an AI transformation advisor or a fractional CTO</a> explains how to assign decision rights.</p>
+
+<h2 id="logging">What should you log and monitor?</h2>
+<ul>
+  <li><strong>Log:</strong> timestamp, client identity, model name, endpoint, token counts, latency, and status code.</li>
+  <li><strong>Do not log by default:</strong> full prompts and completions. If an audit requires them, store them encrypted with restricted access and a fixed retention period.</li>
+  <li><strong>Forward logs</strong> to a central SIEM or log server on the management VLAN.</li>
+  <li><strong>Alert on:</strong> blocked egress attempts, repeated authentication failures, requests to blocked admin endpoints, GPU or memory saturation, and unexpected process launches.</li>
+  <li><strong>Monitor file integrity</strong> of model directories and runtime binaries.</li>
+</ul>
+
+<h2 id="patching">How do you patch and maintain the deployment?</h2>
+<ol>
+  <li>Maintain a staging host identical to production.</li>
+  <li>Apply OS, driver, and runtime updates on staging first, and run a fixed regression prompt set.</li>
+  <li>Promote to production during a scheduled window with a rollback snapshot.</li>
+  <li>Track security advisories for the runtime, GPU driver, container toolkit, and proxy.</li>
+  <li>Review access lists, API keys, and certificates quarterly.</li>
+</ol>
+
+<h2 id="checklist">Production checklist for secure local LLM deployment</h2>
+<p>Use this list as a go-live gate. Every item should be verifiable by command, configuration file, or log entry.</p>
+  </div>
+  <figure class="my-8">
+    <picture>
+      <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
+      <img src="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.jpg" alt="Infographic checklist of local LLM server hardening controls grouped by host, network, model, access, and operations" width="1200" height="900" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+    </picture>
+  </figure>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h3>Host</h3>
+<ul>
+  <li>&#9744; Minimal OS install, unused services removed</li>
+  <li>&#9744; Full-disk encryption enabled</li>
+  <li>&#9744; SSH keys only; root login disabled</li>
+  <li>&#9744; AppArmor or SELinux enforcing</li>
+  <li>&#9744; Runtime runs as an unprivileged service account</li>
+</ul>
+<h3>Network</h3>
+<ul>
+  <li>&#9744; Runtime bound to loopback or a private interface</li>
+  <li>&#9744; Default-deny inbound firewall</li>
+  <li>&#9744; Default-deny outbound firewall</li>
+  <li>&#9744; Inference VLAN separated from client and management VLANs</li>
+</ul>
+<h3>Model</h3>
+<ul>
+  <li>&#9744; Source verified; SHA-256 recorded and checked</li>
+  <li>&#9744; Safetensors or GGUF format only</li>
+  <li>&#9744; Model files read-only in production</li>
+  <li>&#9744; Model registry with version and approval date</li>
+</ul>
+<h3>Access</h3>
+<ul>
+  <li>&#9744; Authenticating reverse proxy with TLS</li>
+  <li>&#9744; Per-client credentials, rotated</li>
+  <li>&#9744; Admin endpoints blocked for non-admins</li>
+  <li>&#9744; Rate limits and concurrency caps set</li>
+</ul>
+<h3>Operations</h3>
+<ul>
+  <li>&#9744; Metadata-only logging to a central server</li>
+  <li>&#9744; Alerts for egress attempts and authentication failures</li>
+  <li>&#9744; Staging environment and patch cadence defined</li>
+  <li>&#9744; Encrypted, tested backups</li>
+</ul>
+<p>If you want this built and documented for your environment, see my <a href="/services/#secure-local-llm-deployment">secure local LLM deployment services</a>, or read more <a href="/about/">about my background</a>.</p>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="faq">Frequently asked questions</h2>
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is a local LLM more secure than a cloud LLM API?</summary><p class="mt-3 leading-relaxed text-slate-300">Not automatically. A local deployment reduces third-party data exposure, but security depends on your network controls, authentication, patching, and logging. A misconfigured local server can be less secure than a well-run hosted service.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Does Ollama include authentication?</summary><p class="mt-3 leading-relaxed text-slate-300">The standard Ollama server does not provide user-level authentication. Keep it bound to loopback and place an authenticating reverse proxy in front of it for any remote access.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What hardware does a secure local LLM deployment need?</summary><p class="mt-3 leading-relaxed text-slate-300">Requirements depend on model size and quantization. The main constraints are GPU memory for the model plus context cache, and system RAM for any offloaded layers. Size hardware from the model's published memory requirements and your concurrency target.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Can a local LLM run fully air-gapped?</summary><p class="mt-3 leading-relaxed text-slate-300">Yes. Transfer verified model files and updates on controlled media or through a one-way staging process, and disable all runtime network lookups so nothing attempts to reach the internet.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Are GGUF and safetensors files safe to load?</summary><p class="mt-3 leading-relaxed text-slate-300">They are data-oriented formats that do not rely on arbitrary code execution during loading, unlike pickle-based checkpoints. You should still verify hashes and sources, and keep parsers and runtimes patched.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="conclusion">Conclusion</h2>
+<p>A secure local LLM deployment is a set of ordinary infrastructure controls applied to an unusual workload: isolated networks, verified inputs, authenticated access, minimal logging, and disciplined patching. Apply them in that order and verify each with evidence before go-live.</p>
+
+<h2 id="sources">Sources</h2>
+<ol>
+  <li>OWASP GenAI Security Project. <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>. Accessed October 18, 2026.</li>
+  <li>National Institute of Standards and Technology. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>. Accessed October 18, 2026.</li>
+  <li>Ollama. <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama documentation and source repository</a>. Accessed October 18, 2026.</li>
+  <li>ggml-org. <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp server documentation</a>. Accessed October 18, 2026.</li>
+  <li>vLLM Project. <a href="https://docs.vllm.ai/" target="_blank" rel="noopener">vLLM documentation: OpenAI-compatible server</a>. Accessed October 18, 2026.</li>
+</ol>
+<p>Verify default bind addresses, flags, and options against each project's documentation for the version you deploy.</p>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, technology architect in Rochester, New York, wearing a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h2 class="font-display text-xl font-bold text-white">About Michael P. Goodman</h2>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, President of Computer Service Specialists of New York, brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssnewyork">GitHub: github.com/cssnewyork</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">LinkedIn</a>
+    <a class="hover:text-accent" rel="noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/&amp;text=Secure%20Local%20LLM%20Deployment%3A%20Enterprise%20Hardening%20Guide">X</a>
+    <a class="hover:text-accent" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Secure%20Local%20LLM%20Deployment%3A%20Enterprise%20Hardening%20Guide&amp;body=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Need a private LLM that stays private?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I design, build, and document secure local LLM deployments for organizations that cannot send sensitive data to public cloud APIs.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Secure%20local%20LLM%20deployment%20inquiry" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/sphere-virtual-lab">Virtual Lab</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssnewyork" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
