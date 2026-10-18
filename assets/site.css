@@ -423,7 +423,8 @@ nav a.is-current { color: var(--color-text); }
   display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: var(--radius-md);
   background: #fff; border: 1px solid var(--color-border); padding: 12px;
 }
-.company-mark img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.company-mark { position: relative; }
+.company-mark img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: contain; object-position: center; }
 .company-card h3 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
 .company-card p { color: var(--color-text-muted); font-size: var(--text-sm); }
 .company-card p a { color: var(--color-primary); border-bottom: 1px solid transparent; }
@@ -524,8 +525,8 @@ section[id] { scroll-margin-top: 76px; }
 .role-group { margin: var(--space-8) 0 var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-faint); }
 .role-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: 0; }
 .role-list li { display: grid; grid-template-columns: 216px 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; border-top: 1px solid var(--color-divider); }
-.role-logo { width: 216px; height: 80px; padding: 10px 14px; display: grid; place-items: center; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.role-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 56px; object-fit: contain; }
+.role-logo { position: relative; width: 216px; height: 80px; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.role-logo img { position: absolute; inset: 10px 14px; width: calc(100% - 28px); height: calc(100% - 20px); object-fit: contain; object-position: center; }
 .role-body h4 { font-size: var(--text-base); margin: 0 0 2px; }
 .role-body p { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .role-body a { color: var(--color-primary); }
