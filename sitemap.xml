@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://michaelpgoodman.com/</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://michaelpgoodman.com/about/</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://michaelpgoodman.com/services/</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://michaelpgoodman.com/services/it-infrastructure-automation</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://michaelpgoodman.com/projects/sphere-desci-ai-infrastructure</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://michaelpgoodman.com/blog/</loc><lastmod>2026-10-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/</loc><lastmod>2026-10-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-hero-1600.jpg</image:loc><image:title>AI transformation advisor vs fractional CTO</image:title></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-advisor-or-fractional-cto-decision-guide-1200.jpg</image:loc><image:title>Advisor or fractional CTO decision guide</image:title></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-engagement-lifecycle-diagram-1200.jpg</image:loc><image:title>AI transformation engagement lifecycle</image:title></image:image>
+  </url>
 </urlset>
