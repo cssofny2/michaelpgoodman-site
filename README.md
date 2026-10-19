@@ -28,7 +28,7 @@ assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
 assets/img/og-image.jpg             Social share preview image
 assets/img/michael-p-goodman-headshot-*   Professional headshot (AVIF/WebP/JPEG, 400/800/1200)
-assets/img/photos/                  Work and portrait photos (WebP + JPEG, 400/800/1200; 2048 JPEG for press downloads)
+assets/img/photos/                  Work and portrait photos (WebP + JPEG, 400/800/1200; 2048 JPEG for press downloads; the network-rack photo tops out at its native 720 and the brick-wall portrait at 800 to avoid upscaling)
 assets/tailwind.css                 Compiled Tailwind CSS used by services, case study, blog and Virtual Lab pages
 assets/chrome.css                   Shared header and footer styles (all pages)
 assets/vlab-core.js  vlab.js        SPHERE Virtual Lab feed: shared renderer + live GitHub loader
