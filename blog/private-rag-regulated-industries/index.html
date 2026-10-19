@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private RAG for Regulated Industries | Michael P. Goodman</title>
+  <meta name="description" content="How to design a private retrieval-augmented generation (RAG) system for law, healthcare, and finance: architecture, access control, vector store security, audit logging.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/private-rag-regulated-industries/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Private RAG for Regulated Industries: Architecture and Security Guide">
+  <meta property="og:description" content="How to design a private retrieval-augmented generation (RAG) system for law, healthcare, and finance: architecture, access control, vector store security, audit logging.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/private-rag-regulated-industries/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private RAG for Regulated Industries: Architecture and Security Guide">
+  <meta name="twitter:description" content="How to design a private retrieval-augmented generation (RAG) system for law, healthcare, and finance: architecture, access control, vector store security, audit logging.">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/og-image.jpg">
+  <meta property="article:published_time" content="2026-10-19T14:45:00-04:00">
+  <meta property="article:modified_time" content="2026-10-19T14:45:00-04:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Private AI infrastructure">
+  <meta property="article:tag" content="private RAG">
+  <meta property="article:tag" content="RAG for regulated industries">
+  <meta property="article:tag" content="private enterprise RAG">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "url": "https://michaelpgoodman.com/",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-1200.jpg",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/#article",
+      "headline": "Private RAG for Regulated Industries: Architecture and Security Guide",
+      "description": "How to design a private retrieval-augmented generation (RAG) system for law, healthcare, and finance: architecture, access control, vector store security, audit logging.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-10-19T14:45:00-04:00",
+      "dateModified": "2026-10-19T14:45:00-04:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/#webpage"
+      },
+      "articleSection": "Private AI infrastructure",
+      "keywords": "private rag, rag for regulated industries, secure rag architecture, private enterprise rag, hipaa rag, on-premises rag",
+      "wordCount": 1878,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "OWASP Top 10 for LLM Applications",
+          "url": "https://genai.owasp.org/llm-top-10/"
+        },
+        {
+          "@type": "WebPage",
+          "name": "AI Risk Management Framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        },
+        {
+          "@type": "WebPage",
+          "name": "The HIPAA Security Rule",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/#webpage",
+      "url": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/",
+      "name": "Private RAG for Regulated Industries: Architecture and Security Guide",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Private RAG for Regulated Industries",
+          "item": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between RAG and fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RAG retrieves relevant passages from your documents at question time and gives them to the model, so answers can cite current sources and you can change or delete documents without retraining. Fine-tuning changes the model's weights using training data, which makes individual facts harder to update or remove. For document question answering in regulated settings, RAG is usually the easier approach to control and audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a private RAG system automatically HIPAA compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Compliance depends on how the whole system and your organization handle protected health information, including policies, agreements, access control, audit logging, and risk analysis. A private deployment removes the outside AI provider from the data path, but you still have to implement and document the safeguards. Confirm requirements with your compliance counsel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can RAG leak documents a user should not see?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if permissions are not enforced at retrieval time. If the retrieval service returns chunks without checking the user's access, the model can quote them. Store each document's access list with its chunks and apply it as a hard filter in the vector query, before any text reaches the model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do embeddings contain sensitive data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can. Embeddings are derived from your text, and research has shown that information can sometimes be inferred or reconstructed from them. Vector stores also typically hold the original chunk text. Protect the vector store with the same encryption, authentication, and retention rules as the source documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hardware does a private RAG system need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the model size, the number of concurrent users, and the volume of documents. The main resources are GPU memory for the language model, memory and storage for the vector index, and CPU capacity for ingestion. Size it from a pilot with your real documents and real questions rather than from a generic estimate."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/projects/sphere-virtual-lab">Virtual Lab</a><a href="/projects/sphere-desci-ai-infrastructure">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="mailto:info@michaelpgoodman.com?subject=Website%20inquiry">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Secure Local LLM Deployment</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Private RAG for Regulated Industries: Architecture and Security Guide</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-19">October 19, 2026</time> · Updated <time datetime="2026-10-19">October 19, 2026</time> · 8 min read</p>
+  </header>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p><strong>A private RAG system answers questions from your own documents using a language model that runs entirely inside your security boundary. Documents, embeddings, prompts, and answers never reach a third-party API. For law, healthcare, and finance, the hard part is not the model. It is making sure the system only retrieves what each user is allowed to see, and proving it afterward.</strong></p>
+<p>This guide walks through the architecture I use for <a href="/services/#private-enterprise-rag">private enterprise RAG</a>, the controls that matter in regulated environments, and the mistakes that most often undo them. It pairs with my guide to <a href="/blog/secure-local-llm-deployment/">secure local LLM deployment</a>, which covers hardening the inference host itself.</p>
+<p>This is engineering guidance, not legal advice. Which rules apply to you depends on your data and your jurisdiction, so confirm requirements with your compliance counsel.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+  <li>Keep every stage of the pipeline (ingestion, embedding, vector store, retrieval, generation) inside one controlled boundary.</li>
+  <li>Enforce document-level permissions at retrieval time, using metadata filters. Never rely on the prompt to hide content.</li>
+  <li>Treat embeddings and the vector store as sensitive as the source documents.</li>
+  <li>Treat retrieved text as untrusted input, because documents can carry instructions meant for the model.</li>
+  <li>Require citations, log every retrieval, and make deletion propagate to the index.</li>
+</ul>
+
+<h2 id="what-is">What is private RAG?</h2>
+<p>Retrieval-augmented generation (RAG) gives a language model relevant passages from your own content at question time, so answers are grounded in your documents instead of only in what the model learned during training. The model reads the retrieved passages and writes an answer, ideally with citations to them.</p>
+<p>"Private" means the whole chain runs on infrastructure you control, whether that is on-premises hardware or a private network you manage. No document text, embedding, or prompt is sent to an outside service.</p>
+
+<h3>Why do regulated organizations need it?</h3>
+<ul>
+  <li><strong>Confidentiality duties:</strong> client files, patient records, and account data often cannot be disclosed to additional processors without contracts, assessments, and approvals.</li>
+  <li><strong>Data residency:</strong> some data must stay in a defined location or under defined administrative control.</li>
+  <li><strong>Auditability:</strong> you must show who accessed what, and answer questions about it later.</li>
+  <li><strong>Control over change:</strong> you decide when models and indexes change, and you can freeze a version for a review.</li>
+</ul>
+
+<h3>What does private RAG not solve?</h3>
+<p>Running locally removes one class of exposure, the third-party provider. It does not fix weak access control, poor document hygiene, or a model that follows instructions hidden in a file. Those are design problems, and they are the subject of the rest of this guide.</p>
+
+<h2 id="architecture">What does a private RAG reference architecture look like?</h2>
+<p>A typical private RAG pipeline has six stages, all inside the boundary:</p>
+<ol>
+  <li><strong>Sources:</strong> file shares, document management systems, email archives, or databases. Connect read-only and use a service account with the narrowest scope that works.</li>
+  <li><strong>Ingestion:</strong> extracts text, cleans it, and splits it into chunks. This is where document permissions must be captured.</li>
+  <li><strong>Embedding:</strong> a locally hosted embedding model turns each chunk into a vector.</li>
+  <li><strong>Vector store:</strong> stores vectors alongside the text and its metadata (source, owner, classification, and the groups allowed to read it).</li>
+  <li><strong>Retrieval service:</strong> takes a question and the user's identity, filters by permission, and returns the best-matching chunks.</li>
+  <li><strong>Generation:</strong> a local language model answers using only the retrieved chunks and returns citations.</li>
+</ol>
+<p>Put an authenticated gateway in front of the retrieval and generation services, and block outbound internet access from the hosts that run them. The network and host controls are the same ones described in the <a href="/blog/secure-local-llm-deployment/">local LLM hardening guide</a>.</p>
+
+<h2 id="access-control">How do you enforce who can see what?</h2>
+<p>This is the control that matters most. A RAG system can quietly become a search engine that ignores your existing permissions, so that an intern's question surfaces a partner's privileged memo.</p>
+<ul>
+  <li><strong>Capture permissions at ingestion.</strong> Store the source system's access list (users or groups) as metadata on every chunk.</li>
+  <li><strong>Filter at retrieval, before ranking.</strong> Pass the authenticated user's identity and groups to the retrieval service and apply them as a hard filter in the vector query. Chunks the user cannot read must never reach the model.</li>
+  <li><strong>Do not use the prompt as a security control.</strong> An instruction such as "only answer from documents the user may see" is not enforcement. The model cannot be relied on to withhold text it has been given.</li>
+  <li><strong>Keep permissions fresh.</strong> When access changes in the source system, update the metadata promptly. Stale permissions are a common way for access to outlive its approval.</li>
+  <li><strong>Separate sensitive collections.</strong> Where policy demands it (for example, one client matter or one patient population), use separate indexes rather than relying only on filters.</li>
+</ul>
+
+<h2 id="vector-store">How do you secure the vector store?</h2>
+<p>Embeddings are not a safe, anonymized copy of your documents. Research has shown that text can sometimes be reconstructed or inferred from embeddings, and the vector store usually holds the original text as well. Handle it as a primary data store:</p>
+<ul>
+  <li>Encrypt data at rest and in transit, and manage keys under your own control.</li>
+  <li>Require authentication for every client, and restrict network access to the retrieval service only.</li>
+  <li>Back up the store and test restores, since a rebuilt index must keep its permission metadata.</li>
+  <li>Apply the same retention and legal-hold rules you apply to the source documents.</li>
+</ul>
+<p>The OWASP Top 10 for LLM Applications lists weaknesses in vectors and embeddings, and sensitive information disclosure, as distinct risks for exactly this reason.</p>
+
+<h2 id="untrusted-content">Why is retrieved content untrusted?</h2>
+<p>Retrieved passages are text written by someone, and some of it may be written by an attacker: a pasted email, a shared document, a scanned PDF with hidden text. If a passage contains instructions, a model may follow them. This is indirect prompt injection.</p>
+<ul>
+  <li>Give the model a fixed system instruction that retrieved text is reference material, not commands.</li>
+  <li>Give the model no tools it does not need. A RAG assistant that can only answer questions has far less to abuse than one that can send email or write files.</li>
+  <li>Validate and constrain output where it feeds another system. Never execute model output directly.</li>
+  <li>Review which sources are ingested. Content from external senders deserves more scrutiny than internal policy documents.</li>
+</ul>
+
+<h2 id="citations">How do you keep answers accurate and checkable?</h2>
+<ul>
+  <li><strong>Require citations.</strong> Every claim should point to the chunk and source document it came from, so a reviewer can verify it quickly.</li>
+  <li><strong>Allow "I don't know."</strong> If retrieval returns nothing relevant, the system should say so instead of improvising.</li>
+  <li><strong>Test with real questions.</strong> Build a set of questions with known answers from your own documents, and rerun it after any change to the model, the chunking, or the embedding model.</li>
+  <li><strong>Keep a human in the loop</strong> for decisions that affect clients, patients, or customers. RAG assists review. It does not replace it.</li>
+</ul>
+
+<h2 id="data-handling">How do you handle personal and regulated data?</h2>
+<p>Start by knowing what you are indexing. Classify sources before ingestion and exclude anything the use case does not need. Data you never index cannot leak from the index.</p>
+<p>For health information, the HIPAA Security Rule's technical safeguards are a useful checklist even outside healthcare: access control, audit controls, integrity protection, authentication, and transmission security. Map each to a concrete control in your pipeline: authenticated users, retrieval logs, hashes or versioning for source documents, and encrypted connections between services. For other regimes, such as financial-sector or state privacy rules, do the same mapping with your counsel.</p>
+
+<h2 id="logging">What should you log and monitor?</h2>
+<ul>
+  <li><strong>Who asked what, and when:</strong> user identity, timestamp, and a request ID.</li>
+  <li><strong>What was retrieved:</strong> the document and chunk IDs returned, and the filters applied. This is how you answer "who saw this document?"</li>
+  <li><strong>Which model and index versions answered,</strong> so results can be reproduced.</li>
+  <li><strong>Denials and anomalies:</strong> failed authentication, unusually broad queries, and bulk retrieval by one user.</li>
+</ul>
+<p>Decide deliberately whether to store question and answer text. Prompts often contain the sensitive details. If you keep them for audit, protect the log like the source data and set a retention period.</p>
+
+<h2 id="lifecycle">How do you manage updates and deletion?</h2>
+<ul>
+  <li><strong>Deletion must propagate.</strong> When a document is deleted, expired, or placed under a hold, remove or flag its chunks and vectors, including backups and caches, according to policy.</li>
+  <li><strong>Re-index on a schedule,</strong> and re-index fully when you change the embedding model, since vectors from different models are not comparable.</li>
+  <li><strong>Version everything:</strong> the model, the embedding model, the chunking settings, and the index. A frozen, documented version is easier to defend in a review.</li>
+  <li><strong>Govern the system.</strong> The NIST AI Risk Management Framework and its Generative AI Profile give a structure for mapping, measuring, and managing the risks of a system like this.</li>
+</ul>
+
+<h2 id="checklist">Production checklist for private RAG</h2>
+<h3>Data and access</h3>
+<ul>
+  <li>Sources are classified, and only needed content is ingested.</li>
+  <li>Source permissions are stored as chunk metadata and enforced as a filter at retrieval.</li>
+  <li>Permission changes in the source system reach the index promptly.</li>
+</ul>
+<h3>Infrastructure</h3>
+<ul>
+  <li>Every component runs inside the boundary with no unrestricted outbound access.</li>
+  <li>The vector store is encrypted, authenticated, and reachable only from the retrieval service.</li>
+  <li>Backups are encrypted and restores are tested.</li>
+</ul>
+<h3>Model behavior</h3>
+<ul>
+  <li>Retrieved text is treated as untrusted, and the model has no unnecessary tools.</li>
+  <li>Answers include citations, and the system can decline when nothing relevant is found.</li>
+  <li>An evaluation set runs after every change.</li>
+</ul>
+<h3>Operations</h3>
+<ul>
+  <li>Logs record user, query time, retrieved document IDs, and model and index versions.</li>
+  <li>Deletion and legal holds propagate to the index and its backups.</li>
+  <li>Owners, review cadence, and an incident process are documented.</li>
+</ul>
+
+<h2 id="faq">Frequently asked questions</h2>
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What is the difference between RAG and fine-tuning?</summary><p class="mt-3 leading-relaxed text-slate-300">RAG retrieves relevant passages from your documents at question time and gives them to the model, so answers can cite current sources and you can change or delete documents without retraining. Fine-tuning changes the model&#x27;s weights using training data, which makes individual facts harder to update or remove. For document question answering in regulated settings, RAG is usually the easier approach to control and audit.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is a private RAG system automatically HIPAA compliant?</summary><p class="mt-3 leading-relaxed text-slate-300">No. Compliance depends on how the whole system and your organization handle protected health information, including policies, agreements, access control, audit logging, and risk analysis. A private deployment removes the outside AI provider from the data path, but you still have to implement and document the safeguards. Confirm requirements with your compliance counsel.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Can RAG leak documents a user should not see?</summary><p class="mt-3 leading-relaxed text-slate-300">Yes, if permissions are not enforced at retrieval time. If the retrieval service returns chunks without checking the user&#x27;s access, the model can quote them. Store each document&#x27;s access list with its chunks and apply it as a hard filter in the vector query, before any text reaches the model.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Do embeddings contain sensitive data?</summary><p class="mt-3 leading-relaxed text-slate-300">They can. Embeddings are derived from your text, and research has shown that information can sometimes be inferred or reconstructed from them. Vector stores also typically hold the original chunk text. Protect the vector store with the same encryption, authentication, and retention rules as the source documents.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What hardware does a private RAG system need?</summary><p class="mt-3 leading-relaxed text-slate-300">It depends on the model size, the number of concurrent users, and the volume of documents. The main resources are GPU memory for the language model, memory and storage for the vector index, and CPU capacity for ingestion. Size it from a pilot with your real documents and real questions rather than from a generic estimate.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="conclusion">Conclusion</h2>
+<p>Private RAG is a data-access problem wearing an AI costume. Keep the pipeline inside one boundary, enforce each user's permissions at retrieval time, treat embeddings and retrieved text with suspicion, and log enough to answer who saw what. Do those four things and the model becomes the easy part.</p>
+
+<h2 id="sources">Sources</h2>
+<ol>
+  <li>OWASP GenAI Security Project. <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>. Accessed October 19, 2026.</li>
+  <li>National Institute of Standards and Technology. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>. Accessed October 19, 2026.</li>
+  <li>National Institute of Standards and Technology. <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)</a>. Accessed October 19, 2026.</li>
+  <li>U.S. Department of Health and Human Services. <a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html" target="_blank" rel="noopener">The HIPAA Security Rule</a>. Accessed October 19, 2026.</li>
+</ol>
+<p>Verify requirements against the current text of each framework and with your own counsel before relying on this guide.</p>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, technology architect in Rochester, New York, wearing a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h2 class="font-display text-xl font-bold text-white">About Michael P. Goodman</h2>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, President of Computer Service Specialists of New York, brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/private-rag-regulated-industries/">LinkedIn</a>
+    <a class="hover:text-accent" rel="noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/private-rag-regulated-industries/&amp;text=Private%20RAG%20for%20Regulated%20Industries%3A%20Architecture%20and%20Security%20Guide">X</a>
+    <a class="hover:text-accent" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/private-rag-regulated-industries/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Private%20RAG%20for%20Regulated%20Industries%3A%20Architecture%20and%20Security%20Guide&amp;body=https://michaelpgoodman.com/blog/private-rag-regulated-industries/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Need private RAG that respects your permissions?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I design and build private RAG systems for organizations in law, healthcare, and finance that cannot send sensitive documents to public cloud APIs.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
+      <a href="mailto:info@michaelpgoodman.com?subject=Private%20RAG%20inquiry" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/sphere-virtual-lab">Virtual Lab</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/projects/sphere-desci-ai-infrastructure">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
