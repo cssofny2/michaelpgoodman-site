@@ -28,7 +28,8 @@
   <meta name="theme-color" content="#0b0d11">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
   <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
@@ -334,7 +335,7 @@
       </ul>
       <h3 class="mt-6 font-display text-xl font-bold text-white">Core strengths</h3>
       <p class="mt-3 text-slate-300">Advanced networking, virtualization, Windows Server, Python automation, SEO, and web design.</p>
-      <img src="/assets/img/project-ai.webp" alt="Illustration of a local AI server with a glowing neural network graph, representing a self-hosted AI architecture" width="1000" height="750" class="mt-6 rounded-xl" loading="lazy">
+      <img src="/assets/img/project-ai.webp" srcset="/assets/img/project-ai-480.webp 480w, /assets/img/project-ai-720.webp 720w, /assets/img/project-ai.webp 1000w" sizes="(min-width: 768px) 50vw, 100vw" alt="Illustration of a local AI server with a glowing neural network graph, representing a self-hosted AI architecture" width="1000" height="750" class="mt-6 rounded-xl" loading="lazy">
     </aside>
   </div>
 </section>

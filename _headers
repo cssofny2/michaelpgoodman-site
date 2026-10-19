@@ -1,5 +1,6 @@
 /
-  Link: </assets/img/hero-amber.jpg>; rel=preload; as=image; fetchpriority=high
+  Link: </assets/img/hero-amber-960.webp>; rel=preload; as=image; type="image/webp"; media="(max-width: 900px)"; fetchpriority=high
+  Link: </assets/img/hero-amber.webp>; rel=preload; as=image; type="image/webp"; media="(min-width: 901px)"; fetchpriority=high
 
 /*
   X-Content-Type-Options: nosniff
@@ -9,7 +10,7 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com; font-src 'self' data: https://cdn.fontshare.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
 /assets/img/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 /assets/site.css
   Cache-Control: public, max-age=0, must-revalidate

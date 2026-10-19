@@ -35,10 +35,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="assets/site.css?v=20261018b">
+  <link rel="stylesheet" href="assets/site.css?v=20261019a">
   <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
   <script type="application/ld+json">
 {
@@ -396,7 +397,7 @@
     </div>
 
     <article class="project">
-      <div class="project-media"><img src="assets/img/project-ai.webp" alt="Abstract illustration of a local AI server with a glowing neural network graph, representing a self-hosted AI architecture" loading="lazy" width="1000" height="750"></div>
+      <div class="project-media"><img src="assets/img/project-ai.webp" srcset="assets/img/project-ai-480.webp 480w, assets/img/project-ai-720.webp 720w, assets/img/project-ai.webp 1000w" sizes="(min-width: 768px) 50vw, 100vw" alt="Abstract illustration of a local AI server with a glowing neural network graph, representing a self-hosted AI architecture" loading="lazy" width="1000" height="750"></div>
       <div>
         <div class="project-num">01</div>
         <div class="tags">LOCAL AI · RAG · PYTHON · OLLAMA</div>
@@ -409,7 +410,7 @@
     </article>
 
     <article class="project">
-      <div class="project-media"><img src="assets/img/project-map.webp" alt="Abstract illustration of a topographic map with connected location markers, representing a property geocoding and quoting engine" loading="lazy" width="1000" height="750"></div>
+      <div class="project-media"><img src="assets/img/project-map.webp" srcset="assets/img/project-map-480.webp 480w, assets/img/project-map-720.webp 720w, assets/img/project-map.webp 1000w" sizes="(min-width: 768px) 50vw, 100vw" alt="Abstract illustration of a topographic map with connected location markers, representing a property geocoding and quoting engine" loading="lazy" width="1000" height="750"></div>
       <div>
         <div class="project-num">02</div>
         <div class="tags">FASTAPI · JAVASCRIPT · GEO DATA · SQLITE</div>
@@ -420,7 +421,7 @@
     </article>
 
     <article class="project">
-      <div class="project-media"><img src="assets/img/project-resilience.webp" alt="Abstract illustration of a server rack protected by a shield motif, representing infrastructure resilience and disaster recovery" loading="lazy" width="1000" height="750"></div>
+      <div class="project-media"><img src="assets/img/project-resilience.webp" srcset="assets/img/project-resilience-480.webp 480w, assets/img/project-resilience-720.webp 720w, assets/img/project-resilience.webp 1000w" sizes="(min-width: 768px) 50vw, 100vw" alt="Abstract illustration of a server rack protected by a shield motif, representing infrastructure resilience and disaster recovery" loading="lazy" width="1000" height="750"></div>
       <div>
         <div class="project-num">03</div>
         <div class="tags">NETWORKING · WINDOWS · VIRTUALIZATION · RECOVERY</div>
