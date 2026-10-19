@@ -76,7 +76,15 @@ region('COMMITS', core.renderCommits(data));
 region('NOTE', core.renderNote(data, false));
 region('DATA', JSON.stringify(data));
 html = html.replace(/("softwareVersion": ")[^"]*(")/, `$1${data.version}$2`);
-html = html.replace(/("dateModified": ")[^"]*(")/, `$1${data.generated || prev.generated}$2`);
+// Full ISO 8601 timestamp with Eastern offset (schema.org / Google reject date-only dateModified).
+const nyStamp = (d = new Date()) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'longOffset' }).formatToParts(d).map((x) => [x.type, x.value]));
+  const off = (p.timeZoneName.replace('GMT', '') || '+00:00').replace(/^([+-])(\d):/, '$10$2:');
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${off}`;
+};
+if (!same || !/"dateModified": "\d{4}-\d{2}-\d{2}T/.test(html)) {
+  html = html.replace(/("dateModified": ")[^"]*(")/, `$1${nyStamp()}$2`);
+}
 writeFileSync(PAGE, html);
 writeFileSync(DATA, JSON.stringify(data, null, 2) + '\n');
 console.log(`vlab snapshot: v${data.version}, ${data.releases.length} releases, ${data.commits.length} commits, ${same ? 'unchanged' : 'updated'}`);
