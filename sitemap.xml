@@ -219,4 +219,10 @@
         <image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-smiling-portrait-pink-shirt-1200.jpg</image:loc>
       </image:image>
   </url>
+  <url>
+    <loc>https://michaelpgoodman.com/contact/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
