@@ -26,7 +26,8 @@ assets/site.css                     Design system (light + dark themes, responsi
 assets/michael-p-goodman-resume.pdf One-page résumé, linked from the site
 assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
-assets/img/og-image.jpg             Social share preview image
+assets/img/og-image.jpg             Social share preview image (homepage)
+assets/og/og-<page>.webp            Per-page share cards, generated (see scripts/generate_og_images.py)
 assets/img/michael-p-goodman-headshot-*   Professional headshot (AVIF/WebP/JPEG, 400/800/1200)
 assets/img/photos/                  Work and portrait photos (WebP + JPEG, 400/800/1200; 2048 JPEG for press downloads; the brick-wall portrait tops out at its native 800 to avoid upscaling)
 assets/tailwind.css                 Compiled Tailwind CSS used by services, case study, blog and Virtual Lab pages
