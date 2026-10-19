@@ -1,4 +1,4 @@
-/* Live feed for /projects/sphere-virtual-lab: reads the public GitHub repository in the visitor's browser. */
+/* Live feed for /projects/sphere-virtual-lab/: reads the public GitHub repository in the visitor's browser. */
 (function () {
   'use strict';
   var C = window.VLabCore;

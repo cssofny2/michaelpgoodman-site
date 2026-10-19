@@ -1,0 +1,8 @@
+# Retired slug -> canonical case study (301)
+/projects/sphere-desci-ai-infrastructure       /case-study/  301
+/projects/sphere-desci-ai-infrastructure/      /case-study/  301
+/projects/sphere-desci-ai-infrastructure.html  /case-study/  301
+
+# Trailing-slash normalization (301)
+/services/it-infrastructure-automation.html  /services/it-infrastructure-automation/  301
+/projects/sphere-virtual-lab.html            /projects/sphere-virtual-lab/            301

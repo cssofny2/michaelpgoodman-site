@@ -30,12 +30,12 @@ jobs:
         run: node scripts/vlab-snapshot.mjs
       - name: Commit changes
         run: |
-          if git diff --quiet -- projects/sphere-virtual-lab.html assets/data/vlab.json; then
+          if git diff --quiet -- projects/sphere-virtual-lab/index.html assets/data/vlab.json; then
             echo "No changes."
             exit 0
           fi
           git config user.name "vlab-snapshot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/sphere-virtual-lab.html assets/data/vlab.json
+          git add projects/sphere-virtual-lab/index.html assets/data/vlab.json
           git commit -m "Refresh SPHERE Virtual Lab snapshot from GitHub"
           git push
