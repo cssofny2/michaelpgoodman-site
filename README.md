@@ -20,6 +20,7 @@ index.html                          Homepage: hero, capabilities, projects, proc
 about/  services/  projects/        Inner pages (services hub + spokes, case study)
 blog/                               Blog index and posts (/blog/<slug>/index.html)
 media-kit/                          Printable media kit
+photos/                             Photo gallery (on-site work and portraits)
 sitemap.xml  robots.txt  _headers   Crawler files and Cloudflare headers
 assets/site.css                     Design system (light + dark themes, responsive)
 assets/michael-p-goodman-resume.pdf One-page résumé, linked from the site
@@ -27,6 +28,7 @@ assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
 assets/img/og-image.jpg             Social share preview image
 assets/img/michael-p-goodman-headshot-*   Professional headshot (AVIF/WebP/JPEG, 400/800/1200)
+assets/img/photos/                  Work and portrait photos (WebP + JPEG, 400/800/1200; 2048 JPEG for press downloads)
 assets/tailwind.css                 Compiled Tailwind CSS used by services, case study, blog and Virtual Lab pages
 assets/chrome.css                   Shared header and footer styles (all pages)
 assets/vlab-core.js  vlab.js        SPHERE Virtual Lab feed: shared renderer + live GitHub loader
