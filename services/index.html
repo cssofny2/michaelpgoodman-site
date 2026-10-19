@@ -66,16 +66,22 @@
       "sameAs": [
         "https://www.linkedin.com/in/michaelpgoodman-ny/",
         "https://github.com/cssofny2",
-        "https://www.facebook.com/profile.php?id=61594396594917",
-        "https://spheredesci.org/",
-        "https://fieldsofgreenrochester.com/"
+        "https://www.facebook.com/profile.php?id=61594396594917"
       ],
       "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
-      "worksFor": {
-        "@type": "Organization",
-        "@id": "https://michaelpgoodman.com/#css-ny",
-        "name": "Computer Service Specialists of New York"
-      },
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York"
+        },
+        {
+          "@id": "https://michaelpgoodman.com/#sphere"
+        },
+        {
+          "@id": "https://michaelpgoodman.com/#fieldsofgreen"
+        }
+      ],
       "mainEntityOfPage": "https://michaelpgoodman.com/about/"
     },
     {
@@ -92,7 +98,7 @@
         "@id": "https://michaelpgoodman.com/#person"
       },
       "datePublished": "2026-10-18T12:00:00-04:00",
-      "dateModified": "2026-10-18T12:00:00-04:00",
+      "dateModified": "2026-10-19T14:50:00-04:00",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://michaelpgoodman.com/assets/img/og-image.jpg",
@@ -129,10 +135,16 @@
       "provider": {
         "@id": "https://michaelpgoodman.com/#person"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "United States"
-      },
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
       "serviceType": "Local AI deployment, private RAG architecture, and IT infrastructure automation",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -143,7 +155,8 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Secure Local LLM Deployment",
-              "url": "https://michaelpgoodman.com/services/#secure-local-llm-deployment"
+              "url": "https://michaelpgoodman.com/services/#secure-local-llm-deployment",
+              "description": "Ubuntu GPU node configuration, Ollama local inference, network isolation, RBAC authentication, and audit logging for private or air-gapped language models."
             }
           },
           {
@@ -151,7 +164,8 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Private Enterprise RAG Architecture",
-              "url": "https://michaelpgoodman.com/services/#private-enterprise-rag"
+              "url": "https://michaelpgoodman.com/services/#private-enterprise-rag",
+              "description": "Private document search and synthesis using LlamaIndex orchestration, Qdrant vector stores, FastAPI service layers, and source-cited outputs that never leave the corporate boundary."
             }
           },
           {
@@ -159,10 +173,23 @@
             "itemOffered": {
               "@type": "Service",
               "name": "IT Infrastructure Automation",
-              "url": "https://michaelpgoodman.com/services/it-infrastructure-automation"
+              "url": "https://michaelpgoodman.com/services/it-infrastructure-automation",
+              "description": "Automated Windows Server health verification, Active Directory hygiene, AI-assisted helpdesk triage, co-managed IT escalation engineering, and disaster recovery planning using PowerShell and Python."
             }
           }
         ]
+      },
+      "description": "Remote-first and Rochester, NY consulting practice delivering sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG, and IT infrastructure automation for regulated industries.",
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "telephone": "+1-585-748-0966",
+      "email": "info@michaelpgoodman.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
       }
     },
     {
