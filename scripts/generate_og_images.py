@@ -17,7 +17,9 @@ Usage:
 """
 
 import argparse
+import hashlib
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -28,6 +30,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "scripts" / "fonts"
 OUT_DIR = ROOT / "assets" / "og"
+MANIFEST = OUT_DIR / "manifest.json"
+SCRIPT_BYTES = Path(__file__).read_bytes()
 SITE_URL = "https://michaelpgoodman.com"
 AUTHOR = "Michael P. Goodman"
 DOMAIN = "michaelpgoodman.com"
@@ -237,8 +241,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if cards or tags are stale")
     ap.add_argument("--format", choices=("webp", "jpg"), default="webp", help="card image format (default: webp)")
+    ap.add_argument("--force", action="store_true", help="re-render every card even if its inputs are unchanged")
     args = ap.parse_args()
     ext = args.format
+
+    # The manifest records what each card was rendered from, so unchanged pages are
+    # never re-encoded (keeps CI commits free of binary churn).
+    try:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        manifest = {}
 
     stale = False
     generated = 0
@@ -276,26 +288,37 @@ def main() -> int:
         new_doc = set_content(new_doc, "property", "og:image:alt", alt)
         new_doc = set_content(new_doc, "name", "twitter:image:alt", alt)
 
-        needs_card = not dest.exists()
+        category = category_for(path)
+        fingerprint = hashlib.sha256(
+            SCRIPT_BYTES + "\0".join([headline, subline, category, ext]).encode("utf-8")
+        ).hexdigest()[:16]
+        needs_card = args.force or not dest.exists() or manifest.get(filename) != fingerprint
         needs_tags = new_doc != doc
 
         if args.check:
             if needs_card or needs_tags:
                 stale = True
-                print(f"STALE  {path}  (card {'missing' if needs_card else 'ok'}, tags {'outdated' if needs_tags else 'ok'})")
+                print(f"STALE  {path}  (card {'outdated' if needs_card else 'ok'}, tags {'outdated' if needs_tags else 'ok'})")
             else:
                 print(f"ok     {path}")
             continue
 
-        save_card(render_card(headline, subline, category_for(path)), dest, ext)
-        generated += 1
+        if needs_card:
+            save_card(render_card(headline, subline, category), dest, ext)
+            manifest[filename] = fingerprint
+            generated += 1
         if needs_tags:
             page.write_text(new_doc, encoding="utf-8")
-        print(f"card   {path}  ->  assets/og/{filename}{'  (tags updated)' if needs_tags else ''}")
+        if needs_card or needs_tags:
+            print(f"card   {path}  ->  assets/og/{filename}{'  (rendered)' if needs_card else ''}{'  (tags updated)' if needs_tags else ''}")
+        else:
+            print(f"ok     {path}")
 
     if args.check:
         return 1 if stale else 0
-    print(f"\nGenerated {generated} card(s) in {OUT_DIR.relative_to(ROOT)}/")
+    if generated:
+        MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), indent=2) + "\n", encoding="utf-8")
+    print(f"\nRendered {generated} card(s) in {OUT_DIR.relative_to(ROOT)}/")
     return 0
 
 

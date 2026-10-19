@@ -1,0 +1,74 @@
+name: Generate Open Graph cards
+
+# Keeps assets/og/*.webp and each page's og:image / twitter:image tags in sync with
+# the page titles. Cards are only re-rendered when a title (or the generator) changes.
+# The bot's own push uses GITHUB_TOKEN, so it does not re-trigger this workflow;
+# Cloudflare Pages still deploys it as a normal push to main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "scripts/generate_og_images.py"
+      - "scripts/requirements.txt"
+      - "scripts/fonts/**"
+      - ".github/workflows/generate-og-images.yml"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-render every card, even if unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-og-images
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r scripts/requirements.txt
+
+      - name: Generate cards and update page tags
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python scripts/generate_og_images.py --force
+          else
+            python scripts/generate_og_images.py
+          fi
+
+      - name: Verify nothing is stale
+        run: python scripts/generate_og_images.py --check
+
+      - name: Commit changes
+        run: |
+          git add -A assets/og
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "og-cards[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate Open Graph cards"
+          git pull --rebase origin main
+          git push origin HEAD:main
