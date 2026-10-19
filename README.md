@@ -47,7 +47,7 @@ The homepage and About page body content still follow the visitor's light/dark p
 
 ## SPHERE Virtual Lab page (auto-updating)
 
-`/projects/sphere-virtual-lab` shows the version, release notes (from `CHANGELOG.md`) and recent commits of
+`/projects/sphere-virtual-lab/` shows the version, release notes (from `CHANGELOG.md`) and recent commits of
 [cssofny2/sphere-control-room-v2](https://github.com/cssofny2/sphere-control-room-v2) without any manual posting:
 
 1. In the browser, `assets/vlab.js` reads `CHANGELOG.md` and `package.json` from `raw.githubusercontent.com` and commits from the GitHub API, caches the result for 15 minutes in `sessionStorage`, and re-renders the page.

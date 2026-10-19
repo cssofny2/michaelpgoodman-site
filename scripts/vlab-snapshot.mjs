@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Refreshes the pre-rendered SPHERE Virtual Lab feed in projects/sphere-virtual-lab.html
+ * Refreshes the pre-rendered SPHERE Virtual Lab feed in projects/sphere-virtual-lab/index.html
  * and assets/data/vlab.json from the public GitHub repository.
  *
  *   node scripts/vlab-snapshot.mjs                 fetch from GitHub (Node 18+)
@@ -17,7 +17,7 @@ import path from 'node:path';
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const core = require(path.join(root, 'assets/vlab-core.js'));
-const PAGE = path.join(root, 'projects/sphere-virtual-lab.html');
+const PAGE = path.join(root, 'projects/sphere-virtual-lab/index.html');
 const DATA = path.join(root, 'assets/data/vlab.json');
 const argDir = process.argv.indexOf('--repo-dir');
 const repoDir = argDir > -1 ? process.argv[argDir + 1] : null;
