@@ -1,0 +1,9 @@
+# Repository files that are not part of the public website
+.git
+.github
+scripts
+audit_deployment.py
+README.md
+wrangler.jsonc
+.assetsignore
+node_modules
