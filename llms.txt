@@ -1,0 +1,25 @@
+# Michael P. Goodman
+
+> Michael P. Goodman is an IT infrastructure, sovereign AI systems, and automation architect based in Rochester, NY, serving clients nationwide. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation, virtualization, and Fractional CTO / AI Transformation Advisory. 28+ years of hands-on IT experience and 20+ years of technology business ownership.
+
+## Core pages
+- [Home](https://michaelpgoodman.com/): Overview of services and projects.
+- [About Michael P. Goodman](https://michaelpgoodman.com/about/): Biography, experience, and credentials.
+- [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
+- [IT Infrastructure Automation](https://michaelpgoodman.com/services/it-infrastructure-automation/): PowerShell and Python automation with read-only-first, human-approved change control.
+- [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
+- [Contact](https://michaelpgoodman.com/contact/)
+
+## Technical articles
+- [Secure Local LLM Deployment](https://michaelpgoodman.com/blog/secure-local-llm-deployment/): Hardening a private LLM server.
+- [Private RAG for Regulated Industries](https://michaelpgoodman.com/blog/private-rag-regulated-industries/): Architecture, access control, and audit logging.
+- [Moving Off VMware: Hyper-V vs Proxmox for Small Business](https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/): Platform choice and migration sequence.
+- [AI Transformation Advisor vs Fractional CTO](https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/)
+
+## Other official profiles
+- [GitHub](https://github.com/cssofny2)
+- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny)
+- [Project S.P.H.E.R.E.](https://spheredesci.org/)
+
+## Notes
+- Local AI architecture removes third-party cloud API exposure. It is not legal advice or a compliance certification.
