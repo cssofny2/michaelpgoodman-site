@@ -368,7 +368,7 @@ def project_body(p: dict) -> str:
 # --------------------------------------------------------------------------- #
 # Content
 # --------------------------------------------------------------------------- #
-CONTACT_AI = "/contact/?topic=sovereign-ai"
+CONTACT_AI = "/contact/#topic-sovereign-ai"
 
 PROJECTS = [
     # ---------------------------------------------------------------- SPHERE
@@ -521,7 +521,7 @@ PROJECTS = [
             ("What does the Property Quote Engine do?", "It geocodes a customer's address, enriches the property with public data where a source exists, asks the customer to confirm the remaining features, and calculates the quote on the server from a rate card."),
             ("Why does it sometimes say Not available?", "Because inventing a value would make the quote untrustworthy. Where no verified source exists for an address, the engine says so."),
         ],
-        cta=("Need a quoting or intake tool for your own business?", "Small, auditable web tools are the same engineering as larger automation work: clear requirements, tested code and systems you own.", ("See services", "/services/"), ("Email Michael", "/contact/?topic=automation")),
+        cta=("Need a quoting or intake tool for your own business?", "Small, auditable web tools are the same engineering as larger automation work: clear requirements, tested code and systems you own.", ("See services", "/services/"), ("Email Michael", "/contact/#topic-automation")),
         entities=[
             {
                 "@type": "LocalBusiness",
@@ -549,7 +549,7 @@ PROJECTS = [
         status="Details to be added",
         h1="Enterprise Microsoft 365 and identity modernization",
         lede="How I approach moving an organization's identity, mail and device management to Microsoft 365: clean the directory first, migrate in measured waves, and keep a tested way back at every step.",
-        actions=[("Discuss a Microsoft 365 project", "/contact/?topic=infrastructure"), ("See IT automation", "/services/it-infrastructure-automation/")],
+        actions=[("Discuss a Microsoft 365 project", "/contact/#topic-infrastructure"), ("See IT automation", "/services/it-infrastructure-automation/")],
         glance=[
             ("Focus", "Identity, mail and device management"),
             ("Foundation", "Active Directory and Windows Server"),
@@ -598,7 +598,7 @@ PROJECTS = [
             ("Is this page about a specific client?", "No. It is a capability profile that describes the approach and technology scope. No client names or results are implied."),
             ("Why start with Active Directory?", "Because identity quality determines how clean a Microsoft 365 rollout is. Fixing the directory first avoids carrying problems into the cloud."),
         ],
-        cta=("Planning a Microsoft 365 or identity project?", "Start with a read-only assessment of your directory, mail flow and devices.", ("Email Michael", "/contact/?topic=infrastructure"), ("See services", "/services/")),
+        cta=("Planning a Microsoft 365 or identity project?", "Start with a read-only assessment of your directory, mail flow and devices.", ("Email Michael", "/contact/#topic-infrastructure"), ("See services", "/services/")),
     ),
     # --------------------------------------------------------------- OPENBCI
     dict(
@@ -612,7 +612,7 @@ PROJECTS = [
         status="In development",
         h1="OpenBCI: a local-first data pipeline for brain-computer interface research",
         lede="An ongoing research and development project by Michael P. Goodman that pairs OpenBCI Cyton and Galea hardware with Python and a ChromaDB vector store, to capture EEG data, organize it, and make it searchable on hardware he controls.",
-        actions=[("Discuss a data-pipeline project", "/contact/?topic=automation"), ("See the AI architecture case study", "/case-study/")],
+        actions=[("Discuss a data-pipeline project", "/contact/#topic-automation"), ("See the AI architecture case study", "/case-study/")],
         glance=[
             ("Hardware", "OpenBCI Cyton and Galea"),
             ("Language", "Python"),
@@ -664,7 +664,7 @@ PROJECTS = [
             ("Is this a medical or clinical project?", "No. It is exploratory engineering and research. It makes no diagnostic or therapeutic claims."),
             ("Why use a vector database for EEG data?", "ChromaDB stores embeddings with metadata, which allows similarity search across recordings in addition to ordinary session lookups."),
         ],
-        cta=("Building a sensor or data pipeline?", "Streaming data, careful storage and an auditable path from raw signal to answer are the same problems at any scale.", ("Email Michael", "/contact/?topic=automation"), ("See services", "/services/")),
+        cta=("Building a sensor or data pipeline?", "Streaming data, careful storage and an auditable path from raw signal to answer are the same problems at any scale.", ("Email Michael", "/contact/#topic-automation"), ("See services", "/services/")),
         entities=[
             {
                 "@type": "CreativeWork",
@@ -689,7 +689,7 @@ PROJECTS = [
         status="Service pattern",
         h1="AI migration: moving workloads from public AI APIs to private local infrastructure",
         lede="Many organizations adopted public AI APIs faster than their data policies could follow. This is the pattern Michael P. Goodman uses to move those workloads onto local models and a private retrieval layer, without a big-bang cutover.",
-        actions=[("Plan an AI migration", "/contact/?topic=local-llm"), ("Read the local LLM guide", "/blog/secure-local-llm-deployment/")],
+        actions=[("Plan an AI migration", "/contact/#topic-local-llm"), ("Read the local LLM guide", "/blog/secure-local-llm-deployment/")],
         glance=[
             ("From", "Public AI APIs and SaaS assistants"),
             ("To", "Local LLM and private RAG on owned hardware"),
@@ -747,7 +747,7 @@ PROJECTS = [
             ("Do I have to switch everything at once?", "No. The pattern runs the local stack in parallel with the existing service, compares results on your own data, and then moves workloads in stages."),
             ("Does this make us compliant with HIPAA or GLBA?", "No single architecture does. Local AI removes third-party cloud API exposure and can simplify your compliance posture, but it is not legal advice and not a certification."),
         ],
-        cta=("Ready to move AI workloads inside your boundary?", "Start with an inventory of what your organization sends to public AI services today.", ("Plan an AI migration", "/contact/?topic=local-llm"), ("See services", "/services/")),
+        cta=("Ready to move AI workloads inside your boundary?", "Start with an inventory of what your organization sends to public AI services today.", ("Plan an AI migration", "/contact/#topic-local-llm"), ("See services", "/services/")),
         page_type="WebPage",
         entities=[
             {
