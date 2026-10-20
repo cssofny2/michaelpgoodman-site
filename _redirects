@@ -6,3 +6,7 @@
 # Trailing-slash normalization (301)
 /services/it-infrastructure-automation.html  /services/it-infrastructure-automation/  301
 /projects/sphere-virtual-lab.html            /projects/sphere-virtual-lab/            301
+
+# Virtual Lab lives at one canonical URL (301)
+/projects/sphere/vl  /projects/sphere-virtual-lab/  301
+/projects/sphere/vl/  /projects/sphere-virtual-lab/  301

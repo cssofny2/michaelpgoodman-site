@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Microsoft 365 &amp; Identity | Michael P. Goodman</title>
+  <meta name="description" content="Enterprise Microsoft 365 and identity modernization by Michael P. Goodman: Active Directory cleanup, Entra ID, Exchange Online and Intune, with rollback.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/projects/enterprise-m365/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Enterprise Microsoft 365 and Identity Modernization">
+  <meta property="og:description" content="Enterprise Microsoft 365 and identity modernization by Michael P. Goodman: Active Directory cleanup, Entra ID, Exchange Online and Intune, with rollback.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/projects/enterprise-m365/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-projects-enterprise-m365.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Enterprise Microsoft 365 and Identity Modernization — Michael P. Goodman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Enterprise Microsoft 365 and Identity Modernization">
+  <meta name="twitter:description" content="Enterprise Microsoft 365 and identity modernization by Michael P. Goodman: Active Directory cleanup, Entra ID, Exchange Online and Intune, with rollback.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-projects-enterprise-m365.webp">
+  <meta name="twitter:image:alt" content="Enterprise Microsoft 365 and Identity Modernization — Michael P. Goodman">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/projects/enterprise-m365/#webpage",
+      "url": "https://michaelpgoodman.com/projects/enterprise-m365/",
+      "name": "Enterprise Microsoft 365 and Identity Modernization",
+      "description": "Enterprise Microsoft 365 and identity modernization by Michael P. Goodman: Active Directory cleanup, Entra ID, Exchange Online and Intune, with rollback.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "datePublished": "2026-10-19T21:00:00-04:00",
+      "dateModified": "2026-10-19T21:00:00-04:00",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/projects/enterprise-m365/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://michaelpgoodman.com/assets/img/og-image.jpg"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/projects/enterprise-m365/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://michaelpgoodman.com/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enterprise Microsoft 365",
+          "item": "https://michaelpgoodman.com/projects/enterprise-m365/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://michaelpgoodman.com/projects/enterprise-m365/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this page about a specific client?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a capability profile that describes the approach and technology scope. No client names or results are implied."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why start with Active Directory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because identity quality determines how clean a Microsoft 365 rollout is. Fixing the directory first avoids carrying problems into the cloud."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/projects/">Projects</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Enterprise Microsoft 365</li></ol></nav>
+
+<section class="mx-auto max-w-6xl px-6 pb-12 pt-10">
+  <p class="font-mono text-sm uppercase tracking-widest text-accent">Capability profile &middot; Identity and collaboration <span class="ml-2 rounded-full border border-line px-2.5 py-0.5 normal-case text-slate-300">Details to be added</span></p>
+  <h1 class="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Enterprise Microsoft 365 and identity modernization</h1>
+  <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">How I approach moving an organization's identity, mail and device management to Microsoft 365: clean the directory first, migrate in measured waves, and keep a tested way back at every step.</p>
+  <div class="mt-8 flex flex-wrap gap-4"><a href="/contact/?topic=infrastructure" rel="noopener" class="rounded-lg bg-accent px-7 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Discuss a Microsoft 365 project</a><a href="/services/it-infrastructure-automation/" rel="noopener" class="rounded-lg border border-line px-7 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">See IT automation</a></div>
+  <p class="mt-6 text-sm text-muted">By <a class="text-slate-300 underline decoration-line underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> &middot; Last reviewed <time datetime="2026-10-19">2026-10-19</time></p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pb-12" aria-label="Project at a glance">
+  <dl class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"><div class="bg-panel p-5"><dt class="text-sm text-muted">Focus</dt><dd class="mt-1 font-bold text-white">Identity, mail and device management</dd></div><div class="bg-panel p-5"><dt class="text-sm text-muted">Foundation</dt><dd class="mt-1 font-bold text-white">Active Directory and Windows Server</dd></div><div class="bg-panel p-5"><dt class="text-sm text-muted">Method</dt><dd class="mt-1 font-bold text-white">Discover, Diagnose, Architect, Build, Harden &amp; Transfer</dd></div><div class="bg-panel p-5"><dt class="text-sm text-muted">Engagement</dt><dd class="mt-1 font-bold text-white">Direct with Michael</dd></div></dl>
+</section>
+<section class="mx-auto max-w-6xl px-6 pb-12"><div class="rounded-2xl border border-accent/40 bg-panel p-6" role="note"><h2 class="font-display text-lg font-bold text-white">Scope outline</h2><p class="mt-2 text-slate-300">This page describes the approach and the technology scope. Project-specific details, screenshots and outcomes are added once they are confirmed.</p></div></section>
+<section class="mx-auto max-w-4xl px-6 py-12" aria-labelledby="overview">
+  <h2 id="overview" class="font-display text-3xl font-bold text-white">Overview</h2>
+  <div class="prose prose-invert prose-lg mt-4 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white"><p>Most Microsoft 365 problems are directory problems. Stale accounts, inconsistent group membership, undocumented Group Policy and unclear ownership surface the day a tenant is connected. With more than 28 years of Windows Server and Active Directory work behind me, I start there.</p><ol><li><strong>Discover.</strong> Inventory users, groups, devices, mail flow, licenses and dependencies in read-only mode.</li><li><strong>Diagnose.</strong> Audit Active Directory hygiene, DNS, Group Policy and authentication paths before anything moves.</li><li><strong>Architect.</strong> Design the hybrid identity model, conditional access and wave plan.</li><li><strong>Build.</strong> Migrate in pilot-first waves with a documented rollback for each.</li><li><strong>Harden &amp; Transfer.</strong> Lock down, document and hand over to your team.</li></ol></div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="screenshots"><h2 id="screenshots" class="font-display text-3xl font-bold text-white">Screenshots</h2><p class="mt-3 max-w-3xl text-lg text-slate-300">Annotated, anonymized screenshots will be added when the project record is finalized.</p><div class="mt-8 rounded-2xl border border-line bg-panel p-6" role="note"><h3 class="font-display text-xl font-bold text-white">Screenshots are being added</h3><p class="mt-2 text-slate-300">Annotated screenshots of this project will appear here. The architecture diagram below and the linked live or source pages show the current state in the meantime.</p></div></section>
+
+<section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="architecture">
+  <h2 id="architecture" class="font-display text-3xl font-bold text-white">Architecture</h2>
+  <p class="mt-3 max-w-3xl text-lg text-slate-300">A typical hybrid identity and migration path.</p>
+  <figure class="mt-8 overflow-hidden rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <svg viewBox="0 0 900 350" role="img" aria-labelledby="m365T m365D" xmlns="http://www.w3.org/2000/svg" class="h-auto w-full"><title id="m365T">Hybrid identity and Microsoft 365 migration path</title><desc id="m365D">On-premises Active Directory is cleaned and synchronized to Entra ID. Conditional access and device management with Intune are applied, and mailboxes move to Exchange Online in pilot-first waves with a documented rollback.</desc><defs><marker id="arrm365" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker></defs><rect x="10" y="10" width="880" height="330" rx="16" fill="none" stroke="#ffb454" stroke-width="2" stroke-dasharray="8 6"/><text x="30" y="40" fill="#ffb454" font-family="monospace" font-size="15">MIGRATION BOUNDARY: read-only discovery first, rollback documented per wave</text><g font-family="sans-serif" font-size="16" fill="#e6e8ec"><rect x="40" y="80" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/><text x="125" y="115" text-anchor="middle" font-weight="700">On-prem AD</text><text x="125" y="138" text-anchor="middle" fill="#a4a8b2" font-size="13">clean + audit</text><rect x="365" y="80" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/><text x="450" y="115" text-anchor="middle" font-weight="700">Directory sync</text><text x="450" y="138" text-anchor="middle" fill="#a4a8b2" font-size="13">hybrid identity</text><rect x="690" y="80" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/><text x="775" y="115" text-anchor="middle" font-weight="700">Entra ID</text><text x="775" y="138" text-anchor="middle" fill="#a4a8b2" font-size="13">conditional access</text><rect x="690" y="220" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/><text x="775" y="255" text-anchor="middle" font-weight="700">Exchange Online</text><text x="775" y="278" text-anchor="middle" fill="#a4a8b2" font-size="13">pilot-first waves</text><rect x="365" y="220" width="170" height="80" rx="10" fill="#14171d" stroke="#3a4152"/><text x="450" y="255" text-anchor="middle" font-weight="700">Intune</text><text x="450" y="278" text-anchor="middle" fill="#a4a8b2" font-size="13">device management</text></g><g stroke="#ffb454" stroke-width="2.5" fill="none" marker-end="url(#arrm365)"><path d="M210 120H363"/><path d="M535 120H688"/><path d="M775 160V218"/><path d="M690 260H537"/></g><g font-family="sans-serif" font-size="12" fill="#a4a8b2"></g></svg>
+    <figcaption class="mt-3 text-center text-sm text-muted">Typical hybrid identity and Microsoft 365 migration path.</figcaption>
+  </figure>
+  <div class="prose prose-invert prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white"></div>
+</section>
+
+<section class="border-y border-line bg-panel/40" aria-labelledby="outcomes"><div class="mx-auto max-w-6xl px-6 py-16"><h2 id="outcomes" class="font-display text-3xl font-bold text-white">Outcomes</h2><p class="mt-3 max-w-3xl text-lg text-slate-300">Outcomes are listed here once confirmed for a specific engagement.</p><div class="mt-8 grid gap-6 md:grid-cols-3"><div class="rounded-2xl border border-line bg-panel p-6"><h3 class="font-display text-xl font-bold text-white">Clean directory</h3><p class="mt-2 text-slate-300">Stale objects and inconsistent groups resolved before synchronization.</p></div><div class="rounded-2xl border border-line bg-panel p-6"><h3 class="font-display text-xl font-bold text-white">Controlled cutover</h3><p class="mt-2 text-slate-300">Pilot-first waves, each with a tested rollback.</p></div><div class="rounded-2xl border border-line bg-panel p-6"><h3 class="font-display text-xl font-bold text-white">Documented handover</h3><p class="mt-2 text-slate-300">Runbooks and configuration records your team can operate.</p></div></div></div></section>
+
+<section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="technologies"><h2 id="technologies" class="font-display text-3xl font-bold text-white">Technologies used</h2><p class="mt-3 max-w-3xl text-lg text-slate-300">The technology scope of this kind of project.</p><div class="mt-8 grid gap-6 lg:grid-cols-2"><div class="rounded-2xl border border-line bg-panel p-6"><h3 class="font-display text-xl font-bold text-white">Identity</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Active Directory</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Group Policy</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Entra ID</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Conditional access</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">DNS and DHCP</li></ul></div><div class="rounded-2xl border border-line bg-panel p-6"><h3 class="font-display text-xl font-bold text-white">Collaboration and devices</h3><ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Microsoft 365</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Exchange Online</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">Intune</li><li class="rounded-full border border-line px-2.5 py-0.5 text-sm text-slate-300">PowerShell</li></ul></div></div></section>
+
+<section class="border-t border-line bg-panel/40"><div class="mx-auto max-w-6xl px-6 py-16">
+  <h2 class="font-display text-3xl font-bold text-white">Related work</h2>
+  <div class="mt-8 grid gap-6 md:grid-cols-3"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/services/it-infrastructure-automation/"><h3 class="font-display text-xl font-bold text-white">IT infrastructure automation</h3><p class="mt-2 text-slate-300">PowerShell and API automation with approval gates.</p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/services/"><h3 class="font-display text-xl font-bold text-white">Services</h3><p class="mt-2 text-slate-300">Sovereign IT and AI architecture.</p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/projects/"><h3 class="font-display text-xl font-bold text-white">All projects</h3><p class="mt-2 text-slate-300">The full portfolio.</p></a></div>
+</div></section>
+
+<section class="mx-auto max-w-4xl px-6 py-16" aria-labelledby="faq"><h2 id="faq" class="font-display text-3xl font-bold text-white">Questions and answers</h2><div class="mt-8 space-y-4"><details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is this page about a specific client?</summary><p class="mt-3 leading-relaxed text-slate-300">No. It is a capability profile that describes the approach and technology scope. No client names or results are implied.</p></details><details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Why start with Active Directory?</summary><p class="mt-3 leading-relaxed text-slate-300">Because identity quality determines how clean a Microsoft 365 rollout is. Fixing the directory first avoids carrying problems into the cloud.</p></details></div></section>
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink"><div class="mx-auto max-w-4xl px-6 py-20 text-center"><h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Planning a Microsoft 365 or identity project?</h2><p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Start with a read-only assessment of your directory, mail flow and devices.</p><div class="mt-8 flex flex-wrap items-center justify-center gap-4"><a href="/contact/?topic=infrastructure" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Email Michael</a><a href="/services/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">See services</a></div></div></section>
+
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li><li><a href="/photos/">Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
