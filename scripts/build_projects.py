@@ -278,6 +278,8 @@ def page_shell(p: dict, main_html: str) -> str:
   <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
   <script type="application/ld+json">
 {ld}
   </script>
