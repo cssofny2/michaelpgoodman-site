@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyper-V vs Proxmox for VMware Migration | Michael P. Goodman</title>
+  <title>Hyper-V vs Proxmox: VMware Migration | Michael P. Goodman</title>
   <meta name="description" content="Choosing between Hyper-V and Proxmox VE when leaving VMware, plus a safe migration plan for small-business VMs: inventory, backups, cutover, rollback.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Michael P. Goodman">
@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
-  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
   <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
@@ -231,7 +231,7 @@
 <p><strong>For most small businesses leaving VMware, the real choice is between Microsoft Hyper-V and Proxmox VE. Hyper-V fits Windows-centric shops that already own Windows Server licensing and want familiar tooling. Proxmox VE fits teams comfortable with Linux who want one open-source platform for virtual machines, containers, clustering, and backup. Either can replace a small VMware estate if you inventory first, test restores, and keep a rollback path during cutover.</strong></p>
 <p>This guide covers how I compare the two for small environments, and the migration sequence I use so that a platform change does not become an outage. It is based on hands-on virtualization and Windows Server work, and on the vendors' own documentation, listed at the end. Features and support terms change, so confirm current details with each vendor before you commit.</p>
 
-<h2 id="key-takeaways">Key takeaways</h2>
+<h2 id="key-takeaways">Key takeaways: Hyper-V vs Proxmox</h2>
 <ul>
   <li>Decide on operations first: who will patch, monitor, and recover this platform at 2 a.m.?</li>
   <li>Hyper-V is built into Windows Server and integrates with Active Directory, PowerShell, and Windows Admin Center.</li>
@@ -315,7 +315,7 @@
 </ul>
 
 
-<h2 id="faq">Frequently asked questions</h2>
+<h2 id="faq">Hyper-V vs Proxmox FAQ</h2>
   </div>
   <div class="mt-6 space-y-4">
 <details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is Proxmox VE a good VMware alternative for a small business?</summary><p class="mt-3 leading-relaxed text-slate-300">It can be, especially for teams with Linux skills and mixed Windows and Linux workloads. It includes clustering, several storage options, integrated backup, and an import path for VMware ESXi virtual machines. Confirm that your applications, backup software, and monitoring tools support it before you commit.</p></details>
@@ -325,12 +325,12 @@
 <details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Do I need to reinstall the operating system in each VM?</summary><p class="mt-3 leading-relaxed text-slate-300">Usually not. You typically convert or import the disk, then remove VMware Tools and install the new platform&#x27;s guest drivers. Test boot, storage, and network behavior on a pilot VM before migrating anything important.</p></details>
   </div>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion">Conclusion: Hyper-V vs Proxmox</h2>
 <p>Leaving VMware is mostly an operations project, not a technology one. Pick the platform your team can run well, inventory before you move, prove restores early, migrate in waves, and keep the original VM until the new one has earned trust. Do that, and the hypervisor change is invisible to your users.</p>
-<p>If you want an experienced second opinion on a migration plan, see my <a href="/services/#it-infrastructure-automation">IT infrastructure and automation services</a>, or <a href="/contact/?topic=infrastructure">email me</a>.</p>
+<p>If you want an experienced second opinion on a migration plan, see my <a href="/services/#it-infrastructure-automation">IT infrastructure and automation services</a>, or <a href="/contact/#topic-infrastructure">email me</a>.</p>
 
 
-<h2 id="sources">Sources</h2>
+<h2 id="sources">Sources: Hyper-V vs Proxmox</h2>
 <ol>
   <li>Proxmox Server Solutions GmbH. <a href="https://pve.proxmox.com/wiki/Migrate_to_Proxmox_VE" target="_blank" rel="noopener">Migrate to Proxmox VE (Proxmox VE wiki)</a>. Accessed October 19, 2026.</li>
   <li>Microsoft. <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-on-windows-server" target="_blank" rel="noopener">Hyper-V virtualization in Windows Server and Windows (Microsoft Learn)</a>. Accessed October 19, 2026.</li>
@@ -343,10 +343,10 @@
       <picture class="shrink-0 self-start">
         <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
         <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
-        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, technology architect in Rochester, New York, wearing a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
       </picture>
       <div>
-        <h2 class="font-display text-xl font-bold text-white">About Michael P. Goodman</h2>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
         <p class="mt-3 text-slate-300">Michael P. Goodman, President of Computer Service Specialists of New York, brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
         <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
         <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
@@ -355,9 +355,9 @@
   </aside>
   <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
     <span class="text-muted">Share:</span>
-    <a class="hover:text-accent" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/">LinkedIn</a>
-    <a class="hover:text-accent" rel="noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/&amp;text=Moving%20Off%20VMware%3A%20Hyper-V%20vs%20Proxmox%20for%20Small%20Business">X</a>
-    <a class="hover:text-accent" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/">Facebook</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/&amp;text=Moving%20Off%20VMware%3A%20Hyper-V%20vs%20Proxmox%20for%20Small%20Business">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/">Facebook</a>
     <a class="hover:text-accent" href="mailto:?subject=Moving%20Off%20VMware%3A%20Hyper-V%20vs%20Proxmox%20for%20Small%20Business&amp;body=https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/">Email</a>
   </nav>
 </article>
@@ -368,7 +368,7 @@
     <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I plan and run virtualization migrations and infrastructure upgrades for small and midsize organizations.</p>
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
       <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
-      <a href="/contact/?topic=infrastructure" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+      <a href="/contact/#topic-infrastructure" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
     </div>
   </div>
 </section>
@@ -376,7 +376,7 @@
 <footer class="sx-footer" aria-label="Site map">
   <div class="sx-foot-inner">
     <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
-    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li><li><a href="/photos/">Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li><li><a href="/photos/">Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
     <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
   </div>
 </footer>
