@@ -869,15 +869,13 @@ def update_sitemap() -> None:
     sm = ROOT / "sitemap.xml"
     text = sm.read_text(encoding="utf-8")
     added = []
-    entries = [("/projects/", "0.8", "weekly")] + [
-        (p["path"], "0.7", "monthly") for p in PROJECTS if not p.get("noindex")
-    ]
-    for path, prio, freq in entries:
+    entries = ["/projects/"] + [p["path"] for p in PROJECTS if not p.get("noindex")]
+    for path in entries:
         loc = f"{SITE}{path}"
         if f"<loc>{loc}</loc>" in text:
             continue
         added.append(
-            f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
+            f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n"
         )
     if added:
         text = text.replace("</urlset>", "".join(added) + "</urlset>")
