@@ -32,3 +32,7 @@
 
 /assets/vlab.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/michael-p-goodman-resume.pdf
+  Link: <https://michaelpgoodman.com/assets/michael-p-goodman-resume.pdf>; rel="canonical"
+  X-Robots-Tag: index, follow
