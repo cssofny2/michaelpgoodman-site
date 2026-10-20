@@ -16,7 +16,7 @@
 .sx-foot-brand p{max-width:36rem;margin:16px 0 0;font-size:14px;color:var(--sx-muted)}
 .sx-foot-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;padding:40px 0}
 .sx-foot-map nav{display:block;margin:0;padding:0}
-.sx-footer .sx-foot-map h2{line-height:1.5;font-family:"Cabinet Grotesk",Satoshi,system-ui,sans-serif;font-size:16px;font-weight:700;color:#fff;margin:0 0 12px;letter-spacing:0;text-transform:none}
+.sx-footer .sx-foot-map h2,.sx-footer .sx-foot-map .sx-foot-h{line-height:1.5;font-family:"Cabinet Grotesk",Satoshi,system-ui,sans-serif;font-size:16px;font-weight:700;color:#fff;margin:0 0 12px;letter-spacing:0;text-transform:none}
 .sx-footer .sx-foot-map ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .sx-footer .sx-foot-map a{color:var(--sx-muted);font-size:14px;overflow-wrap:anywhere}
 .sx-footer .sx-foot-map a:hover,.sx-footer .sx-foot-legal a:hover{color:var(--sx-accent)}

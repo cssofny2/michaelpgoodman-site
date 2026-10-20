@@ -106,7 +106,7 @@
   function renderCommits(d, max) {
     max = max || 8;
     return (d.commits || []).slice(0, max).map(function (c) {
-      return '<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3"><a class="font-mono text-sm text-accent hover:underline" href="https://github.com/' + REPO + '/commit/' + esc(c.sha) + '" rel="noopener">' + esc(c.sha) + '</a>' +
+      return '<li class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3"><a class="font-mono text-sm text-accent hover:underline" href="https://github.com/' + REPO + '/commit/' + esc(c.sha) + '" rel="nofollow noopener">' + esc(c.sha) + '</a>' +
         '<span class="flex-1 text-slate-200">' + esc(c.msg) + '</span><time class="text-sm text-muted" datetime="' + esc(c.date) + '">' + esc(fmtDate(c.date)) + '</time></li>';
     }).join('');
   }

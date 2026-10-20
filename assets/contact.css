@@ -26,3 +26,4 @@
 .contact-form[hidden]{display:none}
 .section-inner.contact-grid{max-width:1104px;margin-inline:auto}
 .contact-aside h2{margin:0 0 var(--space-3)}
+.contact-aside p{margin:var(--space-3) 0 0;color:var(--color-text-muted)}
