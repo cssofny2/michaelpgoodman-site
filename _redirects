@@ -10,3 +10,7 @@
 # Virtual Lab lives at one canonical URL (301)
 /projects/sphere/vl  /projects/sphere-virtual-lab/  301
 /projects/sphere/vl/  /projects/sphere-virtual-lab/  301
+
+# Name URL -> canonical biography (301)
+/michael-p-goodman   /biography/  301
+/michael-p-goodman/  /biography/  301
