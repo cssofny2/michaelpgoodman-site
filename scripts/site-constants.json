@@ -1,0 +1,8 @@
+{
+  "_comment": "Single source of truth for figures repeated across generated pages. Edit here, then run: python3 scripts/build_biography.py",
+  "site_url": "https://michaelpgoodman.com",
+  "years_it": "28+",
+  "years_business": "20+",
+  "years_web": "10+",
+  "last_reviewed": "2026-10-20"
+}
