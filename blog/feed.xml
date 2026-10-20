@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
+    <link>https://michaelpgoodman.com/blog/</link>
+    <atom:link href="https://michaelpgoodman.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical writing on private AI architecture, local LLMs, RAG, and IT infrastructure by Michael P. Goodman, Rochester, NY.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 19 Oct 2026 19:30:00 GMT</lastBuildDate>
+    <image>
+      <url>https://michaelpgoodman.com/assets/img/apple-touch-icon.png</url>
+      <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
+      <link>https://michaelpgoodman.com/blog/</link>
+    </image>
+    <item>
+      <title>Moving Off VMware: Hyper-V vs Proxmox for Small Business</title>
+      <link>https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/</guid>
+      <pubDate>Mon, 19 Oct 2026 19:30:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Virtualization and infrastructure</category>
+      <description>Choosing between Hyper-V and Proxmox VE when leaving VMware, plus a safe migration plan for small-business VMs: inventory, backups, cutover, rollback.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-vmware-alternatives-hyper-v-vs-proxmox.webp" type="image/webp" length="26350"/>
+    </item>
+    <item>
+      <title>Private RAG for Regulated Industries: Architecture and Security Guide</title>
+      <link>https://michaelpgoodman.com/blog/private-rag-regulated-industries/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/private-rag-regulated-industries/</guid>
+      <pubDate>Mon, 19 Oct 2026 18:45:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Private AI infrastructure</category>
+      <description>How to design a private RAG system for law, healthcare and finance: architecture, access control, vector store security and audit logging.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-private-rag-regulated-industries.webp" type="image/webp" length="28752"/>
+    </item>
+    <item>
+      <title>Secure Local LLM Deployment: Enterprise Hardening Guide</title>
+      <link>https://michaelpgoodman.com/blog/secure-local-llm-deployment/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/secure-local-llm-deployment/</guid>
+      <pubDate>Sun, 18 Oct 2026 23:45:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Private AI infrastructure</category>
+      <description>Secure local LLM deployment guide: network isolation, model supply-chain checks, authentication, logging, and OS hardening for on-premises AI servers.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-og.jpg" type="image/jpeg" length="45048"/>
+    </item>
+    <item>
+      <title>AI Transformation Advisor vs Fractional CTO: Which Fits?</title>
+      <link>https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/</guid>
+      <pubDate>Sun, 18 Oct 2026 22:30:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>AI strategy</category>
+      <description>AI transformation advisor or fractional CTO? Learn what each role does, how they differ and how to choose the right technology leader for your firm.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-og.jpg" type="image/jpeg" length="63960"/>
+    </item>
+  </channel>
+</rss>
