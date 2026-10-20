@@ -15,6 +15,7 @@
 - [Private RAG for Regulated Industries](https://michaelpgoodman.com/blog/private-rag-regulated-industries/): Architecture, access control, and audit logging.
 - [Moving Off VMware: Hyper-V vs Proxmox for Small Business](https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/): Platform choice and migration sequence.
 - [AI Transformation Advisor vs Fractional CTO](https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/)
+- [Blog RSS feed](https://michaelpgoodman.com/blog/feed.xml): All articles, newest first.
 
 ## Other official profiles
 - [GitHub](https://github.com/cssofny2)
