@@ -39,7 +39,7 @@
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
-  <link rel="stylesheet" href="/assets/chrome.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
   <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
@@ -273,7 +273,7 @@
 <p><strong>A secure local LLM deployment keeps model weights, prompts, and outputs on infrastructure you control, with no inbound exposure beyond an authenticated proxy and no unrestricted outbound access. Running a model locally does not make it secure by default. The runtime, network, model files, and logs each need explicit controls.</strong></p>
 <p>This guide covers every layer of a <a href="/services/#secure-local-llm-deployment">secure local LLM deployment</a>, from host hardening to model verification, with configuration examples you can adapt. It reflects 28 years of building and securing infrastructure for organizations that cannot send sensitive data to public cloud APIs.</p>
 
-<h2 id="key-takeaways">Key takeaways</h2>
+<h2 id="key-takeaways">Key takeaways: secure local LLM deployment</h2>
 <ul>
   <li>Bind the model runtime to loopback and put an authenticating proxy in front of it.</li>
   <li>Block all outbound traffic from the inference host except internal DNS, NTP, and a package mirror.</li>
@@ -342,7 +342,7 @@
     <picture>
       <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
       <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
-      <img src="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.jpg" alt="Network segmentation diagram: client VLAN, proxy tier, inference VLAN with default-deny egress, and management VLAN" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+      <img src="/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.jpg" alt="Network segmentation diagram: client, proxy, inference (default-deny egress) and management VLANs" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
     </picture>
     <figcaption class="mt-3 text-center text-sm text-muted">Four network tiers, with default-deny egress from the inference VLAN.</figcaption>
   </figure>
@@ -455,7 +455,7 @@ WantedBy=multi-user.target</code></pre>
     <picture>
       <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
       <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
-      <img src="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.jpg" alt="Workflow: download model weights, verify SHA-256 hash, check format, sandbox test, and promote to production" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+      <img src="/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.jpg" alt="Workflow: download model weights, verify SHA-256, check format, sandbox test, promote to production" width="1200" height="675" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
     </picture>
     <figcaption class="mt-3 text-center text-sm text-muted">Model files move through five gates before they reach production.</figcaption>
   </figure>
@@ -516,7 +516,7 @@ server {
 </ul>
 <p>The <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a> covers these categories in detail. If you are deciding who should own these controls, my article on <a href="/blog/ai-transformation-advisor-vs-fractional-cto/">choosing an AI transformation advisor or a fractional CTO</a> explains how to assign decision rights.</p>
 
-<h2 id="logging">What should you log and monitor?</h2>
+<h2 id="logging">What should you log and monitor on a local LLM?</h2>
 <ul>
   <li><strong>Log:</strong> timestamp, client identity, model name, endpoint, token counts, latency, and status code.</li>
   <li><strong>Do not log by default:</strong> full prompts and completions. If an audit requires them, store them encrypted with restricted access and a fixed retention period.</li>
@@ -541,7 +541,7 @@ server {
     <picture>
       <source type="image/avif" srcset="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.avif 1200w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-800.avif 800w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-480.avif 480w" sizes="(min-width: 896px) 832px, 100vw">
       <source type="image/webp" srcset="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.webp 1200w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-800.webp 800w, /assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-480.webp 480w" sizes="(min-width: 896px) 832px, 100vw">
-      <img src="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.jpg" alt="Infographic checklist of local LLM server hardening controls grouped by host, network, model, access, and operations" width="1200" height="900" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
+      <img src="/assets/img/blog/secure-local-llm-deployment/local-llm-hardening-checklist-infographic-1200.jpg" alt="Checklist of local LLM server hardening controls: host, network, model, access and operations" width="1200" height="900" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line">
     </picture>
   </figure>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
@@ -584,7 +584,7 @@ server {
 <p>If you want this built and documented for your environment, see my <a href="/services/#secure-local-llm-deployment">secure local LLM deployment services</a>, or read more <a href="/about/">about my background</a>.</p>
   </div>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
-<h2 id="faq">Frequently asked questions</h2>
+<h2 id="faq">Secure local LLM deployment FAQ</h2>
   </div>
   <div class="mt-6 space-y-4">
 <details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is a local LLM more secure than a cloud LLM API?</summary><p class="mt-3 leading-relaxed text-slate-300">Not automatically. A local deployment reduces third-party data exposure, but security depends on your network controls, authentication, patching, and logging. A misconfigured local server can be less secure than a well-run hosted service.</p></details>
@@ -594,11 +594,11 @@ server {
 <details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Are GGUF and safetensors files safe to load?</summary><p class="mt-3 leading-relaxed text-slate-300">They are data-oriented formats that do not rely on arbitrary code execution during loading, unlike pickle-based checkpoints. You should still verify hashes and sources, and keep parsers and runtimes patched.</p></details>
   </div>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion">Conclusion: secure local LLM deployment</h2>
 <p>A secure local LLM deployment is a set of ordinary infrastructure controls applied to an unusual workload: isolated networks, verified inputs, authenticated access, minimal logging, and disciplined patching. Apply them in that order and verify each with evidence before go-live.</p>
 <p>Building a document-answering system on top of a local model? Read the companion guide, <a href="/blog/private-rag-regulated-industries/">Private RAG for Regulated Industries</a>.</p>
 
-<h2 id="sources">Sources</h2>
+<h2 id="sources">Sources: secure local LLM deployment</h2>
 <ol>
   <li>OWASP GenAI Security Project. <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications</a>. Accessed October 18, 2026.</li>
   <li>National Institute of Standards and Technology. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">AI Risk Management Framework</a>. Accessed October 18, 2026.</li>
@@ -613,10 +613,10 @@ server {
       <picture class="shrink-0 self-start">
         <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
         <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
-        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, technology architect in Rochester, New York, wearing a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
       </picture>
       <div>
-        <h2 class="font-display text-xl font-bold text-white">About Michael P. Goodman</h2>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
         <p class="mt-3 text-slate-300">Michael P. Goodman, President of Computer Service Specialists of New York, brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
         <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
         <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
@@ -625,9 +625,9 @@ server {
   </aside>
   <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
     <span class="text-muted">Share:</span>
-    <a class="hover:text-accent" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">LinkedIn</a>
-    <a class="hover:text-accent" rel="noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/&amp;text=Secure%20Local%20LLM%20Deployment%3A%20Enterprise%20Hardening%20Guide">X</a>
-    <a class="hover:text-accent" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">Facebook</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/secure-local-llm-deployment/&amp;text=Secure%20Local%20LLM%20Deployment%3A%20Enterprise%20Hardening%20Guide">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">Facebook</a>
     <a class="hover:text-accent" href="mailto:?subject=Secure%20Local%20LLM%20Deployment%3A%20Enterprise%20Hardening%20Guide&amp;body=https://michaelpgoodman.com/blog/secure-local-llm-deployment/">Email</a>
   </nav>
 </article>
@@ -638,7 +638,7 @@ server {
     <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I design, build, and document secure local LLM deployments for organizations that cannot send sensitive data to public cloud APIs.</p>
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
       <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
-      <a href="/contact/?topic=local-llm" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+      <a href="/contact/#topic-local-llm" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
     </div>
   </div>
 </section>
@@ -646,7 +646,7 @@ server {
 <footer class="sx-footer" aria-label="Site map">
   <div class="sx-foot-inner">
     <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
-    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><h2>Explore</h2><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li><li><a href="/photos/">Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><h2>Services</h2><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><h2>On the homepage</h2><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><h2>Writing &amp; Projects</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><h2>Connect</h2><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Media kit</a></li><li><a href="/photos/">Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Biography</a></li><li><a href="/#resume">R&eacute;sum&eacute;</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
     <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
   </div>
 </footer>
