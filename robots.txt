@@ -1,7 +1,24 @@
+# ==============================================================================
+# GLOBAL CRAWLER DIRECTIVES
+# Allow standard search engine indexers full access to public content
+# ==============================================================================
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /staging/
+Disallow: /private/
+Disallow: /_next/
+Disallow: /_cloudflare/
 
+# ==============================================================================
+# AI SEARCH & ANSWER ENGINE CRAWLERS (Explicitly Permitted)
+# Allows indexation for SearchGPT, Perplexity, Claude, and Gemini
+# ==============================================================================
 User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot
@@ -9,5 +26,32 @@ Allow: /
 
 User-agent: ClaudeBot
 Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ==============================================================================
+# AGGRESSIVE SCRAPERS & NON-ATTRIBUTING DATA HARVESTERS (Blocked)
+# Blocks scrapers that harvest training data without providing web traffic
+# ==============================================================================
+User-agent: CCBot
+Disallow: /
+
+User-agent: ByteSpider
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+# ==============================================================================
+# CRAWL RATE LIMITING & SITEMAP DECLARATION
+# ==============================================================================
+Crawl-delay: 2
 
 Sitemap: https://michaelpgoodman.com/sitemap.xml
