@@ -141,7 +141,7 @@ def screenshots_block(slug: str, shots) -> str:
     return f'<div class="mt-8 grid gap-6 lg:grid-cols-2">{figs}</div>'
 
 
-def faq_html(faqs) -> str:
+def faq_html(faqs, heading: str = 'Questions and answers') -> str:
     items = "".join(
         f'<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">{esc(q)}</summary>'
         f'<p class="mt-3 leading-relaxed text-slate-300">{esc(a)}</p></details>'
@@ -149,7 +149,7 @@ def faq_html(faqs) -> str:
     )
     return (
         '<section class="mx-auto max-w-4xl px-6 py-16" aria-labelledby="faq">'
-        f'<h2 id="faq" class="font-display text-3xl font-bold text-white">Questions and answers</h2><div class="mt-8 space-y-4">{items}</div></section>'
+        f'<h2 id="faq" class="font-display text-3xl font-bold text-white">{esc(heading)}</h2><div class="mt-8 space-y-4">{items}</div></section>'
     )
 
 
@@ -335,14 +335,14 @@ def project_body(p: dict) -> str:
 </section>
 {note}
 <section class="mx-auto max-w-4xl px-6 py-12" aria-labelledby="overview">
-  <h2 id="overview" class="font-display text-3xl font-bold text-white">Overview</h2>
+  <h2 id="overview" class="font-display text-3xl font-bold text-white">{esc(p['crumbs'][-1][0])} overview</h2>
   <div class="prose prose-invert prose-lg mt-4 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">{p['overview']}</div>
 </section>
 
-{section('screenshots', 'Screenshots', p['shots_intro'], screenshots_block(p['slug'], p.get('shots', [])))}
+{section('screenshots', p['crumbs'][-1][0] + ' screenshots', p['shots_intro'], screenshots_block(p['slug'], p.get('shots', [])))}
 
 <section class="mx-auto max-w-6xl px-6 py-12" aria-labelledby="architecture">
-  <h2 id="architecture" class="font-display text-3xl font-bold text-white">Architecture</h2>
+  <h2 id="architecture" class="font-display text-3xl font-bold text-white">{esc(p['crumbs'][-1][0])} architecture</h2>
   <p class="mt-3 max-w-3xl text-lg text-slate-300">{p['arch_intro']}</p>
   <figure class="mt-8 overflow-hidden rounded-2xl border border-line bg-panel p-4 sm:p-6">
     {p['diagram']}
@@ -351,16 +351,16 @@ def project_body(p: dict) -> str:
   <div class="prose prose-invert prose-lg mt-8 max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">{p.get('arch_prose', '')}</div>
 </section>
 
-{section('outcomes', 'Outcomes', p['outcomes_intro'], f'<div class="mt-8 grid gap-6 md:grid-cols-3">{outcomes}</div>', tint=True)}
+{section('outcomes', p['crumbs'][-1][0] + ' outcomes', p['outcomes_intro'], f'<div class="mt-8 grid gap-6 md:grid-cols-3">{outcomes}</div>', tint=True)}
 
-{section('technologies', 'Technologies used', p['tech_intro'], f'<div class="mt-8 grid gap-6 lg:grid-cols-2">{tech}</div>')}
+{section('technologies', 'Technologies used in ' + p['crumbs'][-1][0], p['tech_intro'], f'<div class="mt-8 grid gap-6 lg:grid-cols-2">{tech}</div>')}
 
 <section class="border-t border-line bg-panel/40"><div class="mx-auto max-w-6xl px-6 py-16">
-  <h2 class="font-display text-3xl font-bold text-white">Related work</h2>
+  <h2 class="font-display text-3xl font-bold text-white">Related to {esc(p['crumbs'][-1][0])}</h2>
   <div class="mt-8 grid gap-6 md:grid-cols-3">{related}</div>
 </div></section>
 
-{faq_html(p['faqs'])}
+{faq_html(p['faqs'], p['crumbs'][-1][0] + ' FAQ')}
 {cta_html(*p['cta'])}
 """
 
@@ -377,11 +377,11 @@ PROJECTS = [
         path="/projects/sphere/",
         title="Project S.P.H.E.R.E. Overview | Michael P. Goodman",
         og_title="Project S.P.H.E.R.E.: Open DeSci Metrology Research",
-        meta="Project S.P.H.E.R.E. by Michael P. Goodman: open, reproducible DeSci metrology research with a browser-based virtual lab and a private local-AI reference build.",
+        meta="Project S.P.H.E.R.E. by Michael P. Goodman: open, reproducible DeSci metrology research with a browser-based virtual lab and a private local-AI build.",
         crumbs=[("Home", "/"), ("Projects", "/projects/"), ("Project S.P.H.E.R.E.", None)],
         eyebrow="Project &middot; Open research",
         status="Proposal stage",
-        h1="Project S.P.H.E.R.E.: open, reproducible metrology research with its own virtual lab",
+        h1="Project S.P.H.E.R.E.: open, reproducible metrology research",
         lede="Project S.P.H.E.R.E. is an open-research DeSci metrology initiative founded and architected by Michael P. Goodman. It publishes documented protocols and budgets, ships a browser-based virtual lab, and runs on a private local-AI stack that doubles as a reference architecture for regulated organizations.",
         actions=[("Read the case study", "/case-study/"), ("Open the Virtual Lab page", "/projects/sphere-virtual-lab/"), ("Visit spheredesci.org", "https://spheredesci.org/")],
         glance=[
@@ -457,13 +457,13 @@ PROJECTS = [
     dict(
         slug="fieldsofgreenrochester",
         path="/projects/fieldsofgreenrochester/",
-        title="Fields Of Green & Property Quote Engine | Michael P. Goodman",
+        title="Fields Of Green Quote Engine | Michael P. Goodman",
         og_title="Fields Of Green Rochester and the Property Quote Engine",
-        meta="Fields Of Green, Rochester NY lawn care and property services owned by Michael P. Goodman, and its custom FastAPI Property Quote Engine with verified data.",
+        meta="Fields Of Green, a Rochester NY lawn care and property services business owned by Michael P. Goodman, and its custom FastAPI quote engine.",
         crumbs=[("Home", "/"), ("Projects", "/projects/"), ("Fields Of Green", None)],
         eyebrow="Project &middot; Business and custom software",
         status="Live",
-        h1="Fields Of Green: a Rochester property-services business with its own quote engine",
+        h1="Fields Of Green: a property business with its own quote engine",
         lede="Fields Of Green is the lawn care and property services business founded and owned by Michael P. Goodman in Rochester, NY. Its custom Property Quote Engine turns an address into a transparent, server-calculated quote, and shows \"Not available\" instead of inventing data.",
         actions=[("Visit fieldsofgreenrochester.com", "https://fieldsofgreenrochester.com/"), ("See automation services", "/services/it-infrastructure-automation/")],
         glance=[
@@ -604,13 +604,13 @@ PROJECTS = [
     dict(
         slug="openbci",
         path="/projects/openbci/",
-        title="OpenBCI Brain-Computer Interface Pipeline | Michael P. Goodman",
+        title="OpenBCI Brain-Computer Interface | Michael P. Goodman",
         og_title="OpenBCI Brain-Computer Interface Data Pipeline",
-        meta="OpenBCI brain-computer interface research by Michael P. Goodman: a local-first Python and ChromaDB data pipeline for EEG signals from Cyton and Galea hardware.",
+        meta="OpenBCI research by Michael P. Goodman: a local-first Python and ChromaDB pipeline for EEG data from Cyton and Galea brain-computer interfaces.",
         crumbs=[("Home", "/"), ("Projects", "/projects/"), ("OpenBCI", None)],
         eyebrow="Project &middot; Research and development",
         status="In development",
-        h1="OpenBCI: a local-first data pipeline for brain-computer interface research",
+        h1="OpenBCI: a local-first data pipeline for brain-computer interfaces",
         lede="An ongoing research and development project by Michael P. Goodman that pairs OpenBCI Cyton and Galea hardware with Python and a ChromaDB vector store, to capture EEG data, organize it, and make it searchable on hardware he controls.",
         actions=[("Discuss a data-pipeline project", "/contact/#topic-automation"), ("See the AI architecture case study", "/case-study/")],
         glance=[
@@ -681,13 +681,13 @@ PROJECTS = [
     dict(
         slug="ai-migration",
         path="/projects/ai-migration/",
-        title="AI Migration to Private Local Infrastructure | Michael P. Goodman",
+        title="AI Migration to Private Local AI | Michael P. Goodman",
         og_title="AI Migration: From Public AI APIs to Private Local Infrastructure",
-        meta="AI migration by Michael P. Goodman: move workloads off public AI APIs onto private local LLM and RAG infrastructure with parallel testing and a tested rollback.",
+        meta="Move workloads off public AI APIs onto private local LLM and RAG systems, with parallel testing and a tested rollback. By Michael P. Goodman.",
         crumbs=[("Home", "/"), ("Projects", "/projects/"), ("AI Migration", None)],
         eyebrow="Project &middot; Migration pattern",
         status="Service pattern",
-        h1="AI migration: moving workloads from public AI APIs to private local infrastructure",
+        h1="AI migration: from public AI APIs to private local infrastructure",
         lede="Many organizations adopted public AI APIs faster than their data policies could follow. This is the pattern Michael P. Goodman uses to move those workloads onto local models and a private retrieval layer, without a big-bang cutover.",
         actions=[("Plan an AI migration", "/contact/#topic-local-llm"), ("Read the local LLM guide", "/blog/secure-local-llm-deployment/")],
         glance=[
@@ -791,7 +791,7 @@ def hub_page() -> str:
         path="/projects/",
         title="Projects & Portfolio | Michael P. Goodman",
         og_title="Projects and Portfolio: Sovereign AI, Infrastructure and Automation",
-        meta="Projects and portfolio of Michael P. Goodman, Rochester NY: private local AI, the SPHERE Virtual Lab, a property quote engine, Microsoft 365 and BCI pipelines.",
+        meta="Projects by Michael P. Goodman, Rochester NY: private local AI, the SPHERE Virtual Lab, a property quote engine, Microsoft 365 and BCI pipelines.",
         crumbs=[("Home", "/"), ("Projects", None)],
         page_type="CollectionPage",
         faqs=[
@@ -824,7 +824,7 @@ def hub_page() -> str:
     main = f"""
 <section class="mx-auto max-w-6xl px-6 pb-12 pt-10">
   <p class="font-mono text-sm uppercase tracking-widest text-accent">Portfolio &middot; Reference builds and working systems</p>
-  <h1 class="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Projects &amp; Portfolio: sovereign AI, infrastructure and automation builds</h1>
+  <h1 class="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Projects: sovereign AI, infrastructure and automation builds</h1>
   <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">Systems designed and built by Michael P. Goodman, a Rochester, NY technology architect with {YEARS_INFRA} years in IT infrastructure. Each page documents the architecture, the technologies used and what the work demonstrates.</p>
   <div class="mt-8 flex flex-wrap gap-4">
     <a href="/case-study/" class="rounded-lg bg-accent px-7 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Start with the case study</a>
@@ -846,7 +846,7 @@ def hub_page() -> str:
   </div>
 </section>
 
-{faq_html(p['faqs'])}
+{faq_html(p['faqs'], 'Projects FAQ')}
 {cta_html('Need something like this built for your organization?', 'The engineering is the same whether the system is a simulator, a quote engine or a private AI deployment: clear requirements, tested code and systems you own.', ('See services', '/services/'), ('Email Michael', '/contact/'))}
 """
     return page_shell(p, main)
