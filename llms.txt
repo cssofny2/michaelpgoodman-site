@@ -6,6 +6,7 @@
 - [Home](https://michaelpgoodman.com/): Overview of services and projects.
 - [About Michael P. Goodman](https://michaelpgoodman.com/about/): Biography, experience, and credentials.
 - [Biography of Michael P. Goodman](https://michaelpgoodman.com/biography/): Canonical long-form biography with career history, companies, projects, research work, and certifications.
+- [Early entrepreneurial lessons](https://michaelpgoodman.com/about/early-entrepreneurial-lessons/): Michael P. Goodman on his first businesses: a Unix shell-account venture at 15 and Infco Systems, Inc. in March 2000.
 - [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
 - [IT Infrastructure Automation](https://michaelpgoodman.com/services/it-infrastructure-automation/): PowerShell and Python automation with read-only-first, human-approved change control.
 - [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
