@@ -376,6 +376,24 @@ BODY = """<main>
       <p>From junior systems administrator in 1998 to owner-operator of technology companies in Missouri and New York, and now to private AI infrastructure.</p>
     </div>
 
+    <h3 class="bio-subhead">Early ventures, 1997 and 2000</h3>
+    <ol class="timeline">
+      <li>
+        <div class="tl-era">1997</div>
+        <div class="tl-body">
+          <h3><a href="/about/early-entrepreneurial-lessons/">First entrepreneurial venture selling Unix shell accounts</a></h3>
+          <p>A teenage hosting venture with his brother that never won a paying customer. Read <a href="/about/early-entrepreneurial-lessons/">Michael P. Goodman&rsquo;s early entrepreneurial lessons</a>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-era">2000</div>
+        <div class="tl-body">
+          <h3><a href="/about/early-entrepreneurial-lessons/">Founded Infco Systems, Inc.</a></h3>
+          <p>Launched in March 2000 during the dot-com boom. Read <a href="/about/early-entrepreneurial-lessons/">how Michael P. Goodman started in business</a>.</p>
+        </div>
+      </li>
+    </ol>
+
     <h3 class="bio-subhead">Early career and first executive role, 1998&ndash;2005</h3>
     <p>Michael P. Goodman began his IT career in 1998 as a junior systems administrator at MMI Technologies. From 2000 to 2002 he was president and CEO of Infco Systems, Inc. He then worked as an onsite IT specialist at Computer Outlet Company in Cicero, New York (2002&ndash;2003) and as IT manager at Michelson Realty Company in St. Louis, Missouri (2004&ndash;2005). His record at Michelson also includes commercial real estate acquisitions work, and he holds the CCIM designation. He has served as a systems administrator at John Henry Foster Company in St. Louis as well.</p>
     <p>The technical ground covered in these roles is server hardware, storage and RAID, Windows Server, Active Directory, Group Policy and virtual servers: the layers that every later project depended on.</p>
@@ -408,7 +426,7 @@ BODY = """<main>
     <p>A Missouri technology services company. Michael P. Goodman was its president from 2008 to 2012.</p>
 
     <h3>Infco Systems, Inc.</h3>
-    <p>He served as president and CEO of Infco Systems, Inc. from 2000 to 2002, the earliest dated executive role in his record.</p>
+    <p>He served as president and CEO of Infco Systems, Inc. from 2000 to 2002, the earliest dated executive role in his record. Read <a href="/about/early-entrepreneurial-lessons/">the story of Infco Systems</a> and <a href="/about/early-entrepreneurial-lessons/">my first businesses</a>.</p>
 
     <h3>Technology Service Solutions (TSS Missouri)</h3>
     <p>A Creve Coeur, Missouri company, also referred to as TSS Missouri, where he was vice president of operations.</p>
