@@ -25,12 +25,12 @@ SITE = C["site_url"]
 URL = f"{SITE}/biography/"
 PERSON = f"{SITE}/#person"
 WEBSITE = f"{SITE}/#website"
-HEADSHOT_ALT = "Headshot of Michael P. Goodman in a light blue dress shirt and purple patterned tie against a gray background"
+HEADSHOT_ALT = "Headshot of Michael P. Goodman in a light blue dress shirt and purple tie"
 
-TITLE = "Michael P. Goodman Biography | IT & Sovereign AI, Rochester NY"
+TITLE = "Michael P. Goodman Biography | IT & AI, Rochester NY"
 DESC = (
     f"Michael P. Goodman, Rochester, NY technology architect with {C['years_it']} years in IT "
-    "infrastructure, managed IT services and sovereign AI. Career, companies, research."
+    "infrastructure, managed IT and sovereign AI. Career, companies, research."
 )
 
 # --------------------------------------------------------------------------- #
@@ -585,7 +585,7 @@ BODY = """<main>
     <p>Tell me what you are trying to build, fix or decide. The contact form routes your topic to the right conversation.</p>
     <div class="contact-links">
       <a class="button primary" href="/contact/">Start a conversation</a>
-      <a class="button secondary" href="/contact/?topic=fractional-cto">Ask about a Fractional CTO</a>
+      <a class="button secondary" href="/contact/#topic-fractional-cto">Ask about a Fractional CTO</a>
     </div>
   </div>
 </section>
