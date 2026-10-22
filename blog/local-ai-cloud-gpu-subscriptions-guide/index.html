@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local AI vs Cloud GPUs vs Subscriptions | Michael P. Goodman</title>
+  <meta name="description" content="How local LLMs, Hugging Face and Docker fit together, what a GPU upgrade buys, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Local AI vs Cloud GPUs vs Subscriptions: What&#x27;s Worth Paying For in 2026">
+  <meta property="og:description" content="How local LLMs, Hugging Face and Docker fit together, what a GPU upgrade buys, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local AI vs Cloud GPUs vs Subscriptions: What&#x27;s Worth Paying For in 2026">
+  <meta name="twitter:description" content="How local LLMs, Hugging Face and Docker fit together, what a GPU upgrade buys, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-blog-local-ai-cloud-gpu-subscriptions-guide.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-blog-local-ai-cloud-gpu-subscriptions-guide.webp">
+  <meta property="article:published_time" content="2026-10-21T22:20:00-04:00">
+  <meta property="article:modified_time" content="2026-10-21T22:20:00-04:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Private AI infrastructure">
+  <meta property="article:tag" content="local LLM hardware">
+  <meta property="article:tag" content="cloud GPU rental">
+  <meta property="article:tag" content="AI subscriptions">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Infrastructure, AI Systems, and Automation Architect",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/"
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/#article",
+      "headline": "Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026",
+      "description": "How local LLMs, Hugging Face and Docker fit together, what a GPU upgrade buys, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-10-21T22:20:00-04:00",
+      "dateModified": "2026-10-21T22:20:00-04:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/#webpage"
+      },
+      "articleSection": "Private AI infrastructure",
+      "keywords": "local llm vs cloud, rtx 3090 vs 5090 for ai, ubuntu vs hyper-v gpu passthrough, runpod vs vast.ai pricing, ai subscriptions worth it, ollama docker hugging face",
+      "wordCount": 5962,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "RunPod: Cloud GPU pricing",
+          "url": "https://www.runpod.io/product/cloud-gpus"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Computeprices: RunPod provider price snapshot",
+          "url": "https://computeprices.com/providers/runpod"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Hackceleration: RunPod pricing breakdown",
+          "url": "https://hackceleration.com/labs/runpod-pricing"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Spheron: Vast.ai pricing 2026",
+          "url": "https://www.spheron.network/blog/vastai-pricing-2026/"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Lambda: Instances and pricing",
+          "url": "https://lambda.ai/instances"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Modal: Pricing",
+          "url": "https://modal.com/pricing"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/#webpage",
+      "url": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/",
+      "name": "Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026",
+          "item": "https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is it worth running an LLM locally instead of paying for ChatGPT or Claude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For personal chat and coding, a single $20 subscription is usually cheaper than any hardware purchase. A local GPU earns its keep through privacy, high-volume or always-on automation, unlimited image and video generation, and resilience. Most small businesses end up with a hybrid: frontier subscriptions or APIs for hard problems and a local 16 to 24 GB GPU box for private bulk work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much VRAM do I need to run a 27B or 70B model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 4-bit quantization a model needs roughly 0.6 GB per billion parameters plus 2 to 4 GB for context. A 27B model fits a 24 GB card, and a 70B model needs about 42 GB plus context, which means two used 24 GB cards, a unified-memory machine, or a rented 80 GB GPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Ubuntu faster than Windows for local AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Native Ubuntu is the baseline. WSL2 on Windows is typically within about 2 to 15% of native for GPU-bound inference, depending on the test, so it is fine for a workstation. For a dedicated 24/7 server, bare-metal Ubuntu with Docker and the NVIDIA Container Toolkit is simpler and more stable than a Hyper-V VM, because Microsoft does not support GPU passthrough to VMs on Windows 10 or 11 Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is renting a cloud GPU cheaper than buying one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On cost alone, usually yes if you use the GPU less than about 4 to 6 hours a day. An RTX 5090 rents for about $1 per hour on RunPod, so a $4,900 card takes thousands of hours to break even, and New York electricity at about 30 cents per kWh narrows buying's advantage further. Buy for privacy, convenience and always-on workloads, not to save money on occasional jobs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI subscriptions are worth paying for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most developers and small businesses: one $20 frontier plan (Claude Pro if you code, since it includes Claude Code), GitHub Copilot Pro at $10, and pay-as-you-go API credits for automations. Move to a $100 tier only if you hit limits daily. Stacking several $20 chat plans and paying for ChatGPT Pro are the least efficient choices."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Local AI vs Cloud GPUs vs Subscriptions</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Local AI vs Cloud GPUs vs Subscriptions: What&#x27;s Worth Paying For in 2026</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-21">October 21, 2026</time> · Updated <time datetime="2026-10-21">October 21, 2026</time> · 28 min read</p>
+  </header>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p><strong>For a small business with an IT background, the best value in October 2026 is a hybrid setup. Pay for one or two frontier AI plans (or pay-per-token APIs) for hard reasoning and coding. Run a modest local GPU box with 16 to 24 GB of VRAM on native Ubuntu for private, high-volume, always-on work. Rent cloud GPUs by the hour for anything bigger. Right now, do not buy a flagship GPU: the lowest new-condition RTX 5090 asking price tracked on October 11 was $4,920.99 against a $1,999 list price, and renting one costs about $1 per hour.</strong></p>
+<p>This guide explains how the pieces fit together (Hugging Face, Llama, Docker, LLMs), what a video card upgrade actually buys, whether Ubuntu beats Hyper-V, how hybrid and hourly-rental setups work, and which subscriptions and apps are worth paying for. It was compiled from public vendor pricing pages and market trackers on October 18, 2026. GPU prices and cloud rates move week to week, so verify live numbers before you buy.</p>
+<h2 id="key-takeaways">Key takeaways: local AI, cloud GPUs and subscriptions</h2>
+<ul>
+  <li><strong>Renting and subscribing beat buying right now.</strong> The cheapest new RTX 5090 listing was about 146% above list price, while RunPod rents the same card for roughly $0.99 to $1.19 per hour and an RTX 4090 for $0.14 to $0.69 per hour.</li>
+  <li><strong>Best-value local tiers:</strong> a 16 GB card (RTX 5060 Ti 16GB, about $618 new) or a 24 GB card (used RTX 3090, about $1,250 to $1,400) on Ubuntu with Ollama or llama.cpp, vLLM and ComfyUI.</li>
+  <li><strong>Run the AI box on bare-metal Ubuntu with Docker, not Hyper-V.</strong> WSL2 is fine on a Windows workstation.</li>
+  <li><strong>Subscriptions worth paying for:</strong> one $20 frontier plan (Claude Pro if you code, since it includes Claude Code), GitHub Copilot Pro at $10, and pay-as-you-go API credits for automation.</li>
+  <li><strong>Skip:</strong> stacking several $20 chat plans, ChatGPT Pro, Zapier at volume, and any workflow built on Sora, which has been shut down.</li>
+</ul>
+<h2 id="how-the-stack-fits">How do Hugging Face, Llama, Docker and LLMs fit together?</h2>
+<p>Think of local AI as a software supply chain. Each layer has a familiar IT counterpart.</p>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Layer</th><th scope="col" class="pb-3 pr-4 font-medium">What it is</th><th scope="col" class="pb-3 pr-4 font-medium">IT analogy</th><th scope="col" class="pb-3 pr-4 font-medium">Examples</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Model weights</th><td class="py-3 pr-4 text-slate-200">The trained "brain": billions of numbers in a file</td><td class="py-3 pr-4 text-slate-200">The application binary</td><td class="py-3 pr-4 text-slate-200">Qwen3.8-27B, gpt-oss-20b, Llama 4 Scout, Gemma 4, Flux, Wan 2.2</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Model hub</th><td class="py-3 pr-4 text-slate-200">Where weights are published, versioned and downloaded</td><td class="py-3 pr-4 text-slate-200">A package repo or container registry</td><td class="py-3 pr-4 text-slate-200">Hugging Face Hub, Ollama library</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">File format</th><td class="py-3 pr-4 text-slate-200">How weights are packaged</td><td class="py-3 pr-4 text-slate-200">.msi versus .deb</td><td class="py-3 pr-4 text-slate-200">safetensors (full precision, used by vLLM and PyTorch), GGUF (single-file, quantized, used by llama.cpp, Ollama, LM Studio)</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Quantization</th><td class="py-3 pr-4 text-slate-200">Compressing weights from 16-bit to 8, 5 or 4-bit to save memory</td><td class="py-3 pr-4 text-slate-200">Lossy compression, like JPEG quality</td><td class="py-3 pr-4 text-slate-200">Q4_K_M, Q5_K_M, Q8_0, FP8, AWQ, MXFP4</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Inference engine</th><td class="py-3 pr-4 text-slate-200">Software that loads weights onto the GPU and generates output</td><td class="py-3 pr-4 text-slate-200">The runtime or app server</td><td class="py-3 pr-4 text-slate-200">llama.cpp, Ollama, LM Studio, vLLM, SGLang; ComfyUI for images and video</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Container</th><td class="py-3 pr-4 text-slate-200">Packages the engine and its CUDA dependencies reproducibly</td><td class="py-3 pr-4 text-slate-200">Same as everywhere else</td><td class="py-3 pr-4 text-slate-200">Docker plus the NVIDIA Container Toolkit</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">API</th><td class="py-3 pr-4 text-slate-200">How apps talk to the model</td><td class="py-3 pr-4 text-slate-200">A REST endpoint</td><td class="py-3 pr-4 text-slate-200">The OpenAI-compatible <code>/v1/chat/completions</code> endpoint</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Front ends and agents</th><td class="py-3 pr-4 text-slate-200">Chat UIs, coding agents, automations</td><td class="py-3 pr-4 text-slate-200">Clients</td><td class="py-3 pr-4 text-slate-200">Open WebUI, Claude Code, Cursor, n8n, your Python scripts</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p><strong>A naming trap:</strong> "Llama" is Meta's model family, released under a restricted community license. <strong>llama.cpp</strong> is an unrelated open-source inference engine that runs almost every model family. Ollama is a friendly wrapper around llama.cpp with its own model registry and an API on port 11434.</p>
+<h3 id="how-the-pieces-connect-in-practice">How the pieces connect in practice</h3>
+<ol>
+  <li>Pick a model on Hugging Face (for example Qwen3.8-27B) and download a GGUF quantization that fits your VRAM.</li>
+  <li>Ollama or llama.cpp loads it onto the GPU and exposes an OpenAI-compatible API.</li>
+  <li>Docker keeps the runtime reproducible. <code>ollama/ollama</code>, <code>vllm/vllm-openai</code> and Open WebUI are all standard images.</li>
+  <li>Anything that speaks the OpenAI API can use it: Open WebUI for chat, n8n for automation, Python scripts, coding tools. Switching between local and cloud is a base-URL change.</li>
+</ol>
+<h3 id="which-inference-engine-should-you-use">Which inference engine should you use?</h3>
+<ul>
+  <li><strong>Ollama or LM Studio:</strong> easiest, best for one user and quick model swapping. LM Studio is the GUI version.</li>
+  <li><strong>llama.cpp directly:</strong> maximum control, and it can split a model between GPU and system RAM when it does not fit (slowly).</li>
+  <li><strong>vLLM or SGLang:</strong> production serving. They batch many concurrent requests efficiently and work best on Linux with models that fully fit in VRAM. Use them when n8n workflows or several staff hit the model at once.</li>
+  <li><strong>ComfyUI:</strong> a node-graph engine for image and video models (Flux, Stable Diffusion, Wan 2.2). It is the local counterpart of Midjourney or Runway.</li>
+</ul>
+<p><strong>Sizing rule of thumb:</strong> at Q4_K_M a model needs about 0.6 GB per billion parameters plus 2 to 4 GB for context and tooling. A 27B model needs roughly 18 to 20 GB, and a 70B model about 42 GB plus context. Mixture-of-experts (MoE) models such as gpt-oss and Qwen3.6-35B-A3B activate only a slice of their weights per token, so they run much faster than their size suggests, but you still need memory to hold the whole model.</p>
+<h2 id="local-pros-cons">What are the pros and cons of running models locally?</h2>
+<p><strong>Benefits</strong></p>
+<ul>
+  <li><strong>Privacy and compliance:</strong> customer data, financials and contracts never leave your network. For many small businesses this is the deciding factor.</li>
+  <li><strong>No rate limits or per-token bills:</strong> batch jobs such as summarizing 10,000 emails, tagging documents or overnight agent runs cost only electricity.</li>
+  <li><strong>Offline and always-on:</strong> automations keep running through provider outages or terms changes.</li>
+  <li><strong>Customization:</strong> pick any open model, fine-tune with LoRA, and pin versions so behavior does not change underneath you.</li>
+  <li><strong>Image and video freedom:</strong> unlimited Flux and Wan generations with no credit meter.</li>
+</ul>
+<p><strong>Drawbacks</strong></p>
+<ul>
+  <li><strong>Hardware is expensive right now</strong> (see the GPU section below).</li>
+  <li><strong>Electricity:</strong> at New York's roughly 30 cents per kWh, a 450 W load costs about $0.13 per hour. An idle server drawing about 80 W (an estimate that varies by build) costs around $17 per month.</li>
+  <li><strong>Quality gap:</strong> local 27B to 35B models are strong at drafting, extraction, classification, retrieval over your own documents and routine code. They remain clearly behind Claude Opus 5.5, GPT-6 Astra and Gemini 4 Argon on complex multi-file coding, long-horizon agents and hard reasoning.</li>
+  <li><strong>Maintenance:</strong> driver and CUDA alignment, model updates and container upkeep. Trivial for an administrator, but real time.</li>
+  <li><strong>Speed limits:</strong> generation speed is bounded by memory bandwidth, so very large models on unified-memory boxes run slowly.</li>
+</ul>
+<h3 id="what-is-realistic-locally-in-october-2026">What is realistic locally in October 2026?</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Model (open weights)</th><th scope="col" class="pb-3 pr-4 font-medium">Size</th><th scope="col" class="pb-3 pr-4 font-medium">Approx. memory at 4-bit</th><th scope="col" class="pb-3 pr-4 font-medium">Good for</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Qwen 3.5 9B / Gemma 4 12B</th><td class="py-3 pr-4 text-slate-200">9 to 12B</td><td class="py-3 pr-4 text-slate-200">6 to 8 GB</td><td class="py-3 pr-4 text-slate-200">Fast chat, classification, small agents</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">gpt-oss-20b (OpenAI, Apache 2.0)</th><td class="py-3 pr-4 text-slate-200">21B total, 3.6B active</td><td class="py-3 pr-4 text-slate-200">Fits in 16 GB (OpenAI's claim)</td><td class="py-3 pr-4 text-slate-200">Reasoning, tool calling</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Qwen3.8-27B (Apache 2.0, Aug 2026)</th><td class="py-3 pr-4 text-slate-200">27B dense</td><td class="py-3 pr-4 text-slate-200">16 to 19 GB</td><td class="py-3 pr-4 text-slate-200">Best single-GPU all-rounder; 61.7% on SWE-bench Pro (vendor-reported)</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Qwen3.6-35B-A3B</th><td class="py-3 pr-4 text-slate-200">35B, 3B active</td><td class="py-3 pr-4 text-slate-200">About 23 GB</td><td class="py-3 pr-4 text-slate-200">Very fast, good coding</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">gpt-oss-120b</th><td class="py-3 pr-4 text-slate-200">117B, 5.1B active</td><td class="py-3 pr-4 text-slate-200">65 to 66 GB</td><td class="py-3 pr-4 text-slate-200">Near-frontier reasoning; needs 80 GB+ or unified memory</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Llama 4 Scout</th><td class="py-3 pr-4 text-slate-200">MoE, 10M-token context</td><td class="py-3 pr-4 text-slate-200">About 55 GB</td><td class="py-3 pr-4 text-slate-200">Long-context experiments</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h2 id="gpu-upgrade">What does upgrading your video card actually do?</h2>
+<p><strong>VRAM decides which models you can run. Memory bandwidth decides how fast they run.</strong> A faster GPU with too little VRAM is useless for big models, and when a model spills into system RAM, speed collapses.</p>
+<h3 id="vram-tiers-and-october-2026-us-prices">VRAM tiers and October 2026 US prices</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">VRAM tier</th><th scope="col" class="pb-3 pr-4 font-medium">Cards and current price</th><th scope="col" class="pb-3 pr-4 font-medium">LLMs it runs well</th><th scope="col" class="pb-3 pr-4 font-medium">Image and video</th><th scope="col" class="pb-3 pr-4 font-medium">Verdict</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">8 GB</th><td class="py-3 pr-4 text-slate-200">RTX 5060 8GB about $400 new; RTX 4060 about $300</td><td class="py-3 pr-4 text-slate-200">7 to 9B at Q4</td><td class="py-3 pr-4 text-slate-200">SDXL; Wan 2.2 5B only with heavy offload</td><td class="py-3 pr-4 text-slate-200">Avoid buying for AI</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">12 GB</th><td class="py-3 pr-4 text-slate-200">RTX 3060 12GB about $320; RTX 5070 about $725</td><td class="py-3 pr-4 text-slate-200">9 to 14B; gpt-oss-20b with some offload</td><td class="py-3 pr-4 text-slate-200">Flux (quantized), Wan 5B (FP8 with offload)</td><td class="py-3 pr-4 text-slate-200">Cheap entry (3060 only)</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">16 GB</th><td class="py-3 pr-4 text-slate-200">RTX 5060 Ti 16GB about $618 new; 5070 Ti about $1,008; 5080 about $1,450</td><td class="py-3 pr-4 text-slate-200">gpt-oss-20b, 14B models, small MoEs</td><td class="py-3 pr-4 text-slate-200">Flux FP8 comfortably; Wan 14B at 480p via GGUF</td><td class="py-3 pr-4 text-slate-200">Best budget buy: the 5060 Ti 16GB</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">24 GB</th><td class="py-3 pr-4 text-slate-200">Used RTX 3090 about $1,250 to $1,400; RX 7900 XTX about $900 to $950 (Aug); used RTX 4090 about $2,800 floor</td><td class="py-3 pr-4 text-slate-200">Qwen3.8-27B, Qwen3.6-35B-A3B with good context</td><td class="py-3 pr-4 text-slate-200">Wan 2.2 14B at FP8 (720p); full Flux</td><td class="py-3 pr-4 text-slate-200">Sweet spot: used 3090</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">32 GB</th><td class="py-3 pr-4 text-slate-200">AMD Radeon AI PRO R9700 $1,299 list ($1,400 to $1,900 street); RTX 5090 $4,920+ new floor</td><td class="py-3 pr-4 text-slate-200">27 to 35B with long context; 70B only at 2 to 3-bit</td><td class="py-3 pr-4 text-slate-200">Wan 14B with headroom</td><td class="py-3 pr-4 text-slate-200">R9700 if near list price and on Linux; skip the 5090 at these prices</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">48 GB+ (multi-GPU)</th><td class="py-3 pr-4 text-slate-200">2x used 3090 (about $2,500 to $2,800 in cards)</td><td class="py-3 pr-4 text-slate-200">70B at Q4; split via llama.cpp or vLLM</td><td class="py-3 pr-4 text-slate-200">Two jobs at once</td><td class="py-3 pr-4 text-slate-200">Good value for a $3,000 to $5,000 build</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Unified 64 to 512 GB</th><td class="py-3 pr-4 text-slate-200">Strix Halo 128GB $3,449 to $3,999; Mac Studio M5 Max 128GB $5,099; M5 Ultra 96GB $5,499</td><td class="py-3 pr-4 text-slate-200">gpt-oss-120b, Llama 4 Scout, 100B+ MoE</td><td class="py-3 pr-4 text-slate-200">Works, but slower than NVIDIA for diffusion</td><td class="py-3 pr-4 text-slate-200">Capacity over speed; quiet and low power</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p>Prices are asking-price floors from BuySellRam's October 11, 2026 tracker, used-market tracking, and vendor list prices. Asking floors are not sale prices, and a floor can be one cheap listing. Some 2026 articles quoting a used 3090 at $700 to $850 are stale; current tracked prices are $1,200 to $1,400.</p>
+<h3 id="tokens-per-second-what-to-expect">Tokens per second: what to expect</h3>
+<ul>
+  <li><strong>Small models (8B, Q4):</strong> about 92 to 95 tok/s on an RTX 3090 and about 104 tok/s on an RTX 4090 with llama.cpp. That is faster than you can read.</li>
+  <li><strong>27B dense on a 24 GB card:</strong> roughly 30 to 50 tok/s. This is an estimate from bandwidth math (936 GB/s divided by about 18 GB of weights gives a theoretical ceiling near 50 tok/s), and it is comfortable for chat and coding.</li>
+  <li><strong>MoE models with about 3B active parameters:</strong> very fast. Strix Halo reportedly reaches about 100 tok/s on Qwen3-30B-class MoE models despite modest 256 GB/s bandwidth.</li>
+  <li><strong>Huge models on unified memory:</strong> Strix Halo reportedly drops to about 11 tok/s on a 235B model. The M5 Ultra has roughly double the M5 Max's memory bandwidth, so roughly double the token speed on the same model.</li>
+</ul>
+<h3 id="amd-and-apple-alternatives">AMD and Apple alternatives</h3>
+<ul>
+  <li><strong>AMD (R9700 32GB, 7900 XTX 24GB):</strong> ROCm now works out of the box for llama.cpp on Linux, but CUDA-only tools (some ComfyUI nodes, many fine-tuning scripts) still favor NVIDIA. Buy AMD only for a Linux LLM box.</li>
+  <li><strong>Apple Silicon:</strong> unified memory lets a 128 GB Mac load models no consumer NVIDIA card can, quietly and at low power. The trade-offs are slower prompt processing, weaker image and video generation, and no CUDA.</li>
+  <li><strong>Strix Halo (Ryzen AI Max+ 395, 128 GB):</strong> the cheapest path to 120B-class models locally, but slow on large dense models. Prices have nearly doubled in 2026 on memory costs: the 128 GB Framework Desktop launched at $1,999 and now lists at $3,449.</li>
+</ul>
+<h3 id="upgrade-verdict">Upgrade verdict</h3>
+<ul>
+  <li>From 8 GB or less, moving to 16 GB (RTX 5060 Ti) is the biggest quality jump per dollar.</li>
+  <li>Going from 16 to 24 GB moves you from "good small models" to a Qwen3.8-27B-class daily driver plus Wan 14B video.</li>
+  <li>Going from 24 to 32 GB buys longer context, not a new class of model. It is not worth $3,500 or more extra right now.</li>
+  <li>For 70B or 120B models, buy a second used 3090 or a unified-memory box, or rent an H100 for the few hours you need it.</li>
+</ul>
+<h2 id="ubuntu-vs-hyper-v">Is native Ubuntu better than Hyper-V, WSL2 or Docker?</h2>
+<p>For a dedicated AI server, yes: bare-metal Ubuntu with Docker is the cleanest option. For a Windows workstation, WSL2 is close enough to native.</p>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Option</th><th scope="col" class="pb-3 pr-4 font-medium">GPU performance</th><th scope="col" class="pb-3 pr-4 font-medium">Setup effort</th><th scope="col" class="pb-3 pr-4 font-medium">Stability</th><th scope="col" class="pb-3 pr-4 font-medium">Best use</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Native Ubuntu 24.04 (bare metal)</th><td class="py-3 pr-4 text-slate-200">100% (baseline)</td><td class="py-3 pr-4 text-slate-200">Low for an administrator</td><td class="py-3 pr-4 text-slate-200">Best for 24/7 serving</td><td class="py-3 pr-4 text-slate-200">Dedicated AI server, vLLM, multi-GPU, ComfyUI host</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Windows 11 + WSL2</th><td class="py-3 pr-4 text-slate-200">About 2 to 15% slower, depending on test</td><td class="py-3 pr-4 text-slate-200">Very low (<code>wsl --install</code>, uses the Windows NVIDIA driver)</td><td class="py-3 pr-4 text-slate-200">Good</td><td class="py-3 pr-4 text-slate-200">Daily workstation: dev, Ollama, light ComfyUI</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Docker Desktop on Windows</th><td class="py-3 pr-4 text-slate-200">Same as WSL2 (uses its backend)</td><td class="py-3 pr-4 text-slate-200">Low</td><td class="py-3 pr-4 text-slate-200">Good</td><td class="py-3 pr-4 text-slate-200">Containerized stacks on the workstation</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Docker on native Linux + NVIDIA Container Toolkit</th><td class="py-3 pr-4 text-slate-200">Near-native</td><td class="py-3 pr-4 text-slate-200">Low</td><td class="py-3 pr-4 text-slate-200">Excellent</td><td class="py-3 pr-4 text-slate-200">The recommended server pattern</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Hyper-V VM with GPU (DDA or GPU-P)</th><td class="py-3 pr-4 text-slate-200">Near-native with DDA</td><td class="py-3 pr-4 text-slate-200">High; Windows Server only</td><td class="py-3 pr-4 text-slate-200">Fragile on consumer cards</td><td class="py-3 pr-4 text-slate-200">Avoid for this use case</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Dual-boot</th><td class="py-3 pr-4 text-slate-200">Native on the Linux side</td><td class="py-3 pr-4 text-slate-200">Low</td><td class="py-3 pr-4 text-slate-200">Fine</td><td class="py-3 pr-4 text-slate-200">One machine that must also game or run Windows apps</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h3 id="how-much-slower-is-wsl2">How much slower is WSL2?</h3>
+<p>The published numbers conflict. In a llama.cpp GitHub performance thread, one user measured an RTX 3060 and concluded the WSL2 penalty was about 1.7% on token generation and negligible on prompt processing, with another 12% gained by closing GPU-using Windows apps. A separate RTX 4070 Ti test measured roughly 68 tok/s on native Linux versus 58 tok/s on WSL2, about 15% slower. For GPU-bound inference, WSL2 is close to native if you close GPU-hungry Windows apps. File I/O across <code>/mnt/c</code> is much slower, so keep models inside the Linux filesystem.</p>
+<h3 id="why-hyper-v-gpu-passthrough-is-the-wrong-tool">Why Hyper-V GPU passthrough is the wrong tool</h3>
+<ul>
+  <li>Microsoft's troubleshooting documentation says Discrete Device Assignment (DDA) and GPU partitioning (GPU-P) are not supported on desktop-class hardware or client operating systems such as Windows 10 and 11 Pro.</li>
+  <li>DDA needs Windows Server 2016 or later. GPU-P needs a Windows Server 2025 host with NVIDIA's vGPU driver, which means vGPU licensing for data-center cards.</li>
+  <li>DDA virtual machines cannot use Dynamic Memory, and some NVIDIA cards need MMIO space adjustments.</li>
+  <li>Consumer GeForce cards are not the target hardware.</li>
+</ul>
+<p>If you want a hypervisor on the AI box, bare-metal Ubuntu with Docker is simpler. If you need VMs, Proxmox with PCIe passthrough is the common homelab path, though it was not benchmarked for this guide.</p>
+<h3 id="recommendation-by-use-case">Recommendation by use case</h3>
+<ul>
+  <li><strong>Single Windows workstation:</strong> WSL2 + Docker Desktop + Ollama.</li>
+  <li><strong>Always-on server for the business:</strong> Ubuntu Server 24.04 LTS, the NVIDIA driver, Docker with the NVIDIA Container Toolkit, and Ollama or vLLM, ComfyUI, Open WebUI and n8n in containers.</li>
+  <li><strong>Gaming PC that doubles for AI:</strong> dual-boot, or just WSL2.</li>
+</ul>
+<h2 id="hybrid">How does a hybrid local plus cloud setup work?</h2>
+<p>Run cheap, private, high-volume work on your own GPU, and send hard or overflow work to cloud models. Every app talks to one endpoint and never needs to know where the model runs.</p>
+<pre><code>[Staff / scripts / n8n / Open WebUI / coding tools]
+                |  (OpenAI-compatible API)
+          [LiteLLM proxy on the Ubuntu box]
+        +-------+------------------------+
+  local Ollama/vLLM   OpenRouter / direct APIs    rented GPU (RunPod/Vast)
+  (Qwen3.8-27B,       (Claude, GPT-6, Gemini)     for big batch jobs,
+   gpt-oss-20b,                                   fine-tunes, 120B models
+   ComfyUI Flux/Wan)
+        +-- Remote access via Tailscale (WireGuard mesh), no open ports</code></pre>
+<h3 id="how-the-routing-works">How the routing works</h3>
+<ul>
+  <li><strong>LiteLLM</strong> is a self-hosted proxy that gives every model one OpenAI-style API. Define aliases (for example <code>fast</code> pointing at local Qwen, <code>smart</code> pointing at Claude Sonnet 5.5), fallbacks when local is busy or down, per-key budgets and spend logs. It is the piece that makes hybrid manageable.</li>
+  <li><strong>OpenRouter</strong> is a hosted router for hundreds of cloud models behind one key. It passes through provider pricing, charges a 5.5% fee when you buy credits on the Standard plan, and offers a bring-your-own-key allowance of $25,000 per month of list-price inference with no fee, then 5%.</li>
+  <li><strong>Open WebUI</strong> is a ChatGPT-style interface for staff that connects to Ollama and any OpenAI-compatible endpoint, so users can pick "Local-Private" or "Claude" from a dropdown.</li>
+  <li><strong>Tailscale</strong> gives laptops and phones secure remote access to the box without port forwarding.</li>
+</ul>
+<h3 id="when-is-hybrid-cost-effective">When is hybrid cost-effective?</h3>
+<ul>
+  <li><strong>High-volume, repetitive tasks</strong> (classification, extraction, summarization, embeddings, retrieval over company documents) go local. These are millions of tokens a month where a local 27B model is good enough.</li>
+  <li><strong>Low-volume, high-stakes tasks</strong> (architecture decisions, complex code, contracts, client deliverables) go to frontier cloud models. At $2 and $10 per million input and output tokens for Claude Sonnet 5.5, a month of heavy personal use is often only $10 to $40.</li>
+  <li><strong>Big but rare jobs</strong> (fine-tuning, a 120B model for a day, rendering 200 Wan videos) go to a rented H100, H200 or 5090 by the hour.</li>
+</ul>
+<p><strong>Honest math:</strong> if all you need is personal chat and coding, a single $20 subscription beats any hardware purchase. A local box earns its keep through privacy, automation volume, unlimited image and video generation, and resilience.</p>
+<h2 id="gpu-rental">How does renting a GPU by the hour work?</h2>
+<p>You pick a GPU type, a container image (the PyTorch, vLLM or ComfyUI templates are common) and a disk size. The pod boots in under a minute and you connect over SSH, Jupyter or an exposed HTTP port. Billing is per second or per minute while it runs, with a smaller fee for storage while it is stopped.</p>
+<h3 id="current-hourly-prices-october-2026">Current hourly prices (October 2026)</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">GPU (VRAM)</th><th scope="col" class="pb-3 pr-4 font-medium">RunPod Secure</th><th scope="col" class="pb-3 pr-4 font-medium">RunPod Community</th><th scope="col" class="pb-3 pr-4 font-medium">Vast.ai marketplace</th><th scope="col" class="pb-3 pr-4 font-medium">Lambda</th><th scope="col" class="pb-3 pr-4 font-medium">Modal (serverless)</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">RTX 4090 (24 GB)</th><td class="py-3 pr-4 text-slate-200">$0.69 to $0.74</td><td class="py-3 pr-4 text-slate-200">About $0.34</td><td class="py-3 pr-4 text-slate-200">From about $0.14 spot; $0.29 to $0.50 typical</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">n/a</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">RTX 5090 (32 GB)</th><td class="py-3 pr-4 text-slate-200">$1.19 (some pages list $0.99)</td><td class="py-3 pr-4 text-slate-200">About $0.69</td><td class="py-3 pr-4 text-slate-200">Varies</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">n/a</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">A100 80 GB</th><td class="py-3 pr-4 text-slate-200">$1.39 to $1.59</td><td class="py-3 pr-4 text-slate-200">About $1.39</td><td class="py-3 pr-4 text-slate-200">Varies</td><td class="py-3 pr-4 text-slate-200">$2.79</td><td class="py-3 pr-4 text-slate-200">About $2.50</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">L40S (48 GB)</th><td class="py-3 pr-4 text-slate-200">$0.79 to $1.09</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">About $1.95</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">H100 (80 GB)</th><td class="py-3 pr-4 text-slate-200">$2.89 PCIe / $3.99 SXM</td><td class="py-3 pr-4 text-slate-200">$1.99 PCIe / $2.69 SXM</td><td class="py-3 pr-4 text-slate-200">About $0.90 to $1.87 by host tier</td><td class="py-3 pr-4 text-slate-200">$3.99 SXM (8x node)</td><td class="py-3 pr-4 text-slate-200">About $3.95</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">H200 (141 GB)</th><td class="py-3 pr-4 text-slate-200">$5.29</td><td class="py-3 pr-4 text-slate-200">$3.59</td><td class="py-3 pr-4 text-slate-200">Varies</td><td class="py-3 pr-4 text-slate-200">n/a</td><td class="py-3 pr-4 text-slate-200">About $4.54</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">B200 (180 GB)</th><td class="py-3 pr-4 text-slate-200">$7.99</td><td class="py-3 pr-4 text-slate-200">$5.98</td><td class="py-3 pr-4 text-slate-200">Varies</td><td class="py-3 pr-4 text-slate-200">$6.69 (8x node)</td><td class="py-3 pr-4 text-slate-200">About $6.25</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p>Prices vary by day and sources disagree. One source reports a Vast.ai US median on-demand H100 price of $10.84 per hour, which conflicts sharply with the $0.90 to $1.87 ranges elsewhere. Always check the live listing.</p>
+<h3 id="key-concepts">Key concepts</h3>
+<ul>
+  <li><strong>On-demand versus spot:</strong> spot or interruptible capacity can be 50 to 80% cheaper, but the host can reclaim it at short notice. Use it only for work that checkpoints, such as image batches or training with saves.</li>
+  <li><strong>Secure versus Community (RunPod), verified versus unverified (Vast):</strong> data-center-grade machines versus individual hosts. Community hosts are cheaper, less reliable, and a worse choice for sensitive data.</li>
+  <li><strong>Serverless (RunPod Serverless, Modal):</strong> you pay only while a request is processing and it scales to zero. It suits an API behind an app with bursty traffic, at a higher per-hour rate. Modal's listed base rates assume preemptible jobs; non-preemptible execution costs 3x and region pinning costs 1.15 to 1.75x. Modal's Starter plan includes $30 per month in free credits.</li>
+  <li><strong>Token APIs versus GPU rental:</strong> Together, Fireworks, Groq and others (also reachable through Hugging Face Inference Providers or OpenRouter) sell open models per token. That is almost always cheaper than renting a GPU for light, intermittent use.</li>
+</ul>
+<h3 id="pitfalls">Pitfalls</h3>
+<ul>
+  <li><strong>Storage:</strong> RunPod charges about $0.10 per GB-month for volumes while running and $0.20 while stopped. Re-downloading 50 GB of models every session wastes time, so keep a persistent network volume.</li>
+  <li><strong>Egress:</strong> RunPod and Lambda advertise no egress fees. The hyperscalers (AWS, GCP, Azure) charge for it and run 2 to 4x pricier per GPU-hour.</li>
+  <li><strong>Forgotten pods:</strong> set auto-stop and spend alerts.</li>
+  <li><strong>Sensitive data:</strong> do not put client personal data on Community or unverified hosts.</li>
+</ul>
+<h3 id="break-even-rent-or-buy">Break-even: rent or buy?</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Scenario</th><th scope="col" class="pb-3 pr-4 font-medium">Buy (hardware + power)</th><th scope="col" class="pb-3 pr-4 font-medium">Rent equivalent</th><th scope="col" class="pb-3 pr-4 font-medium">Break-even</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Used RTX 3090 at about $1,300</th><td class="py-3 pr-4 text-slate-200">Plus about $0.10 per hour in power (350 W at 29.9 cents)</td><td class="py-3 pr-4 text-slate-200">Vast 3090 about $0.12 to $0.22 per hour; RunPod about $0.22</td><td class="py-3 pr-4 text-slate-200">About 10,000+ hours. Buying pays off only if it runs most of the day, every day</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">RTX 5090 at about $4,900</th><td class="py-3 pr-4 text-slate-200">Plus about $0.17 per hour</td><td class="py-3 pr-4 text-slate-200">RunPod $0.99 to $1.19 per hour</td><td class="py-3 pr-4 text-slate-200">About 4,700 to 5,900 hours (2.2 to 2.8 years at 6 hours a day)</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Used RTX 4090 at about $2,800</th><td class="py-3 pr-4 text-slate-200">Plus about $0.13 per hour</td><td class="py-3 pr-4 text-slate-200">Vast about $0.30 to $0.50; RunPod $0.34 to $0.74</td><td class="py-3 pr-4 text-slate-200">About 4,500 to 14,000 hours, depending on rental tier</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p>These figures are calculated from the cited prices and exclude the rest of the PC and resale value. New York power at 29.90 cents per kWh (July 2026 EIA data) is the fifth-highest residential rate in the US. A 450 to 575 W card under load costs about $0.13 to $0.17 per hour in electricity alone, roughly what Vast.ai charges to rent a whole 4090.</p>
+<p><strong>Takeaway:</strong> on pure cost, renting wins for anyone using a GPU less than about 4 to 6 hours a day. Buy for privacy, zero friction, always-on automation and unmetered image and video experimentation.</p>
+<h2 id="subscriptions">Which AI subscriptions and plans are worth paying for?</h2>
+<h3 id="chat-and-assistant-plans-us-prices-october-2026">Chat and assistant plans (US prices, October 2026)</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Plan</th><th scope="col" class="pb-3 pr-4 font-medium">Price</th><th scope="col" class="pb-3 pr-4 font-medium">What you get</th><th scope="col" class="pb-3 pr-4 font-medium">Verdict</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Pro</th><td class="py-3 pr-4 text-slate-200">$20/mo ($17 annual)</td><td class="py-3 pr-4 text-slate-200">Claude models, Claude Code included, Projects</td><td class="py-3 pr-4 text-slate-200">Worth it, especially for coding and writing. The best $20 for developers</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Max 5x / 20x</th><td class="py-3 pr-4 text-slate-200">$100 / $200</td><td class="py-3 pr-4 text-slate-200">5x or 20x Pro usage, plus $100 or $200 per month in API credits (credits do not cover Claude Code)</td><td class="py-3 pr-4 text-slate-200">Worth it only if you hit Pro limits daily with Claude Code. The bundled credits make the $100 tier attractive for automation</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">ChatGPT Go / Plus</th><td class="py-3 pr-4 text-slate-200">$8 / $20</td><td class="py-3 pr-4 text-slate-200">GPT-6.x models, Codex, image generation, voice</td><td class="py-3 pr-4 text-slate-200">Plus is worth it as a second plan if you want image generation and voice. Otherwise pick one $20 plan</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">ChatGPT Pro</th><td class="py-3 pr-4 text-slate-200">$100 / $200 / $500</td><td class="py-3 pr-4 text-slate-200">Higher limits; only the $500 tier has Ultrafast mode</td><td class="py-3 pr-4 text-slate-200">Not worth it for most small businesses</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Google AI Plus / Pro / Ultra</th><td class="py-3 pr-4 text-slate-200">$7.99 / $19.99 / from $99.99</td><td class="py-3 pr-4 text-slate-200">Gemini, 2 TB-class storage, Veo video, Workspace integration</td><td class="py-3 pr-4 text-slate-200">AI Pro is good value if you live in Google Workspace or want Veo. Ultra only if you produce video seriously</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Perplexity Pro</th><td class="py-3 pr-4 text-slate-200">$20</td><td class="py-3 pr-4 text-slate-200">Research and search with citations</td><td class="py-3 pr-4 text-slate-200">Optional. Overlaps with deep-research features in Claude, ChatGPT and Gemini</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Grok (SuperGrok)</th><td class="py-3 pr-4 text-slate-200">About $30</td><td class="py-3 pr-4 text-slate-200">Real-time X data</td><td class="py-3 pr-4 text-slate-200">Not worth it unless X data matters to your business</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Microsoft 365 Premium</th><td class="py-3 pr-4 text-slate-200">$19.99</td><td class="py-3 pr-4 text-slate-200">Copilot in Office apps</td><td class="py-3 pr-4 text-slate-200">Worth it only if you live in Word, Excel and Outlook</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p>SemiAnalysis analysts estimate (as reported by ForkLog) that Claude Pro includes about $1,178 of Opus 5.5 usage at API-equivalent rates, versus $211 of GPT-6.1 Sol usage on ChatGPT Plus, and $5,725 versus $1,055 at the $100 tier. These are an outside analyst's API-equivalent estimates, not audited numbers, but they are consistent with Claude's plans being generous for heavy coding users.</p>
+<h3 id="api-pay-as-you-go-per-million-tokens-input-output">API pay-as-you-go (per million tokens, input / output)</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Model</th><th scope="col" class="pb-3 pr-4 font-medium">Price</th><th scope="col" class="pb-3 pr-4 font-medium">Notes</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Sonnet 5.5</th><td class="py-3 pr-4 text-slate-200">$2 / $10</td><td class="py-3 pr-4 text-slate-200">Great default for automations</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Opus 5.5</th><td class="py-3 pr-4 text-slate-200">$4 / $20</td><td class="py-3 pr-4 text-slate-200">Agentic coding and complex work</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Fable 5.1</th><td class="py-3 pr-4 text-slate-200">$10 / $50</td><td class="py-3 pr-4 text-slate-200">Top tier; use sparingly</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">OpenAI GPT-6 Astra</th><td class="py-3 pr-4 text-slate-200">$10 / $50</td><td class="py-3 pr-4 text-slate-200">Flagship</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">OpenAI GPT-6.1 Sol</th><td class="py-3 pr-4 text-slate-200">$2 / $10</td><td class="py-3 pr-4 text-slate-200">Mid-tier</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">OpenAI GPT-6 Luna</th><td class="py-3 pr-4 text-slate-200">$0.10 / $0.50</td><td class="py-3 pr-4 text-slate-200">Cheap bulk work</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Gemini 4 Argon</th><td class="py-3 pr-4 text-slate-200">$2 / $10 until Nov 30, then $4 / $20</td><td class="py-3 pr-4 text-slate-200">Promotional price expiring</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Gemini 3.8 Flash</th><td class="py-3 pr-4 text-slate-200">$0.75 / $3.75 until Dec 31, then $1.50 / $7.50</td><td class="py-3 pr-4 text-slate-200">Fast and cheap</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p><strong>Subscription or API?</strong> Use subscriptions for interactive human work (chat, Claude Code) because the flat fee caps your cost. Use APIs for automations (n8n, scripts) because subscriptions generally cannot serve as backend API keys. Batch APIs, such as Anthropic's 50% discount, halve the cost of non-urgent jobs.</p>
+<h3 id="coding-tools">Coding tools</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Tool</th><th scope="col" class="pb-3 pr-4 font-medium">Price</th><th scope="col" class="pb-3 pr-4 font-medium">Verdict</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">GitHub Copilot Free / Pro / Pro+ / Max</th><td class="py-3 pr-4 text-slate-200">$0 / $10 / $39 / $100 (usage-based AI Credits since June 1, 2026)</td><td class="py-3 pr-4 text-slate-200">Pro at $10 is the best cheap add-on. Works in VS Code, JetBrains and Visual Studio</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Claude Code</th><td class="py-3 pr-4 text-slate-200">Included in Claude Pro and Max</td><td class="py-3 pr-4 text-slate-200">Best value agentic coder if you already pay for Claude</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Cursor Pro / Pro Plus / Ultra</th><td class="py-3 pr-4 text-slate-200">$20 / $60 / $200</td><td class="py-3 pr-4 text-slate-200">Excellent IDE, but redundant if you use Claude Code plus Copilot. Pick one agentic tool</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Windsurf (now Devin Desktop)</th><td class="py-3 pr-4 text-slate-200">Pro $20 (raised from $15 in May 2026); Max $200</td><td class="py-3 pr-4 text-slate-200">Renamed June 2, 2026. Fine, but no reason to stack it with Cursor</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Local coding (Qwen3.8-27B via Continue, Cline or Aider)</th><td class="py-3 pr-4 text-slate-200">$0 plus hardware</td><td class="py-3 pr-4 text-slate-200">Good for private code and autocomplete. Not a full replacement for frontier agents</td></tr>
+      </tbody>
+    </table>
+  </div>
+<p><strong>Recommended coding stack:</strong> Claude Pro ($20) plus Copilot Pro ($10). Upgrade to Max 5x ($100) only when you hit limits regularly.</p>
+<h3 id="hugging-face-and-gpu-credits">Hugging Face and GPU credits</h3>
+<ul>
+  <li><strong>Hugging Face Pro ($9/mo)</strong> includes $2 per month in Inference Provider credits (free accounts get $0.10), 8x ZeroGPU quota and more private storage, with provider pricing passed through at no markup. It is worth it only if you use ZeroGPU Spaces or need private storage. Downloading models is free without it.</li>
+  <li><strong>Cloud GPU credits:</strong> prepaying RunPod or Vast credits in $25 to $100 amounts is fine. Avoid long reserved-capacity commitments unless you have steady production load.</li>
+</ul>
+<h2 id="other-tools">What other paid tools add value for development, automation, images and video?</h2>
+<h3 id="automation">Automation</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Tool</th><th scope="col" class="pb-3 pr-4 font-medium">Price</th><th scope="col" class="pb-3 pr-4 font-medium">Verdict</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">n8n self-hosted</th><td class="py-3 pr-4 text-slate-200">$0 licence, unlimited executions; you pay only for a server ($5 to $15/mo VPS, or $0 on your AI box)</td><td class="py-3 pr-4 text-slate-200">Best fit for technical users. Bills per workflow run, has AI agent nodes, and talks directly to local Ollama or LiteLLM</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">n8n Cloud</th><td class="py-3 pr-4 text-slate-200">About $20 to $24/mo starter</td><td class="py-3 pr-4 text-slate-200">Fine if you do not want to host it</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Make</th><td class="py-3 pr-4 text-slate-200">From about $9/mo</td><td class="py-3 pr-4 text-slate-200">Good mid-tier visual tool</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Zapier</th><td class="py-3 pr-4 text-slate-200">Professional $19.99/mo for 750 tasks; about $189/mo for 20,000 tasks</td><td class="py-3 pr-4 text-slate-200">Poor value at volume, since every step counts as a task. Keep it only for niche integrations n8n lacks</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h3 id="image-generation">Image generation</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Tool</th><th scope="col" class="pb-3 pr-4 font-medium">Price</th><th scope="col" class="pb-3 pr-4 font-medium">Local replacement?</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Midjourney</th><td class="py-3 pr-4 text-slate-200">$10 / $30 / $60 / $120 (20% off annual); Pro required for companies over $1M revenue</td><td class="py-3 pr-4 text-slate-200">Partly. Flux in ComfyUI matches it for many product and photo jobs, but Midjourney's aesthetic and ease of use remain best-in-class. Standard ($30) is the sweet spot if design matters</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Flux (Black Forest Labs), Ideogram, Adobe Firefly, Leonardo</th><td class="py-3 pr-4 text-slate-200">Varies; check current plans</td><td class="py-3 pr-4 text-slate-200">Flux runs locally on 16 to 24 GB. Ideogram is strong at text inside images. Firefly is the "commercially safe" choice if you are in Adobe Creative Cloud</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h3 id="video-generation">Video generation</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Tool</th><th scope="col" class="pb-3 pr-4 font-medium">Price (Oct 2026)</th><th scope="col" class="pb-3 pr-4 font-medium">Notes</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Sora</th><td class="py-3 pr-4 text-slate-200">Discontinued. App shut April 26, 2026; API retired Sept 24, 2026</td><td class="py-3 pr-4 text-slate-200">Do not build on it</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Google Veo 3.1</th><td class="py-3 pr-4 text-slate-200">Bundled with Google AI Pro ($19.99), or API about $0.05 to $0.40 per second</td><td class="py-3 pr-4 text-slate-200">Best native audio. Good value via AI Pro</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Kling 3.0</th><td class="py-3 pr-4 text-slate-200">From about $6.99 to $10/mo; higher tiers to about $180</td><td class="py-3 pr-4 text-slate-200">Best-value subscription; strong motion and people</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Runway Gen-4.5</th><td class="py-3 pr-4 text-slate-200">$15 / $35 / $95 per month</td><td class="py-3 pr-4 text-slate-200">Best editor-style workflow and camera control</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Luma, Pika, Hailuo</th><td class="py-3 pr-4 text-slate-200">About $10 to $35/mo tiers</td><td class="py-3 pr-4 text-slate-200">Situational</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Wan 2.2 (open weights, local)</th><td class="py-3 pr-4 text-slate-200">$0 plus GPU</td><td class="py-3 pr-4 text-slate-200">The 5B model fits about 8 GB with ComfyUI offloading; the 14B at FP8 fits 24 GB for 720p. Slow: one test took about 9 to 11 minutes for a 5-second 720p clip on a 4090. Good quality, below Veo and Kling for people and audio</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h3 id="voice-editing-and-design">Voice, editing and design</h3>
+<p>Pricing for these was not verified for this guide, so check current plans before buying.</p>
+<ul>
+  <li><strong>ElevenLabs:</strong> best-in-class voice cloning and text-to-speech. Worth a low tier for narration or voice agents.</li>
+  <li><strong>DaVinci Resolve:</strong> the free version is excellent, and Studio is a one-time license rather than a subscription, which makes it the best-value editor.</li>
+  <li><strong>CapCut:</strong> fast social edits.</li>
+  <li><strong>Descript:</strong> edit video by editing the transcript. Strong for podcasts and training videos.</li>
+  <li><strong>Topaz:</strong> AI upscaling that pairs well with local Wan output.</li>
+  <li><strong>Canva:</strong> best for small-business marketing assets. <strong>Figma:</strong> UI and product design.</li>
+</ul>
+<h3 id="what-can-local-open-source-replace">What can local open source replace?</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Paid service</th><th scope="col" class="pb-3 pr-4 font-medium">Local replacement</th><th scope="col" class="pb-3 pr-4 font-medium">Quality trade-off</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Midjourney / Firefly</th><td class="py-3 pr-4 text-slate-200">Flux or SDXL in ComfyUI</td><td class="py-3 pr-4 text-slate-200">80 to 95% for product and photo work; more setup, less "taste"</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Runway / Kling / Veo</th><td class="py-3 pr-4 text-slate-200">Wan 2.2 in ComfyUI</td><td class="py-3 pr-4 text-slate-200">Noticeably behind on humans, motion and audio; slow on 24 GB</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">ElevenLabs</th><td class="py-3 pr-4 text-slate-200">Open TTS models (not researched here)</td><td class="py-3 pr-4 text-slate-200">Typically behind on expressiveness</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">ChatGPT / Claude for bulk tasks</th><td class="py-3 pr-4 text-slate-200">Qwen3.8-27B or gpt-oss</td><td class="py-3 pr-4 text-slate-200">Good for routine work; weaker on hard reasoning</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Zapier</th><td class="py-3 pr-4 text-slate-200">n8n self-hosted</td><td class="py-3 pr-4 text-slate-200">Equal or better for technical users</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h2 id="budget-tiers">Which setup should you choose at each budget?</h2>
+<h3 id="tier-a-about-0-to-50-per-month-no-new-hardware">Tier A: about $0 to $50 per month (no new hardware)</h3>
+<ul>
+  <li><strong>Use:</strong> your existing PC plus WSL2 and Ollama with whatever GPU you have (8 to 12 GB runs 9 to 12B models). Self-host n8n in Docker.</li>
+  <li><strong>Pay for:</strong> Claude Pro ($20), GitHub Copilot Pro ($10), and $10 to $20 in API or OpenRouter credits for automations. Rent a 4090 on Vast or RunPod ($0.14 to $0.74 per hour) for occasional Flux or Wan sessions.</li>
+  <li><strong>Can do:</strong> frontier chat and coding, light automation, occasional image and video work.</li>
+  <li><strong>Avoid:</strong> stacking three $20 chat subscriptions, and Zapier at volume.</li>
+</ul>
+<h3 id="tier-b-about-100-to-200-per-month-subscriptions-plus-burst-cloud">Tier B: about $100 to $200 per month (subscriptions plus burst cloud)</h3>
+<ul>
+  <li><strong>Pay for:</strong> Claude Max 5x ($100, includes $100 in API credits), or Claude Pro plus a second $20 plan (ChatGPT Plus, or Google AI Pro for Veo). Add Copilot Pro ($10) and Midjourney Standard ($30) or Kling (about $10) if you make marketing content. Budget $20 to $50 for GPU rental and API.</li>
+  <li><strong>Can do:</strong> heavy agentic coding daily, a business-grade content pipeline, and frequent rented-GPU jobs without owning hardware.</li>
+  <li><strong>Avoid:</strong> ChatGPT Pro, Google AI Ultra, and Runway Unlimited unless video is your actual product.</li>
+</ul>
+<h3 id="tier-c-about-1-000-to-2-000-one-time-build-plus-30-to-60-per-month-in-subscriptions">Tier C: about $1,000 to $2,000 one-time build (plus $30 to $60 per month in subscriptions)</h3>
+<ul>
+  <li><strong>Option 1, upgrade an existing desktop:</strong> RTX 5060 Ti 16GB (about $618) for gpt-oss-20b, 14B models, Flux and Wan 5B. The cheapest meaningful upgrade.</li>
+  <li><strong>Option 2, recommended:</strong> a used RTX 3090 24GB (about $1,250 to $1,400; check it for mining wear and run it at a reduced power limit) in an existing or used tower with an 850 W+ PSU, running Ubuntu Server. It handles Qwen3.8-27B, Qwen3.6-35B-A3B and Wan 14B FP8.</li>
+  <li><strong>Option 3:</strong> AMD R9700 32GB, only if you find it near its $1,299 list price and stay on Linux.</li>
+  <li><strong>Total cost of ownership (estimate):</strong> about $1,300 to $1,900 in hardware, $15 to $40 per month in New York electricity depending on hours, plus a $20 to $30 subscription stack.</li>
+  <li><strong>Avoid:</strong> 8 GB and 12 GB cards for new purchases, paying more than about $1,400 for a used 3090, and Windows Server or Hyper-V for this box.</li>
+</ul>
+<h3 id="tier-d-about-3-000-to-5-000-build">Tier D: about $3,000 to $5,000+ build</h3>
+<ul>
+  <li><strong>Option 1, best throughput per dollar:</strong> dual used RTX 3090s (48 GB total, about $2,500 to $2,800 in cards) on a platform with two x8 or x16 slots and a 1,200 W+ PSU. Runs 70B at Q4, or two models and ComfyUI side by side. Loud and power-hungry (about 700 W+ under load).</li>
+  <li><strong>Option 2, big models, quiet:</strong> Strix Halo 128 GB ($3,449 Framework DIY to $3,999 AMD Halo) for gpt-oss-120b. Slow on large dense models; Linux recommended.</li>
+  <li><strong>Option 3, Mac shop:</strong> Mac Studio M5 Max 128GB ($5,099) or M5 Ultra 96GB ($5,499, about 2x the bandwidth). Low maintenance and low power, weaker for ComfyUI.</li>
+  <li><strong>Avoid:</strong> an RTX 5090 at $4,900 to $7,400. At those prices, 4,000+ hours of RunPod 5090 time costs the same. Also skip DGX Spark-class boxes ($4,699) unless you specifically need NVIDIA's ARM stack.</li>
+</ul>
+<h3 id="simple-decision-guide">Simple decision guide</h3>
+<ol>
+  <li><strong>Is your data sensitive or regulated, or do you need always-on automation?</strong> Build local (Tier C or D) on Ubuntu and add cloud for hard tasks. If not, stay in Tier A or B and rent GPUs.</li>
+  <li><strong>Will you use a GPU more than about 4 to 6 hours a day?</strong> If yes, buying makes sense. If no, rent.</li>
+  <li><strong>What is the main workload?</strong> Coding: Claude Pro or Max plus Copilot, with local models optional. Bulk text automation: n8n plus local Qwen via LiteLLM, with API fallback. Images and marketing: Midjourney Standard or local Flux on 16 to 24 GB. Video: Google AI Pro (Veo) or Kling, with local Wan only for experimenting or volume B-roll.</li>
+  <li><strong>Do you need 70B+ models locally?</strong> Dual 3090s for speed or unified memory for capacity. Otherwise 24 GB is enough.</li>
+</ol>
+<h3 id="summary-comparison">Summary comparison</h3>
+<div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Setup</th><th scope="col" class="pb-3 pr-4 font-medium">Upfront</th><th scope="col" class="pb-3 pr-4 font-medium">Monthly</th><th scope="col" class="pb-3 pr-4 font-medium">Privacy</th><th scope="col" class="pb-3 pr-4 font-medium">Max model quality</th><th scope="col" class="pb-3 pr-4 font-medium">Best for</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Subscriptions only</th><td class="py-3 pr-4 text-slate-200">$0</td><td class="py-3 pr-4 text-slate-200">$20 to $200</td><td class="py-3 pr-4 text-slate-200">Low</td><td class="py-3 pr-4 text-slate-200">Frontier</td><td class="py-3 pr-4 text-slate-200">Individuals, coding</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Subscriptions + rented GPUs</th><td class="py-3 pr-4 text-slate-200">$0</td><td class="py-3 pr-4 text-slate-200">$40 to $250</td><td class="py-3 pr-4 text-slate-200">Medium (Secure tiers)</td><td class="py-3 pr-4 text-slate-200">Frontier + any open model</td><td class="py-3 pr-4 text-slate-200">Occasional heavy jobs</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Local 16 GB + subscriptions</th><td class="py-3 pr-4 text-slate-200">About $620</td><td class="py-3 pr-4 text-slate-200">$30 to $60</td><td class="py-3 pr-4 text-slate-200">High for local work</td><td class="py-3 pr-4 text-slate-200">Mid (20B class)</td><td class="py-3 pr-4 text-slate-200">Budget hybrid</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Local 24 GB Ubuntu + subscriptions + burst cloud</th><td class="py-3 pr-4 text-slate-200">About $1,300 to $1,900</td><td class="py-3 pr-4 text-slate-200">$40 to $100</td><td class="py-3 pr-4 text-slate-200">High</td><td class="py-3 pr-4 text-slate-200">Strong local + frontier</td><td class="py-3 pr-4 text-slate-200">Recommended for most small businesses</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Dual-3090 or unified 128 GB</th><td class="py-3 pr-4 text-slate-200">$3,000 to $5,500</td><td class="py-3 pr-4 text-slate-200">$50 to $120</td><td class="py-3 pr-4 text-slate-200">High</td><td class="py-3 pr-4 text-slate-200">70 to 120B local</td><td class="py-3 pr-4 text-slate-200">Heavy private workloads</td></tr>
+      </tbody>
+    </table>
+  </div>
+<h2 id="caveats">Caveats</h2>
+<ul>
+  <li><strong>Prices are extremely volatile.</strong> GPU street prices moved 20 to 60% in two months, driven by memory shortages and reported RTX 5090 production changes. The production-halt report rests on a leaked factory notice that NVIDIA has not confirmed. Re-check before buying.</li>
+  <li><strong>Cloud GPU rates differ across sources and days.</strong> Always check the live console.</li>
+  <li><strong>Promotional API prices expire soon:</strong> Gemini 4 Argon on November 30, 2026 and Gemini 3.8 Flash on December 31, 2026.</li>
+  <li><strong>Benchmarks</strong> (SWE-bench scores, tokens per second) are often vendor-reported or community medians. Figures marked as estimates are bandwidth-based calculations.</li>
+  <li><strong>Some pricing was not verified:</strong> ElevenLabs, Topaz, Ideogram, Canva, Figma, Descript, Luma, Pika, Hailuo and Flux API pricing are directional only.</li>
+  <li><strong>Licenses matter for business use:</strong> Qwen 3.x (mostly Apache 2.0), gpt-oss (Apache 2.0) and Wan 2.2 (Apache 2.0) are commercially friendly. Llama uses a restricted community license, some Qwen variants use a Qwen Community License, and Midjourney requires the Pro plan for companies over $1M in revenue.</li>
+</ul>
+
+<h2 id="faq">Local AI, GPU and subscription FAQ</h2>
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is it worth running an LLM locally instead of paying for ChatGPT or Claude?</summary><p class="mt-3 leading-relaxed text-slate-300">For personal chat and coding, a single $20 subscription is usually cheaper than any hardware purchase. A local GPU earns its keep through privacy, high-volume or always-on automation, unlimited image and video generation, and resilience. Most small businesses end up with a hybrid: frontier subscriptions or APIs for hard problems and a local 16 to 24 GB GPU box for private bulk work.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">How much VRAM do I need to run a 27B or 70B model?</summary><p class="mt-3 leading-relaxed text-slate-300">At 4-bit quantization a model needs roughly 0.6 GB per billion parameters plus 2 to 4 GB for context. A 27B model fits a 24 GB card, and a 70B model needs about 42 GB plus context, which means two used 24 GB cards, a unified-memory machine, or a rented 80 GB GPU.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is Ubuntu faster than Windows for local AI?</summary><p class="mt-3 leading-relaxed text-slate-300">Native Ubuntu is the baseline. WSL2 on Windows is typically within about 2 to 15% of native for GPU-bound inference, depending on the test, so it is fine for a workstation. For a dedicated 24/7 server, bare-metal Ubuntu with Docker and the NVIDIA Container Toolkit is simpler and more stable than a Hyper-V VM, because Microsoft does not support GPU passthrough to VMs on Windows 10 or 11 Pro.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is renting a cloud GPU cheaper than buying one?</summary><p class="mt-3 leading-relaxed text-slate-300">On cost alone, usually yes if you use the GPU less than about 4 to 6 hours a day. An RTX 5090 rents for about $1 per hour on RunPod, so a $4,900 card takes thousands of hours to break even, and New York electricity at about 30 cents per kWh narrows buying&#x27;s advantage further. Buy for privacy, convenience and always-on workloads, not to save money on occasional jobs.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Which AI subscriptions are worth paying for?</summary><p class="mt-3 leading-relaxed text-slate-300">For most developers and small businesses: one $20 frontier plan (Claude Pro if you code, since it includes Claude Code), GitHub Copilot Pro at $10, and pay-as-you-go API credits for automations. Move to a $100 tier only if you hit limits daily. Stacking several $20 chat plans and paying for ChatGPT Pro are the least efficient choices.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="conclusion">Conclusion: match the spend to the workload</h2>
+<p>The cheapest way to get good at AI infrastructure is to match the spend to the workload. Pay for frontier models where quality matters, run private and high-volume work on a modest local GPU, and rent big hardware only for the hours you actually need it. Avoid buying at the top of a volatile GPU market, and re-check live prices before any purchase.</p>
+<p>If you want an experienced second opinion on a private or hybrid AI build, see the <a href="/services/">services</a> page or <a href="/contact/#topic-sovereign-ai">email me</a>.</p>
+
+<h2 id="sources">Sources</h2>
+<ol>
+  <li>RunPod. <a href="https://www.runpod.io/product/cloud-gpus" target="_blank" rel="noopener">Cloud GPU pricing</a>. Accessed October 18, 2026.</li>
+  <li>Computeprices. <a href="https://computeprices.com/providers/runpod" target="_blank" rel="noopener">RunPod provider price snapshot</a>. Accessed October 18, 2026.</li>
+  <li>Hackceleration. <a href="https://hackceleration.com/labs/runpod-pricing" target="_blank" rel="noopener">RunPod pricing breakdown</a>. Accessed October 18, 2026.</li>
+  <li>Spheron. <a href="https://www.spheron.network/blog/vastai-pricing-2026/" target="_blank" rel="noopener">Vast.ai pricing 2026</a>. Accessed October 18, 2026.</li>
+  <li>Lambda. <a href="https://lambda.ai/instances" target="_blank" rel="noopener">Instances and pricing</a>. Accessed October 18, 2026.</li>
+  <li>Modal. <a href="https://modal.com/pricing" target="_blank" rel="noopener">Pricing</a>. Accessed October 18, 2026.</li>
+  <li>BuySellRam. <a href="https://www.buysellram.com/blog/nvidia-consumer-gpu-market-update/" target="_blank" rel="noopener">NVIDIA consumer GPU market update</a>. Accessed October 18, 2026.</li>
+  <li>SpecPicks. <a href="https://specpicks.com/reviews/used-rtx-3090-vs-new-gpu-local-llm-reddit-consensus-2026" target="_blank" rel="noopener">Used RTX 3090 vs new GPU for local LLMs</a>. Accessed October 18, 2026.</li>
+  <li>InsiderLLM. <a href="https://insiderllm.com/guides/used-rtx-3090-buying-guide/" target="_blank" rel="noopener">Used RTX 3090 buying guide</a>. Accessed October 18, 2026.</li>
+  <li>RunAIHome. <a href="https://runaihome.com/blog/amd-radeon-ai-pro-r9700-local-ai-hardware-guide-2026/" target="_blank" rel="noopener">AMD Radeon AI PRO R9700 local AI hardware guide</a>. Accessed October 18, 2026.</li>
+  <li>Local AI Master. <a href="https://localaimaster.com/blog/strix-halo-ai-max-395-guide" target="_blank" rel="noopener">Strix Halo AI Max 395 guide</a>. Accessed October 18, 2026.</li>
+  <li>Local AI Master. <a href="https://localaimaster.com/blog/wan-vram-requirements-by-gpu" target="_blank" rel="noopener">Wan VRAM requirements by GPU</a>. Accessed October 18, 2026.</li>
+  <li>PromptQuorum. <a href="https://www.promptquorum.com/power-local-llm/best-mac-for-local-ai-2026" target="_blank" rel="noopener">Best Mac for local AI 2026</a>. Accessed October 18, 2026.</li>
+  <li>Microsoft Learn. <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/troubleshoot-hyper-v-gpu-assignment-partitioning-passthrough-issues" target="_blank" rel="noopener">Troubleshoot Hyper-V GPU assignment, partitioning and passthrough issues</a>. Accessed October 18, 2026.</li>
+  <li>Microsoft Tech Community. <a href="https://techcommunity.microsoft.com/blog/itopstalkblog/gpu-partitioning-in-windows-server-2025-hyper-v/4429593" target="_blank" rel="noopener">GPU partitioning in Windows Server 2025 Hyper-V</a>. Accessed October 18, 2026.</li>
+  <li>Kunal Ganglani. <a href="https://www.kunalganglani.com/blog/wsl2-vs-native-linux-development" target="_blank" rel="noopener">WSL2 vs native Linux development</a>. Accessed October 18, 2026.</li>
+  <li>OpenRouter. <a href="https://openrouter.ai/pricing" target="_blank" rel="noopener">Pricing</a>. Accessed October 18, 2026.</li>
+  <li>OpenRouter. <a href="https://openrouter.ai/blog/insights/openrouter-vs-litellm/" target="_blank" rel="noopener">OpenRouter vs LiteLLM</a>. Accessed October 18, 2026.</li>
+  <li>Anthropic. <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview" target="_blank" rel="noopener">Claude Opus 5.5 model overview</a>. Accessed October 18, 2026.</li>
+  <li>Anthropic. <a href="https://platform.claude.com/docs/en/models/fable-5-1/overview" target="_blank" rel="noopener">Claude Fable 5.1 model overview</a>. Accessed October 18, 2026.</li>
+  <li>Anthropic. <a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers" target="_blank" rel="noopener">API credits for subscribers</a>. Accessed October 18, 2026.</li>
+  <li>OpenAI. <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a>. Accessed October 18, 2026.</li>
+  <li>Google AI for Developers. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a>. Accessed October 18, 2026.</li>
+  <li>Developers Digest. <a href="https://www.developersdigest.tech/blog/ai-coding-tools-pricing-2026" target="_blank" rel="noopener">AI coding tools pricing 2026</a>. Accessed October 18, 2026.</li>
+  <li>Cipher Projects. <a href="https://www.cipherprojects.com/blog/posts/n8n-vs-zapier-vs-make-automation-comparison/" target="_blank" rel="noopener">n8n vs Zapier vs Make comparison</a>. Accessed October 18, 2026.</li>
+  <li>UXMagic. <a href="https://uxmagic.ai/blog/midjourney-pricing" target="_blank" rel="noopener">Midjourney pricing</a>. Accessed October 18, 2026.</li>
+  <li>Rangy. <a href="https://rangy.ai/blog/ai-video-pricing-explained/" target="_blank" rel="noopener">AI video pricing explained</a>. Accessed October 18, 2026.</li>
+  <li>eesel. <a href="https://www.eesel.ai/blog/hugging-face-pricing" target="_blank" rel="noopener">Hugging Face pricing</a>. Accessed October 18, 2026.</li>
+</ol>
+<p>Prices, availability and plan terms were compiled from public pages and market trackers on October 18, 2026, and change frequently. Verify against each vendor's current pricing before buying or subscribing. Estimates are marked as such.</p>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, President of Computer Service Specialists of New York, brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/&amp;text=Local%20AI%20vs%20Cloud%20GPUs%20vs%20Subscriptions%3A%20What%27s%20Worth%20Paying%20For%20in%202026">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Local%20AI%20vs%20Cloud%20GPUs%20vs%20Subscriptions%3A%20What%27s%20Worth%20Paying%20For%20in%202026&amp;body=https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Planning a private or hybrid AI build?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I design private on-premises AI, local LLM servers and hybrid local-plus-cloud setups for small and midsize organizations.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
+      <a href="/contact/#topic-sovereign-ai" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

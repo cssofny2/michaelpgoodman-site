@@ -6,12 +6,22 @@
     <atom:link href="https://michaelpgoodman.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical writing on private AI architecture, local LLMs, RAG, and IT infrastructure by Michael P. Goodman, Rochester, NY.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 19 Oct 2026 19:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 22 Oct 2026 02:20:00 GMT</lastBuildDate>
     <image>
       <url>https://michaelpgoodman.com/assets/img/apple-touch-icon.png</url>
       <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
       <link>https://michaelpgoodman.com/blog/</link>
     </image>
+    <item>
+      <title>Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026</title>
+      <link>https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/</guid>
+      <pubDate>Thu, 22 Oct 2026 02:20:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Private AI infrastructure</category>
+      <description>How local LLMs, Hugging Face and Docker fit together, what a GPU upgrade buys, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-local-ai-cloud-gpu-subscriptions-guide.webp" type="image/webp" length="30276"/>
+    </item>
     <item>
       <title>Moving Off VMware: Hyper-V vs Proxmox for Small Business</title>
       <link>https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/</link>

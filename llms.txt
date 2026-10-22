@@ -13,6 +13,7 @@
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles
+- [Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026](https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/): Hugging Face, Ollama and Docker explained, GPU VRAM tiers, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.
 - [Secure Local LLM Deployment](https://michaelpgoodman.com/blog/secure-local-llm-deployment/): Hardening a private LLM server.
 - [Private RAG for Regulated Industries](https://michaelpgoodman.com/blog/private-rag-regulated-industries/): Architecture, access control, and audit logging.
 - [Moving Off VMware: Hyper-V vs Proxmox for Small Business](https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/): Platform choice and migration sequence.

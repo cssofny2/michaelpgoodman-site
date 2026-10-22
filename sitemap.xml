@@ -79,9 +79,14 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-21</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-hero-1600.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/</loc>
+    <lastmod>2026-10-21</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/secure-local-llm-deployment/</loc>
