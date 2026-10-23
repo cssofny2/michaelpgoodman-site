@@ -1,7 +1,7 @@
 {
-  "version": "1.7.0",
-  "pushed_at": "2026-10-18",
-  "commit_count": "68",
+  "version": "2.0.0",
+  "pushed_at": "2026-10-23",
+  "commit_count": "69",
   "releases": [
     {
       "version": "1.7.0",
@@ -166,6 +166,11 @@
   ],
   "commits": [
     {
+      "sha": "cc0cae5",
+      "date": "2026-10-23",
+      "msg": "chore(release): prepare v2.0.0 academic release with Zenodo & ORCID metadata"
+    },
+    {
       "sha": "5e9f9c3",
       "date": "2026-10-18",
       "msg": "Dr. Wire v7: ten times the conversation, fluent speech, consistent character"
@@ -219,12 +224,7 @@
       "sha": "057686b",
       "date": "2026-10-16",
       "msg": "Fix e2e scenario list in docstring"
-    },
-    {
-      "sha": "d448d98",
-      "date": "2026-10-16",
-      "msg": "Phase 7-8: engineering schematic view, browser tests"
     }
   ],
-  "generated": "2026-10-19"
+  "generated": "2026-10-23"
 }
