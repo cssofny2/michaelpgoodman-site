@@ -42,16 +42,17 @@ Allow: /
 # ==============================================================================
 User-agent: CCBot
 Disallow: /
+Crawl-delay: 10
 
 User-agent: ByteSpider
 Disallow: /
+Crawl-delay: 10
 
 User-agent: Diffbot
 Disallow: /
+Crawl-delay: 10
 
 # ==============================================================================
-# CRAWL RATE LIMITING & SITEMAP DECLARATION
+# SITEMAP DECLARATION
 # ==============================================================================
-Crawl-delay: 2
-
 Sitemap: https://michaelpgoodman.com/sitemap.xml
