@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "pushed_at": "2026-10-24",
-  "commit_count": "74",
+  "commit_count": "75",
   "releases": [
     {
       "version": "2.0.0",
@@ -163,6 +163,11 @@
   ],
   "commits": [
     {
+      "sha": "5d89e27",
+      "date": "2026-10-24",
+      "msg": "summary"
+    },
+    {
       "sha": "d0ac434",
       "date": "2026-10-24",
       "msg": "test(seo): index JSON-LD graph nodes by every @type and assert new types"
@@ -216,12 +221,7 @@
       "sha": "8b9dae4",
       "date": "2026-10-17",
       "msg": "Dr. Wire v3 (1/3): name memory, varied uncertainty, speech shaping, search fallbacks"
-    },
-    {
-      "sha": "6b1c982",
-      "date": "2026-10-17",
-      "msg": "v1.2.1: fix microphone on Android tablets"
     }
   ],
-  "generated": "2026-10-24"
+  "generated": "2026-10-25"
 }
