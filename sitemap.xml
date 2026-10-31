@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://michaelpgoodman.com/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/project-ai.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/project-map.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/project-resilience.webp</image:loc></image:image>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/about/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/logos/css-new-york-emblem-logo.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
@@ -27,53 +27,70 @@
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-on-site-cabling-work-above-ceiling-800.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://michaelpgoodman.com/about/early-entrepreneurial-lessons/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/biography/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-installing-wall-mount-network-rack-800.jpg</image:loc></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://michaelpgoodman.com/services/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/project-ai.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/services/it-infrastructure-automation/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-installing-wall-mount-network-rack-800.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/case-study/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/sphere/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/sphere-virtual-lab/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/fieldsofgreenrochester/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/openbci/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/projects/ai-migration/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-hero-1600.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://michaelpgoodman.com/blog/secure-local-llm-deployment/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/llm-server-network-segmentation-diagram-1200.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/llm-model-supply-chain-verification-workflow-1200.jpg</image:loc></image:image>
@@ -82,12 +99,12 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/private-rag-regulated-industries/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-hero-1600.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-advisor-or-fractional-cto-decision-guide-1200.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-engagement-lifecycle-diagram-1200.jpg</image:loc></image:image>
@@ -95,22 +112,20 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/media-kit/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-portrait-maroon-polo-brick-wall-800.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-standing-in-office-maroon-polo-800.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-portrait-blue-checkered-shirt-800.jpg</image:loc></image:image>
-    <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-standing-in-office-maroon-polo-2048.jpg</image:loc></image:image>
-    <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-portrait-blue-checkered-shirt-2048.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/photos/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-installing-wall-mount-network-rack-800.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-on-site-cabling-work-above-ceiling-800.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
@@ -123,6 +138,6 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/contact/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
 </urlset>

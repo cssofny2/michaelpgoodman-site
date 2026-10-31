@@ -1,8 +1,21 @@
 {
-  "version": "1.7.0",
-  "pushed_at": "2026-10-18",
-  "commit_count": "68",
+  "version": "2.0.0",
+  "pushed_at": "2026-10-24",
+  "commit_count": "75",
   "releases": [
+    {
+      "version": "2.0.0",
+      "date": "2026-10-24",
+      "groups": [
+        {
+          "title": "Changed",
+          "items": [
+            "The realistic 3D lab (Three.js) and its audio and technician-voice code now download only after the 2D operator dashboard has painted and the browser is idle, so the dashboard is no longer competing with the 3D assets for the initial load.",
+            "Academic release metadata (Zenodo and ORCID) is included in `package.json` and `CITATION.cff`."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-10-17",
@@ -146,25 +159,34 @@
           ]
         }
       ]
-    },
-    {
-      "version": "1.1.0",
-      "date": "2026-10-16",
-      "groups": [
-        {
-          "title": "Added",
-          "items": [
-            "Version number shown beside the logo at all times, with build date and commit in its tooltip.",
-            "Credit to Michael P.",
-            "SEO: richer title and description, Open Graph and Twitter cards, JSON-LD (WebApplication, Organization, Person), favicon, social image, `robots.txt` and a `sitemap.xml` that is generated on every build.",
-            "Call Dr. Wire: phone call to the lab technician with voice, typing fallback and AI answers (needs `ANTHROPIC_API_KEY`).",
-            "Task runner, shared action registry with safety interlocks, and the Engineering schematic view (P&ID, dimensioned cutaway, signal path)."
-          ]
-        }
-      ]
     }
   ],
   "commits": [
+    {
+      "sha": "5d89e27",
+      "date": "2026-10-24",
+      "msg": "summary"
+    },
+    {
+      "sha": "d0ac434",
+      "date": "2026-10-24",
+      "msg": "test(seo): index JSON-LD graph nodes by every @type and assert new types"
+    },
+    {
+      "sha": "59f559d",
+      "date": "2026-10-24",
+      "msg": "feat(seo): add SoftwareApplication and EducationalOrganization JSON-LD types"
+    },
+    {
+      "sha": "682c5ff",
+      "date": "2026-10-24",
+      "msg": "perf: defer 3D lab and audio until after dashboard first paint"
+    },
+    {
+      "sha": "cc0cae5",
+      "date": "2026-10-23",
+      "msg": "chore(release): prepare v2.0.0 academic release with Zenodo & ORCID metadata"
+    },
     {
       "sha": "5e9f9c3",
       "date": "2026-10-18",
@@ -199,32 +221,7 @@
       "sha": "8b9dae4",
       "date": "2026-10-17",
       "msg": "Dr. Wire v3 (1/3): name memory, varied uncertainty, speech shaping, search fallbacks"
-    },
-    {
-      "sha": "6b1c982",
-      "date": "2026-10-17",
-      "msg": "v1.2.1: fix microphone on Android tablets"
-    },
-    {
-      "sha": "0b5088a",
-      "date": "2026-10-17",
-      "msg": "v1.2.0: Dr. Wire v2 with a computer, small talk, look-ups, orders and email"
-    },
-    {
-      "sha": "26eec2b",
-      "date": "2026-10-16",
-      "msg": "v1.1.0: version badge, author credit, copyright and SEO"
-    },
-    {
-      "sha": "057686b",
-      "date": "2026-10-16",
-      "msg": "Fix e2e scenario list in docstring"
-    },
-    {
-      "sha": "d448d98",
-      "date": "2026-10-16",
-      "msg": "Phase 7-8: engineering schematic view, browser tests"
     }
   ],
-  "generated": "2026-10-19"
+  "generated": "2026-10-25"
 }
