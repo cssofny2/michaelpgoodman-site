@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Margin Leak Detection for SMBs | Michael P. Goodman</title>
+  <meta name="description" content="Michael P. Goodman details a continuous margin audit for service firms: read-only QuickBooks and Stripe ingestion, SQL leak rules, and weekly AI briefs.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/ai-margin-leak-detection/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations">
+  <meta property="og:description" content="Michael P. Goodman details a continuous margin audit for service firms: read-only QuickBooks and Stripe ingestion, SQL leak rules, and weekly AI briefs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/ai-margin-leak-detection/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations">
+  <meta name="twitter:description" content="Michael P. Goodman details a continuous margin audit for service firms: read-only QuickBooks and Stripe ingestion, SQL leak rules, and weekly AI briefs.">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-blog-ai-margin-leak-detection.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-blog-ai-margin-leak-detection.webp">
+  <meta property="article:published_time" content="2026-11-01T09:30:00-05:00">
+  <meta property="article:modified_time" content="2026-11-01T09:30:00-05:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Business diagnostics">
+  <meta property="article:tag" content="AI business audit">
+  <meta property="article:tag" content="margin leak detection">
+  <meta property="article:tag" content="competitor price benchmarking">
+  <meta property="article:tag" content="gain-share">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/",
+        "https://lab.spheredesci.org/",
+        "https://www.facebook.com/SPHEREDesci"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "alternateName": "Michael Goodman",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#article",
+      "headline": "Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations",
+      "description": "Michael P. Goodman details a continuous margin audit for service firms: read-only QuickBooks and Stripe ingestion, SQL leak rules, and weekly AI briefs.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-01T09:30:00-05:00",
+      "dateModified": "2026-11-01T09:30:00-05:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#webpage"
+      },
+      "articleSection": "Business diagnostics",
+      "keywords": "AI business audit for small business, automated margin leak detection, competitor price benchmarking AI, performance based profit recovery",
+      "wordCount": 1784,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "QuickBooks Online scopes (Intuit Developer)",
+          "url": "https://developer.intuit.com/app/developer/qbo/docs/learn/scopes"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Stripe restricted API keys",
+          "url": "https://docs.stripe.com/keys/restricted-api-keys"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Windowing in DuckDB",
+          "url": "https://duckdb.org/2021/10/13/windowing"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#webpage",
+      "url": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/",
+      "name": "Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Continuous Financial Auditing",
+          "item": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#faq",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/blog/ai-margin-leak-detection/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does continuous auditing replace my bookkeeper or CPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It gives them better information sooner. Bookkeeping, tax, and assurance work stay with your accounting professionals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to connect QuickBooks and Stripe to an AI system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is safest when data is pulled read-only into a warehouse you own, the integration makes no write calls, and the model runs locally so financial records never go to an outside AI service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not let the AI calculate the numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Language models can produce plausible but incorrect arithmetic. SQL calculates; the model explains; an automated check confirms every figure in the brief matches the query results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is competitor pricing collected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From publicly posted prices and offers, gathered within each site's terms of service, at a low request rate, or manually where automation is not allowed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Sovereign IT, AI Architecture & Managed Services",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Sovereign AI, local LLM deployment, private RAG, IT infrastructure automation, and Managed IT Services advisory from Rochester, NY.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Continuous Financial Auditing</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Business diagnostics</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-11-01">November 1, 2026</time> · Updated <time datetime="2026-11-01">November 1, 2026</time> · 8 min read</p>
+  </header>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul><li>Quarterly bookkeeping reports margin problems months after they start. By the time net margin looks wrong, the cause has been compounding for a full quarter.</li><li>Most margin leaks in $1M–$10M service businesses are small, recurring gaps: supplier price drift, outdated flat-rate prices, unbilled labor, and unapproved discounts.</li><li>The reliable architecture is deterministic first: SQL calculates every number, and a language model only explains flagged results with row-level references.</li><li>Ingestion should be read-only (QuickBooks and Stripe data pulled into a warehouse you own), with no automated writes back to your books.</li><li>Competitor price benchmarking works from public data, collected within each site's terms.</li><li>If you evaluate a performance-based profit recovery (gain-share) arrangement with any provider, the baseline and verification terms matter more than the split.</li></ul>
+<h2 id="the-operational-problem-margin-erodes-between-closes">The Operational Problem: Margin Erodes Between Closes</h2>
+<p>A typical owner of a $3M service company sees profitability as one number on a monthly or quarterly P&amp;L. That number is accurate and nearly useless for diagnosis. It shows that margin fell, not which job types, vendors, technicians, or pricing decisions caused the decline.</p>
+<h3 id="reporting-latency">Reporting latency</h3>
+<p>Books close weeks after month end. Quarterly reviews arrive later still. A supplier increase that took effect in January can run through every invoice until April before anyone connects it to the margin decline.</p>
+<h3 id="cogs-drift">COGS drift</h3>
+<p>Distributors raise prices on fittings, shingles, refrigerant, and composite materials in small increments. Your price book was set against last year's costs. Unless someone compares bill lines against the prices used to quote jobs, the difference comes directly out of gross margin.</p>
+<h3 id="mispriced-flat-rate-tasks">Mispriced flat-rate tasks</h3>
+<p>Flat-rate pricing assumes a standard labor time. When real job durations drift above book hours because of travel, access problems, or older equipment, every completed job loses money quietly. Maintenance agreements priced years ago are frequent offenders.</p>
+<h3 id="labor-leakage">Labor leakage</h3>
+<p>Overtime, unbilled drive time, callbacks and rework, and idle hours between dispatches rarely appear on a P&amp;L as separate lines. They show up only as a lower margin.</p>
+<h3 id="discount-and-fee-creep">Discount and fee creep</h3>
+<p>Technician-level discounting, stacked coupons, waived trip charges, and rising card-processing costs each look minor in isolation. Combined, they can account for a full point or more of net margin.</p>
+<h3 id="competitor-blindness">Competitor blindness</h3>
+<p>Most owners learn about a competitor's price change secondhand, from a customer who just switched.</p>
+</div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Competitor blindness</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Leak type</th><th scope="col" class="pb-3 pr-4 font-medium">Signal in the data</th><th scope="col" class="pb-3 pr-4 font-medium">Data sources</th><th scope="col" class="pb-3 pr-4 font-medium">Detection rule</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Supplier price drift</th><td class="py-3 pr-4 text-slate-200">Unit cost rising on the same SKU</td><td class="py-3 pr-4 text-slate-200">Vendor bills</td><td class="py-3 pr-4 text-slate-200">Cost vs. trailing 90-day median</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Price book lag</th><td class="py-3 pr-4 text-slate-200">Material cost up, task price unchanged</td><td class="py-3 pr-4 text-slate-200">Bills + price book</td><td class="py-3 pr-4 text-slate-200">Cost change with no price change in N days</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Labor overrun</th><td class="py-3 pr-4 text-slate-200">Actual hours exceed book hours</td><td class="py-3 pr-4 text-slate-200">Job records, timesheets</td><td class="py-3 pr-4 text-slate-200">Actual ÷ book hours above threshold</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Discount leakage</th><td class="py-3 pr-4 text-slate-200">Discounts concentrated by employee</td><td class="py-3 pr-4 text-slate-200">Invoices</td><td class="py-3 pr-4 text-slate-200">Discount rate by tech vs. company median</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Processing fees</th><td class="py-3 pr-4 text-slate-200">Effective fee rate trending up</td><td class="py-3 pr-4 text-slate-200">Stripe balance transactions</td><td class="py-3 pr-4 text-slate-200">Fees ÷ gross volume, month over month</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Duplicate payables</th><td class="py-3 pr-4 text-slate-200">Same vendor, same amount, short interval</td><td class="py-3 pr-4 text-slate-200">Bills</td><td class="py-3 pr-4 text-slate-200">Matching vendor and amount within 14 days</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Callbacks</th><td class="py-3 pr-4 text-slate-200">Repeat visit to the same address for the same issue</td><td class="py-3 pr-4 text-slate-200">Job records</td><td class="py-3 pr-4 text-slate-200">Revisit within 30 days, by tech and job type</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+
+<h2 id="the-architectural-solution-a-continuous-margin-audit">The Architectural Solution: A Continuous Margin Audit</h2>
+<h3 id="step-1-read-only-ingestion">Step 1: Read-only ingestion</h3>
+<ul><li><strong>QuickBooks Online:</strong> connect through the QuickBooks Online Accounting API with OAuth 2.0. Intuit's <a href="https://developer.intuit.com/app/developer/qbo/docs/learn/scopes" target="_blank" rel="noopener">accounting scope</a> grants read and write access and has no read-only variant, so the integration code must make read calls only, and the connected-app list should be reviewed periodically. Scheduled report exports are an acceptable alternative.</li><li><strong>Stripe:</strong> create a <a href="https://docs.stripe.com/keys/restricted-api-keys" target="_blank" rel="noopener">restricted API key</a> with read permissions limited to charges, balance transactions, and invoices.</li><li><strong>Field-service data:</strong> export jobs, technicians, time entries, and materials used.</li><li><strong>Payroll:</strong> export labor cost reports by employee and pay period.</li><li><strong>Supplier invoices:</strong> use CSV or EDI files when available; extract text from PDFs locally rather than through a third-party service.</li></ul>
+<h3 id="step-2-a-warehouse-you-own">Step 2: A warehouse you own</h3>
+<p>Load the data into DuckDB or PostgreSQL on hardware inside your network. Structure the pipeline in three tiers (raw, staged, and modeled) so every reported number can be traced back to a source record. The most valuable data-discipline change usually comes first: tag every material purchase with a job ID. Without that join, true job costing is not possible.</p>
+<h3 id="step-3-deterministic-detection-in-sql">Step 3: Deterministic detection in SQL</h3>
+<p>Each leak type becomes a query with a threshold set by the owner. For example, supplier price drift in <a href="https://duckdb.org/2021/10/13/windowing" target="_blank" rel="noopener">DuckDB</a>:</p>
+<pre><code>-- Flag supplier lines priced more than 8% above the trailing 90-day median
+-- for the same vendor and SKU.
+SELECT
+    vendor_id,
+    sku,
+    bill_id,
+    bill_date,
+    unit_cost,
+    median(unit_cost) OVER (
+        PARTITION BY vendor_id, sku
+        ORDER BY bill_date
+        RANGE BETWEEN INTERVAL 90 DAYS PRECEDING AND INTERVAL 1 DAY PRECEDING
+    ) AS median_90d
+FROM bill_lines
+QUALIFY unit_cost &gt; 1.08 * median_90d
+ORDER BY bill_date DESC;</code></pre>
+<p>Before any flag reaches the owner, the pipeline confirms that modeled totals tie to the P&amp;L for the same period. If revenue or COGS does not reconcile, the run stops and reports the variance instead of producing a misleading brief.</p>
+<h3 id="step-4-statistical-monitoring">Step 4: Statistical monitoring</h3>
+<p>Metrics without a natural threshold, such as weekly gross margin by job type, are monitored with rolling medians and median absolute deviation, which tolerate outliers better than averages. Compare each week with the same weeks in prior years so that ordinary seasonal swings in HVAC or roofing do not trigger alerts.</p>
+<h3 id="step-5-the-language-model-explains-it-does-not-calculate">Step 5: The language model explains; it does not calculate</h3>
+<p>A local model (the setup is described in <a href="/blog/cloud-ai-data-risk-sovereign-llm/">why cloud AI is a data risk</a>) running on the same in-house server reads the flag table and the underlying rows, then drafts a plain-English weekly brief:</p>
+<blockquote><p>Gross margin on water heater replacements fell from target over the last 30 days. Two drivers: tank costs from one distributor rose on 14 bills since August 2 (bill IDs listed), and the flat-rate price has not changed since March.</p></blockquote>
+<p>Every number in the brief comes from query output. An automated check compares each figure in the text with the result set and rejects the brief if anything does not match. Financial data never leaves your network.</p>
+<h3 id="step-6-competitor-price-benchmarking">Step 6: Competitor price benchmarking</h3>
+<p>Collect what competitors publish: posted service fees, maintenance plan prices, financing offers, and service-area pages. Respect each site's terms of service and robots.txt, rate-limit collection, and capture pages manually where automation is not permitted. Compare like-for-like scope, because a lower diagnostic fee paired with higher repair rates is a different offer, not a cheaper one. Local SEO visibility belongs in the same report, since price and visibility together determine who gets the call.</p>
+<h3 id="step-7-human-decisions">Step 7: Human decisions</h3>
+<p>The system flags; the owner and bookkeeper decide. Price book updates, vendor negotiations, and discount policy changes are made by people and logged. The pipeline never posts entries, edits invoices, or changes prices.</p>
+<h2 id="real-world-impact-an-illustrative-margin-model">Real-World Impact: An Illustrative Margin Model</h2>
+<p>The following example uses <strong>illustrative assumptions for a hypothetical $3M service company</strong>. It is not a client result. Its purpose is to show which variables to measure first.</p>
+</div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Real-World Impact: An Illustrative Margin Model</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Leak</th><th scope="col" class="pb-3 pr-4 font-medium">Assumption</th><th scope="col" class="pb-3 pr-4 font-medium">Annual impact</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Supplier price drift</th><td class="py-3 pr-4 text-slate-200">Materials at 28% of revenue ($840,000); 3% of material spend unrecovered</td><td class="py-3 pr-4 text-slate-200">$25,200</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Unapproved discounting</th><td class="py-3 pr-4 text-slate-200">Discounts averaging 5% on 30% of revenue; half recoverable through policy</td><td class="py-3 pr-4 text-slate-200">$22,500</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Flat-rate labor overrun</th><td class="py-3 pr-4 text-slate-200">2,000 flat-rate jobs; 0.4 hours over book each; $55 loaded labor cost per hour</td><td class="py-3 pr-4 text-slate-200">$44,000</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white"><strong>Total</strong></th><td class="py-3 pr-4 text-slate-200"></td><td class="py-3 pr-4 text-slate-200"><strong>$91,700 (about 3.1 points of net margin)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+
+<p>For a company running at 8% net margin, three points is the difference between $240,000 and roughly $332,000 in annual profit. Your own data may show more, less, or entirely different leaks. That is why the first 72 hours focus on measurement rather than fixes.</p>
+<h3 id="evaluating-performance-based-profit-recovery-gain-share">Evaluating performance-based profit recovery (gain-share)</h3>
+<p>Some advisors offer to be paid from recovered margin instead of a fixed fee. That structure can align incentives, but only if the agreement defines:</p>
+<ol><li><strong>The baseline.</strong> Which period, which data sources, and who calculated it.</li><li><strong>What counts as recovered.</strong> Measured, recurring margin, net of implementation costs, and not one-time cash events.</li><li><strong>Attribution.</strong> How market-wide price changes, seasonality, and decisions you would have made anyway are excluded.</li><li><strong>Verification.</strong> Your bookkeeper or CPA confirms the figures, not only the provider.</li><li><strong>Term and sunset.</strong> A defined end date, so you are not paying indefinitely for a one-time correction.</li><li><strong>Data access.</strong> Read-only access, with data remaining in your environment.</li></ol>
+<p>Avoid any arrangement that pays on gross revenue rather than verified margin.</p>
+<h2 id="actionable-implementation-roadmap-72-hours">Actionable Implementation Roadmap: 72 Hours</h2>
+<p><strong>Hours 0–24: Gather</strong></p>
+<ol><li>Export 12 months of general ledger detail, invoices, and vendor bills.</li><li>Create a restricted read-only Stripe key and pull balance transactions.</li><li>List your 20 highest-volume job types and 50 most-purchased SKUs.</li></ol>
+<p><strong>Hours 24–48: Model and reconcile</strong></p>
+<ol><li>Load everything into DuckDB on an in-house machine.</li><li>Build job-type margin, supplier price variance, discount-by-employee, and effective processing-rate tables.</li><li>Reconcile modeled revenue and COGS to the P&amp;L before trusting any flag.</li></ol>
+<p><strong>Hours 48–72: Review and schedule</strong></p>
+<ol><li>Review the top 10 flags with the owner and bookkeeper, separating real leaks from data-entry errors.</li><li>Set thresholds for each rule.</li><li>Schedule a nightly sync and a weekly brief, and assign an owner to each recurring flag.</li></ol>
+
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Does continuous auditing replace my bookkeeper or CPA?</summary><p class="mt-3 leading-relaxed text-slate-300">No. It gives them better information sooner. Bookkeeping, tax, and assurance work stay with your accounting professionals.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is it safe to connect QuickBooks and Stripe to an AI system?</summary><p class="mt-3 leading-relaxed text-slate-300">It is safest when data is pulled read-only into a warehouse you own, the integration makes no write calls, and the model runs locally so financial records never go to an outside AI service.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Why not let the AI calculate the numbers?</summary><p class="mt-3 leading-relaxed text-slate-300">Language models can produce plausible but incorrect arithmetic. SQL calculates; the model explains; an automated check confirms every figure in the brief matches the query results.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">How is competitor pricing collected?</summary><p class="mt-3 leading-relaxed text-slate-300">From publicly posted prices and offers, gathered within each site's terms of service, at a low request rate, or manually where automation is not allowed.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+
+<h2 id="working-with-michael-p-goodman">Working With Michael P. Goodman</h2>
+<p>Michael P. Goodman builds continuous margin-audit pipelines as part of his <strong>Fractional CTO / AI Transformation Advisory</strong> work for owner-operated service businesses. Pipelines are read-only by design, run on infrastructure the client owns, and use least-privilege service accounts with full audit trails. Engagements follow <strong>Discover → Diagnose → Architect → Build → Harden &amp; Transfer</strong>, and you work directly with Michael from first data pull to handoff.</p>
+<p>See <a href="/services/it-infrastructure-automation/">IT Infrastructure Automation &amp; Managed Services Advisory</a>, learn more <a href="/about/">about Michael</a>, or <a href="/contact/#topic-fractional-cto">request a margin audit blueprint</a>.</p>
+<p><em>This article is operational and technical guidance, not accounting, tax, or financial advice. Coordinate pricing and financial decisions with your CPA.</em></p>
+<h2 id="sources">Sources</h2>
+<ol><li>Intuit Developer. <a href="https://developer.intuit.com/app/developer/qbo/docs/learn/scopes" target="_blank" rel="noopener">Learn about scopes (QuickBooks Online)</a>. Accessed November 1, 2026.</li><li>Stripe documentation. <a href="https://docs.stripe.com/keys/restricted-api-keys" target="_blank" rel="noopener">Restricted API keys</a>. Accessed November 1, 2026.</li><li>DuckDB. <a href="https://duckdb.org/2021/10/13/windowing" target="_blank" rel="noopener">Windowing in DuckDB</a>. Accessed November 1, 2026.</li></ol>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, former President of Computer Service Specialists of New York (2014–2024), brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/ai-margin-leak-detection/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/ai-margin-leak-detection/&amp;text=Continuous%20Financial%20Auditing%3A%20How%20AI%20Uncovers%20Hidden%20Margin%20Leaks%20in%20SMB%20Operations">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/ai-margin-leak-detection/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Continuous%20Financial%20Auditing%3A%20How%20AI%20Uncovers%20Hidden%20Margin%20Leaks%20in%20SMB%20Operations&amp;body=https://michaelpgoodman.com/blog/ai-margin-leak-detection/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Want a margin audit blueprint?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I build read-only margin-audit pipelines for owner-operated service businesses, running on infrastructure you own, with every flag traceable to a source record.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/it-infrastructure-automation/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">See IT automation and advisory</a>
+      <a href="/contact/#topic-fractional-cto" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="me noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

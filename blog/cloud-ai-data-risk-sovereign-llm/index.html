@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private AI for Small Business | Michael P. Goodman</title>
+  <meta name="description" content="Michael P. Goodman explains how cloud AI exposes client data and how an on-premise LLM with private RAG keeps prompts, files, and logs inside your network.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)">
+  <meta property="og:description" content="Michael P. Goodman explains how cloud AI exposes client data and how an on-premise LLM with private RAG keeps prompts, files, and logs inside your network.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)">
+  <meta name="twitter:description" content="Michael P. Goodman explains how cloud AI exposes client data and how an on-premise LLM with private RAG keeps prompts, files, and logs inside your network.">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-blog-cloud-ai-data-risk-sovereign-llm.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-blog-cloud-ai-data-risk-sovereign-llm.webp">
+  <meta property="article:published_time" content="2026-11-01T09:30:00-05:00">
+  <meta property="article:modified_time" content="2026-11-01T09:30:00-05:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Private AI infrastructure">
+  <meta property="article:tag" content="private AI for small business">
+  <meta property="article:tag" content="on-premise local LLM">
+  <meta property="article:tag" content="sovereign AI data security">
+  <meta property="article:tag" content="local enterprise RAG">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/",
+        "https://lab.spheredesci.org/",
+        "https://www.facebook.com/SPHEREDesci"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "alternateName": "Michael Goodman",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#article",
+      "headline": "Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)",
+      "description": "Michael P. Goodman explains how cloud AI exposes client data and how an on-premise LLM with private RAG keeps prompts, files, and logs inside your network.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-01T09:30:00-05:00",
+      "dateModified": "2026-11-01T09:30:00-05:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#webpage"
+      },
+      "articleSection": "Private AI infrastructure",
+      "keywords": "private AI for small business, on-premise local LLM setup, sovereign AI data security, local enterprise RAG database",
+      "wordCount": 2218,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "American Bar Association Formal Opinion 512",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/"
+        },
+        {
+          "@type": "WebPage",
+          "name": "FTC Safeguards Rule: What Your Business Needs to Know",
+          "url": "https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know"
+        },
+        {
+          "@type": "WebPage",
+          "name": "HHS: Business Associates",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Text Embeddings Reveal (Almost) As Much As Text",
+          "url": "https://aclanthology.org/2023.emnlp-main.765"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Ollama FAQ",
+          "url": "https://docs.ollama.com/faq"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#webpage",
+      "url": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/",
+      "name": "Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#breadcrumb"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Cloud AI Is a Data Security Risk for Local SMBs",
+          "item": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#faq",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a local LLM HIPAA compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No software is HIPAA compliant on its own. Running inference on hardware you control means no outside AI vendor receives PHI, which removes a business-associate relationship and simplifies your posture. Your existing administrative, physical, and technical safeguards still apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can small firms afford on-premise AI hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many pilot workloads run on a single workstation-class GPU. Use a break-even calculation with your own usage numbers to compare against metered cloud spend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are open-weight models good enough for legal or medical documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For retrieval, summarization, and drafting with cited sources, current open-weight models perform well when the retrieval layer is built carefully. Test against your own evaluation set before deciding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when the internet goes down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sovereign stack keeps working on the local network because inference, retrieval, and logging all run inside your boundary."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Sovereign IT, AI Architecture & Managed Services",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Sovereign AI, local LLM deployment, private RAG, IT infrastructure automation, and Managed IT Services advisory from Rochester, NY.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Why Cloud AI Is a Data Security Risk for Local SMBs</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-11-01">November 1, 2026</time> · Updated <time datetime="2026-11-01">November 1, 2026</time> · 10 min read</p>
+  </header>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul><li>Every prompt sent to a hosted AI service is a data transfer to a third party. The pasted document, the client name in the question, and the generated answer all leave your network and fall under someone else's retention policy.</li><li>In most small firms the largest exposure is not the approved AI tool. It is staff pasting client files into free consumer chatbots that nobody sanctioned and nobody logs.</li><li>A sovereign AI stack (a local model served by Ollama, a Qdrant vector database, and a LlamaIndex retrieval layer behind your own API gateway) keeps prompts, documents, embeddings, and logs on hardware you own.</li><li>Local AI removes third-party cloud API exposure and simplifies your compliance posture. It is not a certification and does not replace a risk assessment, legal review, or your duties under HIPAA, GLBA, or professional-conduct rules.</li><li>A scoped pilot can be built, isolated, and evaluated in 72 hours. Production hardening takes longer, and it should.</li></ul>
+<h2 id="the-technical-problem-where-your-data-actually-goes">The Technical Problem: Where Your Data Actually Goes</h2>
+<p>When a paralegal pastes a deposition summary into a hosted chatbot, a predictable chain of events follows. The text is encrypted in transit, decrypted at the provider's edge, tokenized, processed on shared GPU infrastructure, and the request and response are typically written to logs. What happens after that depends on the account tier, the contract, and settings the paralegal has never seen.</p>
+<h3 id="1-retention-you-cannot-verify">1. Retention you cannot verify</h3>
+<p>Hosted AI providers publish retention terms that vary by product tier and change over time. Business and API tiers commonly commit to not training on customer data, but many still retain inputs and outputs for a defined window for abuse monitoring, legal holds, or troubleshooting. Consumer tiers may use conversations to improve models unless the user opts out. The practical problem for a small firm is that none of this is auditable from your side. You are trusting a policy page and a data processing agreement.</p>
+<h3 id="2-subprocessors-and-contractual-dependencies">2. Subprocessors and contractual dependencies</h3>
+<p>A single API call can touch the AI provider, its cloud host, content-filtering services, and logging pipelines. Each is a subprocessor with its own security posture. For a medical or dental practice, any vendor that creates, receives, maintains, or transmits protected health information on your behalf is a <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" target="_blank" rel="noopener">business associate under HIPAA</a>, so a Business Associate Agreement must be in place before PHI reaches it. Many AI vendors offer BAAs only on specific enterprise plans, if at all.</p>
+<h3 id="3-shadow-ai">3. Shadow AI</h3>
+<p>This is the exposure I find first when assessing a small office. With no AI policy in place, staff use whatever is free and fast. A day of DNS and proxy log review usually shows traffic to several consumer AI services. There is no record of what was submitted, by whom, or about which client, which means there is nothing to produce if a client or regulator asks.</p>
+<h3 id="4-professional-and-regulatory-duties">4. Professional and regulatory duties</h3>
+<p>Lawyers owe clients confidentiality, and the ABA addressed generative AI directly in <a href="https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/" target="_blank" rel="noopener">Formal Opinion 512</a> (2024), connecting a lawyer's confidentiality, competence, and communication duties to how AI tools are selected and used. Tax and accounting practices are generally covered by the <a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know" target="_blank" rel="noopener">FTC Safeguards Rule</a> under GLBA, which requires a written information security program and oversight of service providers. Commercial contractors routinely hold drawings, bid documents, and site security details under NDA. In each case, sending that material to an outside AI service is a disclosure decision, not just a productivity decision.</p>
+<h3 id="5-the-retrieval-layer-leaks-too">5. The retrieval layer leaks too</h3>
+<p>Hosted "chat with your documents" features require uploading the corpus, which is then chunked, embedded, and stored in the vendor's vector store. Embeddings are not anonymization: <a href="https://aclanthology.org/2023.emnlp-main.765" target="_blank" rel="noopener">published research</a> has shown that source text can often be substantially reconstructed from its embeddings. If the vectors live on someone else's infrastructure, so does a representation of your files.</p>
+<h3 id="cloud-ai-vs-on-premise-sovereign-ai">Cloud AI vs. on-premise sovereign AI</h3>
+</div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Cloud AI vs. on-premise sovereign AI</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Factor</th><th scope="col" class="pb-3 pr-4 font-medium">Hosted cloud AI API</th><th scope="col" class="pb-3 pr-4 font-medium">On-premise sovereign LLM</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Where prompts are processed</th><td class="py-3 pr-4 text-slate-200">Provider data centers</td><td class="py-3 pr-4 text-slate-200">Your server, on your network segment</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Retention of inputs and outputs</th><td class="py-3 pr-4 text-slate-200">Set by vendor terms and tier</td><td class="py-3 pr-4 text-slate-200">Set by your policy, stored on your storage</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Auditability</th><td class="py-3 pr-4 text-slate-200">Vendor attestations and reports</td><td class="py-3 pr-4 text-slate-200">Your own logs, access records, and packet captures</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Third-party exposure during inference</th><td class="py-3 pr-4 text-slate-200">Provider plus subprocessors</td><td class="py-3 pr-4 text-slate-200">None: no outbound calls</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">HIPAA posture</th><td class="py-3 pr-4 text-slate-200">Requires a BAA, often tier-dependent</td><td class="py-3 pr-4 text-slate-200">No AI vendor touches PHI during inference; your existing safeguards still apply</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Model capability</th><td class="py-3 pr-4 text-slate-200">Largest frontier models</td><td class="py-3 pr-4 text-slate-200">Open-weight models: strong at retrieval, drafting, and summarization; behind frontier models on the hardest reasoning tasks</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Cost model</th><td class="py-3 pr-4 text-slate-200">Metered per token or per seat</td><td class="py-3 pr-4 text-slate-200">Owned hardware, power, and maintenance</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Internet outage</th><td class="py-3 pr-4 text-slate-200">Unavailable</td><td class="py-3 pr-4 text-slate-200">Continues working on the LAN</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Change control</th><td class="py-3 pr-4 text-slate-200">Vendor updates models on its schedule</td><td class="py-3 pr-4 text-slate-200">You pin model versions and test before upgrading</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+
+<p>The capability row matters. For most small-firm workloads, such as finding the right clause, summarizing a file, or drafting from a template, retrieval quality drives answer quality more than raw model size does. Where a task genuinely needs frontier reasoning on non-sensitive data, a properly contracted cloud tier can sit alongside a local system, with data classification deciding which path a request takes.</p>
+<h2 id="the-architectural-solution-a-sovereign-ai-stack">The Architectural Solution: A Sovereign AI Stack</h2>
+<p>The design goal is simple to state: no client data, prompt, embedding, or log leaves the boundary you control. Here is the reference layout I use.</p>
+<pre><code>[Staff workstations (domain-joined)]
+          |  HTTPS, internal certificate authority
+          v
+[FastAPI gateway] ---- AD/LDAP group lookup ---- [Append-only audit log]
+          |
+          |--&gt; [LlamaIndex retriever] --&gt; [Qdrant vector DB, payload ACL filters]
+          |
+          '--&gt; [Ollama: local LLM + local embedding model on GPU node]
+
+AI VLAN firewall policy:
+  inbound  : gateway -&gt; Ollama/Qdrant only
+  outbound : deny all (temporary allow-list to a patch/model staging host during maintenance)</code></pre>
+<h3 id="step-1-classify-data-and-choose-the-first-corpus">Step 1: Classify data and choose the first corpus</h3>
+<p>Start with an inventory: which document sets exist, who may see each one, and what regulation or contract governs it. Pick a first corpus that is useful but low-risk, such as internal policies, templates, and procedure manuals. Privileged matter files and PHI come later, after access controls are proven.</p>
+<h3 id="step-2-size-the-hardware-around-vram">Step 2: Size the hardware around VRAM</h3>
+<p>GPU memory is the binding constraint. As a working rule, a 4-bit quantized model needs roughly 0.6 GB of VRAM per billion parameters for weights, plus headroom for context length and concurrent users. An 8B-class model runs comfortably on a single 16 GB card; 30B-class models want a 24 GB card; 70B-class models need roughly 48 GB across one or two cards. Pair the GPU with ECC system RAM, NVMe storage for the vector index, and a UPS. The full hardening method is covered in <a href="/blog/secure-local-llm-deployment/">Secure Local LLM Deployment</a>, and the permission model for the retrieval layer in <a href="/blog/private-rag-regulated-industries/">Private RAG for Regulated Industries</a>. For a hardware and cost comparison, see <a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs Cloud GPUs vs Subscriptions</a>.</p>
+<h3 id="step-3-serve-models-with-ollama-on-ubuntu">Step 3: Serve models with Ollama on Ubuntu</h3>
+<p>Install the NVIDIA driver and Ollama on an Ubuntu LTS node. Ollama binds to loopback by default and has no built-in user authentication, so keep it on loopback behind an authenticating reverse proxy. If the gateway runs on a different host, restrict the Ollama port to that host's address at the firewall and never expose it to user subnets. Pin exact model tags so an upgrade is a deliberate, tested change rather than a surprise.</p>
+<h3 id="step-4-build-private-rag-with-llamaindex-and-qdrant">Step 4: Build private RAG with LlamaIndex and Qdrant</h3>
+<p>Ingest documents with LlamaIndex, chunk them by structure (sections, clauses, headings) rather than fixed character counts, and embed them with a local embedding model served by Ollama. Store vectors in Qdrant with payload fields for source path, page or section, document date, and the access groups allowed to see it. Every answer cites its sources by file and section so staff can verify it.</p>
+<h3 id="step-5-enforce-access-in-the-gateway-not-the-prompt">Step 5: Enforce access in the gateway, not the prompt</h3>
+<p>The FastAPI gateway authenticates users against Active Directory, maps group membership to Qdrant payload filters, and applies those filters before retrieval. A user who cannot open a file in the document management system cannot retrieve it through the AI either. Telling a model "do not reveal" is not an access control. Treat retrieved text as untrusted input, and give the first version no tools that can write, send, or delete anything.</p>
+<h3 id="step-6-log-everything-locally">Step 6: Log everything, locally</h3>
+<p>For each request, record the user, timestamp, query, the IDs of retrieved chunks, the model tag, and the response. Write logs to append-only storage with retention matched to your records policy. These logs are what you show a client, an auditor, or your malpractice carrier when asked how AI is used in the firm.</p>
+<h3 id="step-7-prove-isolation-and-recoverability">Step 7: Prove isolation and recoverability</h3>
+<p>Put the AI node on its own VLAN with default-deny egress. Then prove it: run a packet capture on the node during a test session and confirm there are no connections beyond the LAN. Stage model downloads on a separate host, verify checksums, and transfer them in. Schedule Qdrant snapshots, keep configuration in version control, and perform a restore to a second host before go-live.</p>
+<h2 id="real-world-impact-how-to-model-the-return">Real-World Impact: How to Model the Return</h2>
+<p>I will not quote generic ROI figures, because they depend entirely on your headcount, workflows, and risk profile. What you can do is measure the variables that decide the outcome.</p>
+<p><strong>Cost comparison</strong></p>
+<ul><li>Monthly cloud cost ≈ users × queries per user per day × working days × average tokens per query × blended per-token rate</li><li>Monthly local cost ≈ (hardware cost ÷ amortization months) + power + maintenance hours × internal labor rate</li><li>Break-even months ≈ hardware cost ÷ (monthly cloud cost − monthly local operating cost)</li></ul>
+<p><strong>What to measure</strong></p>
+</div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Real-World Impact: How to Model the Return</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Metric</th><th scope="col" class="pb-3 pr-4 font-medium">How to measure it</th><th scope="col" class="pb-3 pr-4 font-medium">Why it matters</th></tr></thead>
+      <tbody>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Third-party data flows</th><td class="py-3 pr-4 text-slate-200">AI vendors and consumer AI domains seen in DNS logs, before and after</td><td class="py-3 pr-4 text-slate-200">Direct measure of exposure removed</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Answer accuracy</th><td class="py-3 pr-4 text-slate-200">Score a fixed evaluation set of 25–30 questions with known answers and sources</td><td class="py-3 pr-4 text-slate-200">Proves the system is useful, not just private</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Citation correctness</th><td class="py-3 pr-4 text-slate-200">Share of answers citing the right document and section</td><td class="py-3 pr-4 text-slate-200">Determines whether staff can trust and verify answers</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Time to answer</th><td class="py-3 pr-4 text-slate-200">Timed baseline of common lookups vs. AI-assisted lookups</td><td class="py-3 pr-4 text-slate-200">Converts to recovered billable or productive hours</td></tr>
+        <tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Adoption</th><td class="py-3 pr-4 text-slate-200">Unique weekly users from the audit log</td><td class="py-3 pr-4 text-slate-200">Unused systems return nothing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+
+<h2 id="actionable-implementation-roadmap-72-hours">Actionable Implementation Roadmap: 72 Hours</h2>
+<p><strong>Hours 0–24: Discover</strong></p>
+<ol><li>Review DNS and proxy logs for consumer and commercial AI domains.</li><li>Ask staff, without blame, which AI tools they use and for what.</li><li>Classify the top document sets by sensitivity and governing rules.</li><li>Select a low-risk pilot corpus and write 25–30 evaluation questions with known answers.</li></ol>
+<p><strong>Hours 24–48: Build the pilot</strong></p>
+<ol><li>Place a GPU workstation or server on an isolated VLAN.</li><li>Install Ubuntu LTS, the NVIDIA driver, Ollama, and Qdrant; pull pinned models while egress is temporarily allowed, then close egress.</li><li>Ingest the pilot corpus with LlamaIndex and stand up the FastAPI gateway with AD group authentication.</li></ol>
+<p><strong>Hours 48–72: Prove it</strong></p>
+<ol><li>Run the evaluation set and score accuracy and citation correctness.</li><li>Capture packets during a test session and confirm no outbound traffic.</li><li>Review audit log entries for completeness.</li><li>Restore Qdrant from a snapshot onto a second host.</li><li>Write a go/no-go memo covering production sizing and the next corpora.</li></ol>
+<p>What 72 hours does not cover: onboarding privileged or regulated data, full disaster recovery, staff training, and a written AI use policy. Those belong in the production phase.</p>
+
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is a local LLM HIPAA compliant?</summary><p class="mt-3 leading-relaxed text-slate-300">No software is HIPAA compliant on its own. Running inference on hardware you control means no outside AI vendor receives PHI, which removes a business-associate relationship and simplifies your posture. Your existing administrative, physical, and technical safeguards still apply.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Can small firms afford on-premise AI hardware?</summary><p class="mt-3 leading-relaxed text-slate-300">Many pilot workloads run on a single workstation-class GPU. Use a break-even calculation with your own usage numbers to compare against metered cloud spend.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Are open-weight models good enough for legal or medical documents?</summary><p class="mt-3 leading-relaxed text-slate-300">For retrieval, summarization, and drafting with cited sources, current open-weight models perform well when the retrieval layer is built carefully. Test against your own evaluation set before deciding.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What happens when the internet goes down?</summary><p class="mt-3 leading-relaxed text-slate-300">A sovereign stack keeps working on the local network because inference, retrieval, and logging all run inside your boundary.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+
+<h2 id="working-with-michael-p-goodman">Working With Michael P. Goodman</h2>
+<p>Michael P. Goodman designs and builds sovereign AI systems for law firms, healthcare organizations, financial practices, and other businesses that cannot send client data to public AI APIs. Engagements follow a fixed method (<strong>Discover → Diagnose → Architect → Build → Harden &amp; Transfer</strong>), and clients work directly with Michael, not a rotating junior team. Your staff receive runbooks, restore procedures, and admin access at handoff.</p>
+<p>See <a href="/services/">Sovereign IT &amp; AI Architecture services</a>, read the build-level guide to <a href="/blog/secure-local-llm-deployment/">Secure Local LLM Deployment</a>, or <a href="/contact/#topic-sovereign-ai">request an architecture consultation</a>.</p>
+<p><em>This article is technical guidance, not legal advice or a compliance certification. Confirm regulatory obligations with qualified counsel.</em></p>
+<h2 id="sources">Sources</h2>
+<ol><li>American Bar Association. <a href="https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/" target="_blank" rel="noopener">Formal Opinion 512: Generative Artificial Intelligence Tools</a> (July 2024). Accessed November 1, 2026.</li><li>Federal Trade Commission. <a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know" target="_blank" rel="noopener">FTC Safeguards Rule: What Your Business Needs to Know</a>. Accessed November 1, 2026.</li><li>U.S. Department of Health and Human Services. <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" target="_blank" rel="noopener">Business Associates</a>. Accessed November 1, 2026.</li><li>Morris, J. et al. <a href="https://aclanthology.org/2023.emnlp-main.765" target="_blank" rel="noopener">Text Embeddings Reveal (Almost) As Much As Text</a>. EMNLP 2023. Accessed November 1, 2026.</li><li>Ollama documentation. <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ</a>. Accessed November 1, 2026.</li></ol>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, former President of Computer Service Specialists of New York (2014–2024), brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/&amp;text=Why%20Cloud%20AI%20Is%20a%20Data%20Security%20Risk%20for%20Local%20SMBs%20%28And%20How%20On-Premise%20Sovereign%20LLMs%20Fix%20It%29">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Why%20Cloud%20AI%20Is%20a%20Data%20Security%20Risk%20for%20Local%20SMBs%20%28And%20How%20On-Premise%20Sovereign%20LLMs%20Fix%20It%29&amp;body=https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Need AI that never leaves your network?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I design and build on-premises AI and private RAG systems for law firms, healthcare organizations, and financial practices that cannot send client data to public AI APIs.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
+      <a href="/contact/#topic-sovereign-ai" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="me noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>
