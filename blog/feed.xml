@@ -6,12 +6,42 @@
     <atom:link href="https://michaelpgoodman.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical writing on private AI architecture, local LLMs, RAG, and IT infrastructure by Michael P. Goodman, Rochester, NY.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 22 Oct 2026 02:20:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 01 Nov 2026 14:30:00 GMT</lastBuildDate>
     <image>
       <url>https://michaelpgoodman.com/assets/img/apple-touch-icon.png</url>
       <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
       <link>https://michaelpgoodman.com/blog/</link>
     </image>
+    <item>
+      <title>Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)</title>
+      <link>https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/</guid>
+      <pubDate>Sun, 01 Nov 2026 14:30:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Private AI infrastructure</category>
+      <description>Where client data actually goes when staff use hosted AI, and a reference architecture for a local LLM with private RAG: Ollama, Qdrant, LlamaIndex, and a logged gateway.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-cloud-ai-data-risk-sovereign-llm.webp" type="image/webp" length="32470"/>
+    </item>
+    <item>
+      <title>The Silent Profit Leak: How Local Service Businesses Lose Revenue in Uncontacted Leads (and How to Recover It)</title>
+      <link>https://michaelpgoodman.com/blog/local-business-lead-reactivation/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/local-business-lead-reactivation/</guid>
+      <pubDate>Sun, 01 Nov 2026 14:29:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Revenue operations</category>
+      <description>How to clean a dead CRM, reactivate it with compliant SMS, track calls by channel, and book after-hours leads, with a model you can fill in with your own numbers.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-local-business-lead-reactivation.webp" type="image/webp" length="33224"/>
+    </item>
+    <item>
+      <title>Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations</title>
+      <link>https://michaelpgoodman.com/blog/ai-margin-leak-detection/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/ai-margin-leak-detection/</guid>
+      <pubDate>Sun, 01 Nov 2026 14:28:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Business diagnostics</category>
+      <description>Read-only QuickBooks and Stripe ingestion, SQL leak rules, and a local model that explains flagged results, plus how to evaluate a gain-share arrangement.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-ai-margin-leak-detection.webp" type="image/webp" length="32170"/>
+    </item>
     <item>
       <title>Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026</title>
       <link>https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/</link>

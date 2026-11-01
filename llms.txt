@@ -13,6 +13,9 @@
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles
+- [Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)](https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/): Where client data actually goes when staff use hosted AI, and a reference architecture for a local LLM with private RAG: Ollama, Qdrant, LlamaIndex, and a logged gateway.
+- [The Silent Profit Leak: How Local Service Businesses Lose Revenue in Uncontacted Leads (and How to Recover It)](https://michaelpgoodman.com/blog/local-business-lead-reactivation/): How to clean a dead CRM, reactivate it with compliant SMS, track calls by channel, and book after-hours leads, with a model you can fill in with your own numbers.
+- [Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations](https://michaelpgoodman.com/blog/ai-margin-leak-detection/): Read-only QuickBooks and Stripe ingestion, SQL leak rules, and a local model that explains flagged results, plus how to evaluate a gain-share arrangement.
 - [Local AI vs Cloud GPUs vs Subscriptions: What's Worth Paying For in 2026](https://michaelpgoodman.com/blog/local-ai-cloud-gpu-subscriptions-guide/): Hugging Face, Ollama and Docker explained, GPU VRAM tiers, Ubuntu vs Hyper-V, GPU rental, and which AI subscriptions are worth it.
 - [Secure Local LLM Deployment](https://michaelpgoodman.com/blog/secure-local-llm-deployment/): Hardening a private LLM server.
 - [Private RAG for Regulated Industries](https://michaelpgoodman.com/blog/private-rag-regulated-industries/): Architecture, access control, and audit logging.
