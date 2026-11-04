@@ -831,7 +831,9 @@ def hub_page() -> str:
                 "name": "Projects and portfolio",
                 "itemListElement": [
                     {"@type": "ListItem", "position": i + 1, "name": re.sub(r"&amp;", "&", n), "url": f"{SITE}{h}"}
-                    for i, (n, h, *_rest) in enumerate(HUB_ITEMS)
+                    for i, (n, h, *_rest) in enumerate(
+                        item for item in HUB_ITEMS if item[1] != "/projects/enterprise-m365/"
+                    )
                 ],
             }
         ],

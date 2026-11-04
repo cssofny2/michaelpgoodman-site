@@ -25,7 +25,7 @@ WEBSITE = f"{SITE}/#website"
 PUBLISHED = "2026-10-20"
 HEADSHOT_ALT = "Headshot of Michael P. Goodman in a light blue dress shirt and purple patterned tie against a gray background"
 
-TITLE = "Michael P. Goodman | Early Entrepreneurial Lessons & Building My First Businesses"
+TITLE = "Early Entrepreneurial Lessons | Michael P. Goodman"
 OG_TITLE = "My First Two Businesses Taught Me More Than College Ever Could | Michael P. Goodman"
 HEADLINE = "My First Two Businesses Taught Me More Than College Ever Could"
 DESC = (
