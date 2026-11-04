@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shadow AI: Risks and a Policy Template | Michael P. Goodman</title>
+  <meta name="description" content="Shadow AI is staff using unapproved AI tools with company data. Learn how to detect it, write an AI acceptable use policy, and give your team a safe tool.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy">
+  <meta property="og:description" content="Shadow AI is staff using unapproved AI tools with company data. Learn how to detect it, write an AI acceptable use policy, and give your team a safe tool.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy">
+  <meta name="twitter:description" content="Shadow AI is staff using unapproved AI tools with company data. Learn how to detect it, write an AI acceptable use policy, and give your team a safe tool.">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-blog-shadow-ai-small-business-policy.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-blog-shadow-ai-small-business-policy.webp">
+  <meta property="article:published_time" content="2026-11-04T12:30:00-05:00">
+  <meta property="article:modified_time" content="2026-11-04T12:30:00-05:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="AI governance">
+  <meta property="article:tag" content="shadow AI">
+  <meta property="article:tag" content="AI acceptable use policy">
+  <meta property="article:tag" content="AI policy template for small business">
+  <meta property="article:tag" content="employee AI usage policy">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.facebook.com/profile.php?id=61594396594917",
+        "https://spheredesci.org/",
+        "https://fieldsofgreenrochester.com/",
+        "https://lab.spheredesci.org/",
+        "https://www.facebook.com/SPHEREDesci"
+      ],
+      "description": "IT infrastructure and AI systems architect in Rochester, NY, with 28+ years of experience in networking, virtualization, Windows Server and private AI.",
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://michaelpgoodman.com/#css-ny",
+        "name": "Computer Service Specialists of New York"
+      },
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "alternateName": "Michael Goodman",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#article",
+      "headline": "Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy",
+      "alternativeHeadline": "Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy",
+      "description": "Shadow AI is staff using unapproved AI tools with company data. Learn how to detect it, write an AI acceptable use policy, and give your team a safe tool.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-11-04T12:30:00-05:00",
+      "dateModified": "2026-11-04T12:30:00-05:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#webpage"
+      },
+      "image": [
+        "https://michaelpgoodman.com/assets/og/og-blog-shadow-ai-small-business-policy.webp"
+      ],
+      "articleSection": "AI governance",
+      "keywords": "shadow AI, AI acceptable use policy, AI policy template for small business, employee AI usage policy",
+      "wordCount": 2889,
+      "isAccessibleForFree": true,
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Shadow AI"
+        },
+        {
+          "@type": "Thing",
+          "name": "AI acceptable use policy"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Ten Takeaways from IBM's 2026 Cost of a Data Breach Report",
+          "url": "https://www.bakerdonelson.com/ten-takeaways-from-ibms-2026-cost-of-a-data-breach-report"
+        },
+        {
+          "@type": "WebPage",
+          "name": "General Business Law § 899-bb: Data security protections",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/899-BB"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        },
+        {
+          "@type": "WebPage",
+          "name": "FTC Safeguards Rule: What Your Business Needs to Know",
+          "url": "https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Business Associates",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Formal Opinion 512: Generative Artificial Intelligence Tools",
+          "url": "https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#webpage",
+      "url": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/",
+      "name": "Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://michaelpgoodman.com/assets/og/og-blog-shadow-ai-small-business-policy.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://michaelpgoodman.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shadow AI in Small Business",
+          "item": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#faq",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is shadow AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shadow AI is the use of AI tools, such as chatbots, browser extensions, meeting recorders, and AI features inside other software, without the knowledge or approval of IT or management. The concern is that company or client data may flow to a vendor you have no contract with and no record of."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it against the rules to use ChatGPT at work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. It depends on your written policy, the account tier, and the data involved. Public or non-sensitive text in an approved tool is usually fine. Client files, health information, tax records, or credentials pasted into a personal account usually are not. That is why a short policy and a data classification matter more than a blanket yes or no."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a small business ban AI tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ban alone rarely works, because staff move to personal phones and home accounts where you cannot see anything at all. A better approach is to approve specific tools for specific data tiers, block or flag the rest, and provide a private option for confidential work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a small business in New York need an AI policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No New York statute requires an AI policy by name. General Business Law section 899-bb does require reasonable safeguards for the private information of New York residents, including risk assessment, employee training, and oversight of service providers, scaled to the size of the business. A written AI acceptable use policy is a practical way to show those safeguards cover AI. Confirm specifics with qualified counsel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I detect shadow AI without spying on employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with data you already hold: DNS or firewall logs, the browser extensions installed on managed devices, and the third-party apps granted access in Microsoft 365 or Google Workspace. Pair that with an anonymous survey and a clear statement that the goal is to find safe tools, not to punish people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an AI acceptable use policy include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At minimum: scope, approved tools, data that must never be entered, rules for personal accounts, human review of AI output, handling of AI meeting recorders, how to report a mistake, how to request a new tool, and a review date. The template in this article covers all ten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Sovereign IT, AI Architecture & Managed Services",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Sovereign AI, local LLM deployment, private RAG, IT infrastructure automation, and Managed IT Services advisory from Rochester, NY.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/blog/">Blog</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Shadow AI in Small Business</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">AI governance</p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-11-04">November 4, 2026</time> · Updated <time datetime="2026-11-04">November 4, 2026</time> · 13 min read</p>
+  </header>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul><li><strong>Shadow AI</strong> is any AI tool staff use for work without IT or management approval: personal chatbot accounts, AI browser extensions, meeting recorders, and AI features switched on inside other software.</li><li>The risk is the data flow, not the tool. Client files pasted into a personal account leave your control, and there is no log you can produce if a client, insurer, or regulator asks.</li><li>IBM's 2026 Cost of a Data Breach report, as summarized by Baker Donelson, says shadow AI incidents more than doubled to 43 percent from 20 percent the year before, and that those incidents cost $5.39 million on average versus $4.63 million. The sample is large organizations, so treat it as directional for a small office.</li><li>Bans alone fail because staff move to personal phones. What works is a five-step loop: find it, classify your data, write a short policy, provide an approved tool, and monitor.</li><li>New York businesses that hold residents' private information must keep reasonable safeguards under General Business Law section 899-bb. A written AI acceptable use policy is a practical way to show those safeguards cover AI. This is guidance, not legal advice.</li></ul>
+<h2 id="what-is-shadow-ai">What Is Shadow AI?</h2>
+<p><strong>Shadow AI is the use of artificial intelligence tools by employees without the knowledge, approval, or oversight of IT or management.</strong> It is the AI version of shadow IT, and it is common because the tools are free, fast, and one browser tab away.</p>
+<p>In the small offices I assess, shadow AI is rarely malicious. A bookkeeper pastes a client's ledger export into a chatbot to find an error. An office manager installs a browser extension that summarizes email. A project lead lets a free meeting bot join client calls. Each person is trying to work faster. None of them has been told where the line is.</p>
+<h2 id="where-shadow-ai-shows-up">Where Shadow AI Shows Up in a Small Office</h2>
+<ul><li><strong>Personal chatbot accounts</strong> used on work laptops or on personal phones.</li><li><strong>Browser extensions</strong> for writing help, summaries, or translation that can read the pages you have open, including webmail and client portals.</li><li><strong>AI meeting recorders and notetakers</strong> that join calls, transcribe them, and store the transcript with a vendor.</li><li><strong>AI features inside software you already own</strong> that were enabled by default or by one employee, with no review of the terms.</li><li><strong>Connected apps</strong> granted access to a mailbox or shared drive through a single "Sign in with Microsoft" or "Sign in with Google" click.</li></ul>
+<h2 id="why-shadow-ai-is-a-business-risk">Why Shadow AI Is a Business Risk, Not a Tech Curiosity</h2>
+<h3 id="you-cannot-produce-a-record">1. You cannot produce a record</h3>
+<p>If a client asks whether their documents were ever sent to an AI service, you need an answer. With shadow AI the honest answer is "we do not know." Approved tools can be logged. Personal accounts cannot.</p>
+<h3 id="contracts-and-regulations-follow-the-data">2. Contracts and regulations follow the data</h3>
+<p>Health information requires a <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" target="_blank" rel="noopener">business associate agreement</a> before it reaches a vendor. Tax and accounting firms are subject to the <a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know" target="_blank" rel="noopener">FTC Safeguards Rule</a>, which includes oversight of service providers. Lawyers face confidentiality duties that the ABA connected to AI in <a href="https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/" target="_blank" rel="noopener">Formal Opinion 512</a>. Where the data goes is the compliance question, and I cover the vendor side of it in <a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why Cloud AI Is a Data Security Risk for Local SMBs</a>.</p>
+<h3 id="new-york-reasonable-safeguards">3. New York expects reasonable safeguards</h3>
+<p>New York's SHIELD Act, codified at <a href="https://www.nysenate.gov/legislation/laws/GBS/899-BB" target="_blank" rel="noopener">General Business Law section 899-bb</a>, requires any business that owns or licenses computerized private information of a New York resident to maintain reasonable safeguards. The administrative safeguards it lists include designating someone to coordinate the program, identifying internal and external risks, training employees, and selecting service providers capable of protecting the data and requiring it by contract. Small businesses, defined by headcount, revenue, or assets, may scale the safeguards to their size and the sensitivity of the data. An AI vendor that receives client data is a service provider, and an employee pasting data into a free account has bypassed every one of those steps. The Attorney General enforces the statute, and it creates no private right of action.</p>
+<h3 id="the-numbers-point-the-same-way">4. The breach data points the same way</h3>
+<p>The IBM 2026 report, as summarized by <a href="https://www.bakerdonelson.com/ten-takeaways-from-ibms-2026-cost-of-a-data-breach-report" target="_blank" rel="noopener">Baker Donelson</a>, found that among organizations with an AI-related incident, 92 percent lacked proper AI access controls and 68 percent lacked AI governance policies. Those are enterprise figures, but the pattern matches what I see in small offices: the tools arrived long before the rules.</p>
+<p>NIST's <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">Generative AI Profile (NIST AI 600-1)</a> lists data privacy and information security among the risks organizations should manage when they adopt generative AI. A written policy, an inventory, and a monitored approved path map directly to that guidance.</p>
+  </div>
+  <figure class="my-8 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <svg viewBox="0 0 760 270" role="img" aria-labelledby="sa-t sa-d" class="h-auto w-full" xmlns="http://www.w3.org/2000/svg">
+      <title id="sa-t">Shadow AI path compared with an approved AI path</title>
+      <desc id="sa-d">Top row: an employee sends work files to a personal AI account, and data lands in vendor storage and logs with no record on the business side. Bottom row: the same employee uses an approved gateway with access rules and an audit log, reaching a private or contracted AI service under the business's own terms.</desc>
+      <defs>
+        <marker id="sa-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e18b34"/></marker>
+        <marker id="sa-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker>
+      </defs>
+      <g font-family="Satoshi, system-ui, sans-serif" text-anchor="middle">
+        <text x="15" y="26" font-size="14" font-weight="700" fill="#e18b34" text-anchor="start">SHADOW AI PATH: NO CONTROL, NO RECORD</text>
+        <g stroke="#e18b34" stroke-width="1.5" fill="#12151c">
+          <rect x="15" y="40" width="210" height="64" rx="10"/><rect x="275" y="40" width="210" height="64" rx="10"/><rect x="535" y="40" width="210" height="64" rx="10"/>
+        </g>
+        <g stroke="#e18b34" stroke-width="2"><line x1="227" y1="72" x2="271" y2="72" marker-end="url(#sa-a1)"/><line x1="487" y1="72" x2="531" y2="72" marker-end="url(#sa-a1)"/></g>
+        <g fill="#f8fafc" font-size="15" font-weight="700"><text x="120" y="68">Employee</text><text x="380" y="68">Personal AI account</text><text x="640" y="68">Vendor storage and logs</text></g>
+        <g fill="#a0a6b2" font-size="12"><text x="120" y="88">work files, client data</text><text x="380" y="88">free consumer tier</text><text x="640" y="88">no record on your side</text></g>
+
+        <text x="15" y="162" font-size="14" font-weight="700" fill="#5eead4" text-anchor="start">APPROVED PATH: SAME SPEED, FULL VISIBILITY</text>
+        <g stroke="#5eead4" stroke-width="1.5" fill="#12151c">
+          <rect x="15" y="176" width="210" height="64" rx="10"/><rect x="275" y="176" width="210" height="64" rx="10"/><rect x="535" y="176" width="210" height="64" rx="10"/>
+        </g>
+        <g stroke="#5eead4" stroke-width="2"><line x1="227" y1="208" x2="271" y2="208" marker-end="url(#sa-a2)"/><line x1="487" y1="208" x2="531" y2="208" marker-end="url(#sa-a2)"/></g>
+        <g fill="#f8fafc" font-size="15" font-weight="700"><text x="120" y="204">Employee</text><text x="380" y="204">Approved AI gateway</text><text x="640" y="204">Private or contracted AI</text></g>
+        <g fill="#a0a6b2" font-size="12"><text x="120" y="224">same task, same tools</text><text x="380" y="224">access rules + audit log</text><text x="640" y="224">data stays on your terms</text></g>
+      </g>
+    </svg>
+    <figcaption class="mt-3 text-sm text-muted">The difference is not the AI model. It is whether the data path has an owner, a rule set, and a log.</figcaption>
+  </figure>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="how-to-stop-shadow-ai-in-five-steps">How to Stop Shadow AI in Five Steps</h2>
+<h3 id="step-1-find-it-without-blame">Step 1: Find it, without blame</h3>
+<p>Begin by measuring what is already happening. Use several sources, because each one sees only part of the picture.</p>
+  </div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Ways to detect shadow AI in a small business</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Method</th><th scope="col" class="pb-3 pr-4 font-medium">What it shows</th><th scope="col" class="pb-3 pr-4 font-medium">Limit</th></tr></thead>
+      <tbody>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">DNS or firewall logs</th><td class="py-3 pr-4 text-slate-200">Which devices contact AI services, and how often</td><td class="py-3 pr-4 text-slate-200">Shows a lookup, not what was typed. Misses personal phones on cellular data</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Browser extension inventory</th><td class="py-3 pr-4 text-slate-200">AI writing, summarizing, and recording add-ons on managed browsers, via Intune, Group Policy, or Google Admin</td><td class="py-3 pr-4 text-slate-200">Only covers managed browsers and profiles</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Third-party app consents</th><td class="py-3 pr-4 text-slate-200">AI apps granted access to mailboxes and drives in Microsoft Entra or Google Workspace</td><td class="py-3 pr-4 text-slate-200">Shows connected apps, not copy-paste use</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Card and expense statements</th><td class="py-3 pr-4 text-slate-200">Paid AI subscriptions bought on company or personal cards</td><td class="py-3 pr-4 text-slate-200">Free tiers leave no trace</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Anonymous staff survey</th><td class="py-3 pr-4 text-slate-200">Which tools people use, for what, and why the approved tools fall short</td><td class="py-3 pr-4 text-slate-200">Self-reported, so the tone of the invitation matters</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p>Announce the review before you run it, and say plainly that the goal is to find tools worth approving. Staff who fear discipline will simply stop telling you what they use. The script below is a starting point for the DNS step. It is read-only and counts lookups to a list of well-known AI services from a CSV export of your DNS or firewall log.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Count DNS lookups to well-known AI services. Read-only; changes nothing.
+
+Usage:  python ai_dns_scan.py dns_log.csv
+Input:  CSV with the columns  timestamp,client,query
+&quot;&quot;&quot;
+import csv
+import sys
+from collections import Counter, defaultdict
+
+# Starting list only. Add the tools your staff actually mention.
+AI_DOMAINS = (
+    &quot;chatgpt.com&quot;, &quot;openai.com&quot;, &quot;claude.ai&quot;, &quot;gemini.google.com&quot;,
+    &quot;copilot.microsoft.com&quot;, &quot;perplexity.ai&quot;, &quot;deepseek.com&quot;, &quot;grok.com&quot;,
+    &quot;poe.com&quot;, &quot;otter.ai&quot;, &quot;fireflies.ai&quot;,
+)
+
+
+def match(host):
+    host = host.strip().lower().rstrip(&quot;.&quot;)
+    for domain in AI_DOMAINS:
+        if host == domain or host.endswith(&quot;.&quot; + domain):
+            return domain
+    return None
+
+
+def main(path):
+    lookups = Counter()
+    clients = defaultdict(set)
+    with open(path, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as handle:
+        for row in csv.DictReader(handle):
+            service = match(row[&quot;query&quot;])
+            if service:
+                lookups[service] += 1
+                clients[service].add(row[&quot;client&quot;])
+
+    print(f&quot;{&#x27;Service&#x27;:&lt;26}{&#x27;Lookups&#x27;:&gt;8}{&#x27;Devices&#x27;:&gt;9}&quot;)
+    for service, count in lookups.most_common():
+        print(f&quot;{service:&lt;26}{count:&gt;8}{len(clients[service]):&gt;9}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    main(sys.argv[1])
+</code></pre>
+<p>Remember what DNS data can and cannot tell you. It shows that a device looked up an AI service, not what was submitted, and it does not see a personal phone on cellular data. Treat the output as a conversation starter, not as evidence against a person.</p>
+<h3 id="step-2-classify-your-data-into-three-tiers">Step 2: Classify your data into three tiers</h3>
+<p>A policy that says "do not share sensitive data" fails because "sensitive" means different things to different people. Three tiers are enough for most small firms, and each tier carries one clear rule.</p>
+  </div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">Three-tier data classification for AI use</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Tier</th><th scope="col" class="pb-3 pr-4 font-medium">Examples</th><th scope="col" class="pb-3 pr-4 font-medium">AI rule</th></tr></thead>
+      <tbody>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Green: public or non-sensitive</th><td class="py-3 pr-4 text-slate-200">Marketing drafts, public information, generic templates, brainstorming with no client details</td><td class="py-3 pr-4 text-slate-200">Any approved tool, business account preferred</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Amber: internal</th><td class="py-3 pr-4 text-slate-200">Internal procedures, non-client financial summaries, redacted or anonymized drafts</td><td class="py-3 pr-4 text-slate-200">Approved business-tier tools only, with training on your data switched off and a contract in place</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Red: confidential or regulated</th><td class="py-3 pr-4 text-slate-200">Client files, health information, tax records, privileged material, NDA documents, credentials, private information of New York residents</td><td class="py-3 pr-4 text-slate-200">Private or local AI only, or no AI. Never a personal or free account</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h3 id="step-3-write-a-short-ai-acceptable-use-policy">Step 3: Write a short AI acceptable use policy</h3>
+<p>Keep it to one or two pages. Staff will read a short policy and skim a long one. The ten clauses below are a template you can copy and adapt. Replace the response times and review cycle with your own, and have counsel review the final text, especially for regulated work.</p>
+<ol><li><strong>Purpose and scope.</strong> This policy applies to all employees, contractors, and interns, and to any tool that generates text, images, code, audio, or summaries using artificial intelligence, whether standalone or built into other software.</li><li><strong>Approved tools.</strong> Only tools on the Approved AI Tools list may be used for company work. The list names each tool, the account type, and the highest data tier it may receive. Anything not on the list is not approved.</li><li><strong>Data that must never be entered.</strong> Do not enter Red-tier data into any tool that is not designated for it. This includes client files, health information, tax records, privileged communications, passwords and keys, and anything covered by an NDA.</li><li><strong>Personal accounts.</strong> Do not use personal or free-tier AI accounts for company work, on any device. Do not sign in to an AI tool with a personal email address to process company information.</li><li><strong>Human review.</strong> A person is responsible for everything sent to a client or published under the company's name. Check AI output for accuracy, invented citations, and confidential details before it leaves the building.</li><li><strong>Meeting recorders and notetakers.</strong> Do not add an AI recorder or transcription bot to a meeting without the host's approval and the consent of every participant where required by law or contract.</li><li><strong>Client disclosure.</strong> Follow client contracts and professional rules on disclosing AI use. When a client asks how AI is used on their matter, the answer comes from the owner or designated AI lead, not from individual staff.</li><li><strong>Incident reporting.</strong> If you entered restricted data into an unapproved tool, report it to the AI lead the same day. Prompt reporting is treated as responsible behavior, not as grounds for discipline on its own.</li><li><strong>Requesting a new tool.</strong> Send a short request to the AI lead naming the tool, the task, and the data involved. Requests receive a decision within five business days.</li><li><strong>Ownership, enforcement, and review.</strong> The owner designates an AI lead. Violations are handled under the company's disciplinary policy. This policy is reviewed every six months and whenever an approved tool changes its terms.</li></ol>
+<p>Attach two living documents to the policy: the <strong>Approved AI Tools list</strong> (tool, account type, highest data tier allowed) and a one-line <strong>acknowledgment</strong> each person signs. Both are easier to update than the policy itself.</p>
+<h3 id="step-4-give-people-an-approved-tool">Step 4: Give people an approved tool</h3>
+<p>A prohibition with no alternative sends the same work to a personal phone. Match the tool to the tier. For Green and Amber work, a business-tier AI subscription with a signed data processing agreement, training on your data switched off, and single sign-on is often enough. For Red work, the cleanest answer is AI that never leaves your network. The build is covered in <a href="/blog/secure-local-llm-deployment/">Secure Local LLM Deployment</a> and <a href="/blog/private-rag-regulated-industries/">Private RAG for Regulated Industries</a>, and the hardware and cost trade-offs in <a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs Cloud GPUs vs Subscriptions</a>. If you are weighing who should own this program, read <a href="/blog/ai-transformation-advisor-vs-fractional-cto/">AI Transformation Advisor or Fractional CTO?</a>.</p>
+<h3 id="step-5-train-monitor-and-review">Step 5: Train, monitor, and review</h3>
+<p>Run one 30-minute session using your own examples, such as a redacted client ledger or a meeting bot joining a call. Rerun the log review monthly at first. Review the policy every six months, because AI vendors change their terms and features often. Treat each new-tool request as feedback: a request means the approved options are missing something people need.</p>
+<h2 id="a-30-day-rollout-plan">A 30-Day Rollout Plan</h2>
+  </div>
+  <div class="my-6 overflow-x-auto rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <table class="w-full min-w-[640px] text-left text-base">
+      <caption class="sr-only">30-day shadow AI rollout plan</caption>
+      <thead><tr class="text-sm text-muted"><th scope="col" class="pb-3 pr-4 font-medium">Week</th><th scope="col" class="pb-3 pr-4 font-medium">Focus</th><th scope="col" class="pb-3 pr-4 font-medium">Output</th></tr></thead>
+      <tbody>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Week 1</th><td class="py-3 pr-4 text-slate-200">Discover: log review, extension and app-consent review, anonymous survey</td><td class="py-3 pr-4 text-slate-200">A one-page list of the AI tools actually in use and the tasks behind them</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Week 2</th><td class="py-3 pr-4 text-slate-200">Classify and draft: apply the three tiers, write the ten-clause policy</td><td class="py-3 pr-4 text-slate-200">Draft policy and a first Approved AI Tools list</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Week 3</th><td class="py-3 pr-4 text-slate-200">Enable and train: provision approved tools, block high-risk ones, run a 30-minute staff session</td><td class="py-3 pr-4 text-slate-200">Signed acknowledgments and working approved options</td></tr>
+<tr class="border-t border-line align-top"><th scope="row" class="py-3 pr-4 text-left font-display text-white">Week 4</th><td class="py-3 pr-4 text-slate-200">Monitor and adjust: rerun the log scan, answer tool requests, collect feedback</td><td class="py-3 pr-4 text-slate-200">A before-and-after comparison and a calendar date for the next review</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p>A first pass does not need a consultant. The point at which an outside architect helps is Step 4, when Red-tier work needs a private system with access controls and audit logging that your current IT cannot provide.</p>
+  </div>
+  <div class="mt-6 space-y-4">
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What is shadow AI?</summary><p class="mt-3 leading-relaxed text-slate-300">Shadow AI is the use of AI tools, such as chatbots, browser extensions, meeting recorders, and AI features inside other software, without the knowledge or approval of IT or management. The concern is that company or client data may flow to a vendor you have no contract with and no record of.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Is it against the rules to use ChatGPT at work?</summary><p class="mt-3 leading-relaxed text-slate-300">Not automatically. It depends on your written policy, the account tier, and the data involved. Public or non-sensitive text in an approved tool is usually fine. Client files, health information, tax records, or credentials pasted into a personal account usually are not. That is why a short policy and a data classification matter more than a blanket yes or no.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Should a small business ban AI tools?</summary><p class="mt-3 leading-relaxed text-slate-300">A ban alone rarely works, because staff move to personal phones and home accounts where you cannot see anything at all. A better approach is to approve specific tools for specific data tiers, block or flag the rest, and provide a private option for confidential work.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">Does a small business in New York need an AI policy?</summary><p class="mt-3 leading-relaxed text-slate-300">No New York statute requires an AI policy by name. General Business Law section 899-bb does require reasonable safeguards for the private information of New York residents, including risk assessment, employee training, and oversight of service providers, scaled to the size of the business. A written AI acceptable use policy is a practical way to show those safeguards cover AI. Confirm specifics with qualified counsel.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">How can I detect shadow AI without spying on employees?</summary><p class="mt-3 leading-relaxed text-slate-300">Start with data you already hold: DNS or firewall logs, the browser extensions installed on managed devices, and the third-party apps granted access in Microsoft 365 or Google Workspace. Pair that with an anonymous survey and a clear statement that the goal is to find safe tools, not to punish people.</p></details>
+<details class="group rounded-xl border border-line bg-panel p-5"><summary class="cursor-pointer list-none font-display text-lg font-bold text-white">What should an AI acceptable use policy include?</summary><p class="mt-3 leading-relaxed text-slate-300">At minimum: scope, approved tools, data that must never be entered, rules for personal accounts, human review of AI output, handling of AI meeting recorders, how to report a mistake, how to request a new tool, and a review date. The template in this article covers all ten.</p></details>
+  </div>
+  <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
+<h2 id="working-with-michael-p-goodman">Working With Michael P. Goodman</h2>
+<p>Michael P. Goodman designs and builds sovereign AI systems and the governance around them for law firms, healthcare organizations, financial practices, and other businesses that cannot send client data to public AI APIs. If your shadow AI review turns up Red-tier work, I can design the private alternative and write the policy that governs it. Clients work directly with Michael, and your staff receive runbooks and admin access at handoff.</p>
+<p>See <a href="/services/">Sovereign IT &amp; AI Architecture services</a>, read about <a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a>, or <a href="/contact/#topic-sovereign-ai">request an AI policy and architecture consultation</a>.</p>
+<p><em>This article is general guidance, not legal advice or a compliance certification. Statistics are quoted from the cited sources and may not apply to your organization. Confirm your obligations with qualified counsel.</em></p>
+<h2 id="sources">Sources</h2>
+<ol><li>Baker Donelson. <a href="https://www.bakerdonelson.com/ten-takeaways-from-ibms-2026-cost-of-a-data-breach-report" target="_blank" rel="noopener">Ten Takeaways from IBM's 2026 Cost of a Data Breach Report</a> (July 2026). Accessed November 4, 2026.</li><li>New York State Senate. <a href="https://www.nysenate.gov/legislation/laws/GBS/899-BB" target="_blank" rel="noopener">General Business Law § 899-bb: Data security protections</a>. Accessed November 4, 2026.</li><li>National Institute of Standards and Technology. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)</a> (July 2024). Accessed November 4, 2026.</li><li>Federal Trade Commission. <a href="https://www.ftc.gov/business-guidance/resources/safeguards-rule-what-your-business-needs-know" target="_blank" rel="noopener">FTC Safeguards Rule: What Your Business Needs to Know</a>. Accessed November 4, 2026.</li><li>U.S. Department of Health and Human Services. <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html" target="_blank" rel="noopener">Business Associates</a>. Accessed November 4, 2026.</li><li>American Bar Association. <a href="https://www.americanbar.org/groups/professional_responsibility/publications/ethics_opinions/index_by_issue_dates/" target="_blank" rel="noopener">Formal Opinion 512: Generative Artificial Intelligence Tools</a> (July 2024). Accessed November 4, 2026.</li></ol>
+  </div>
+  <aside aria-label="About the author" class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <picture class="shrink-0 self-start">
+        <source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="144px">
+        <source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="144px">
+        <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Rochester, NY technology architect, in a light blue shirt and purple tie" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman, former President of Computer Service Specialists of New York (2014–2024), brings 28 years of IT infrastructure, virtualization, and enterprise networking experience.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a></p>
+      </div>
+    </div>
+  </aside>
+  <nav aria-label="Share this article" class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+    <span class="text-muted">Share:</span>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/">LinkedIn</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://twitter.com/intent/tweet?url=https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/&amp;text=Shadow%20AI%20in%20Small%20Business%3A%20How%20to%20Find%20It%2C%20Fix%20It%2C%20and%20Write%20an%20AI%20Acceptable%20Use%20Policy">X</a>
+    <a class="hover:text-accent" rel="nofollow noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/">Facebook</a>
+    <a class="hover:text-accent" href="mailto:?subject=Shadow%20AI%20in%20Small%20Business%3A%20How%20to%20Find%20It%2C%20Fix%20It%2C%20and%20Write%20an%20AI%20Acceptable%20Use%20Policy&amp;body=https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/">Email</a>
+  </nav>
+</article>
+
+<section class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Found shadow AI in your office?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">I help organizations replace unapproved AI use with a written policy and a private, logged AI system that keeps client data inside your network.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/services/" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Explore the services</a>
+      <a href="/contact/#topic-sovereign-ai" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Email Michael</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="me noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

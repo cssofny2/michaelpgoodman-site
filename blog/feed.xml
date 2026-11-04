@@ -6,12 +6,22 @@
     <atom:link href="https://michaelpgoodman.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical writing on private AI architecture, local LLMs, RAG, and IT infrastructure by Michael P. Goodman, Rochester, NY.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 01 Nov 2026 14:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 04 Nov 2026 17:30:00 GMT</lastBuildDate>
     <image>
       <url>https://michaelpgoodman.com/assets/img/apple-touch-icon.png</url>
       <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
       <link>https://michaelpgoodman.com/blog/</link>
     </image>
+    <item>
+      <title>Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy</title>
+      <link>https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/</guid>
+      <pubDate>Wed, 04 Nov 2026 17:30:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>AI governance</category>
+      <description>What shadow AI is, how to detect it with DNS logs and app reviews, a three-tier data classification, and a ten-clause AI acceptable use policy template.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-shadow-ai-small-business-policy.webp" type="image/webp" length="32742"/>
+    </item>
     <item>
       <title>Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)</title>
       <link>https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/</link>

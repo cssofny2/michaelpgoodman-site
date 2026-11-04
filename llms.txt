@@ -13,6 +13,7 @@
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles
+- [Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy](https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/): What shadow AI is, how to detect it, a three-tier data classification, and a ten-clause AI acceptable use policy template for small businesses.
 - [Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)](https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/): Where client data actually goes when staff use hosted AI, and a reference architecture for a local LLM with private RAG: Ollama, Qdrant, LlamaIndex, and a logged gateway.
 - [The Silent Profit Leak: How Local Service Businesses Lose Revenue in Uncontacted Leads (and How to Recover It)](https://michaelpgoodman.com/blog/local-business-lead-reactivation/): How to clean a dead CRM, reactivate it with compliant SMS, track calls by channel, and book after-hours leads, with a model you can fill in with your own numbers.
 - [Continuous Financial Auditing: How AI Uncovers Hidden Margin Leaks in SMB Operations](https://michaelpgoodman.com/blog/ai-margin-leak-detection/): Read-only QuickBooks and Stripe ingestion, SQL leak rules, and a local model that explains flagged results, plus how to evaluate a gain-share arrangement.
