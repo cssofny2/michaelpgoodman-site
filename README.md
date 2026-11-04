@@ -40,6 +40,7 @@ scripts/build_projects.py             Builds project pages; use `--check` to ver
 scripts/audit-requirements.txt        Dependencies for `audit_deployment.py`
 scripts/vlab-snapshot.mjs             Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
 .github/workflows/refresh-vlab.yml  Runs the snapshot every 6 hours and commits changes
+.github/workflows/validate-site.yml  Checks generated pages and audit target validation on PRs
 assets/img/mark.svg                 Monogram logo (source)
 assets/img/mark-512.png             Rasterized logo
 assets/img/favicon.ico              Favicon (16x16 + 32x32)

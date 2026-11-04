@@ -10,8 +10,46 @@ PRODUCTION_URL = "https://michaelpgoodman.com"
 
 # The workflow exports AUDIT_TARGET (a preview URL on deployment_status, or the
 # manual input). Fall back to production when run by hand.
-BASE_URL = os.environ.get("AUDIT_TARGET", "").strip().rstrip("/") or PRODUCTION_URL
-IS_PRODUCTION = urlparse(BASE_URL).netloc == urlparse(PRODUCTION_URL).netloc
+def audit_base_url(value: str) -> str:
+    """Accept only this site's production and Cloudflare Pages deployment URLs."""
+    parsed = urlparse(value.strip())
+    hostname = (parsed.hostname or "").lower()
+    allowed_hosts = {
+        "michaelpgoodman.com",
+        "www.michaelpgoodman.com",
+        "michaelpgoodman-site.pages.dev",
+    }
+
+    try:
+        has_port = parsed.port is not None
+    except ValueError:
+        has_port = True
+
+    if (
+        parsed.scheme != "https"
+        or (
+            hostname not in allowed_hosts
+            and not hostname.endswith(".michaelpgoodman-site.pages.dev")
+        )
+        or parsed.username is not None
+        or parsed.password is not None
+        or has_port
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise ValueError(
+            "AUDIT_TARGET must be an HTTPS URL on michaelpgoodman.com, "
+            "www.michaelpgoodman.com, or a michaelpgoodman-site.pages.dev deployment."
+        )
+
+    return value.strip().rstrip("/")
+
+
+BASE_URL = audit_base_url(os.environ.get("AUDIT_TARGET", "") or PRODUCTION_URL)
+IS_PRODUCTION = urlparse(BASE_URL).hostname in {
+    "michaelpgoodman.com",
+    "www.michaelpgoodman.com",
+}
 
 # Redirect rules mirrored from /_redirects: (source path, expected target path).
 REDIRECT_TESTS: List[Tuple[str, str]] = [

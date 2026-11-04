@@ -8,8 +8,12 @@ on:
     inputs:
       target_url:
         description: 'URL to audit (leave empty for production domain)'
+        type: string
         required: false
         default: 'https://michaelpgoodman.com'
+
+permissions:
+  contents: read
 
 jobs:
   audit:
@@ -33,29 +37,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/audit-requirements.txt
 
-      - name: Determine Audit Target URL
-        id: target
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.target_url }}" ]; then
-            TARGET="${{ github.event.inputs.target_url }}"
-          elif [ "${{ github.event_name }}" = "deployment_status" ]; then
-            TARGET="${{ github.event.deployment_status.target_url }}"
-          else
-            TARGET="https://michaelpgoodman.com"
-          fi
-          echo "AUDIT_TARGET=$TARGET" >> $GITHUB_ENV
-          echo "Auditing deployment target: $TARGET"
-
       - name: Run Post-Deployment Audit Script
+        env:
+          AUDIT_TARGET: ${{ github.event.deployment_status.target_url || inputs.target_url || 'https://michaelpgoodman.com' }}
         run: |
           python audit_deployment.py
 
       - name: Notify Audit Success
         if: success()
-        run: echo "Post-deployment audit passed for ${{ env.AUDIT_TARGET }}."
+        run: echo "Post-deployment audit passed."
 
       - name: Notify Audit Failure
         if: failure()
         run: |
-          echo "::error::Post-deployment audit failed for ${{ env.AUDIT_TARGET }}. Review logs above for details."
+          echo "::error::Post-deployment audit failed. Review logs above for details."
           exit 1
