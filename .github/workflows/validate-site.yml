@@ -1,0 +1,47 @@
+name: Validate generated site content
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "assets/og/**"
+      - "scripts/**"
+      - "sitemap.xml"
+      - "_redirects"
+      - "audit_deployment.py"
+      - ".github/workflows/validate-site.yml"
+      - ".github/workflows/post-deploy-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            scripts/requirements.txt
+            scripts/audit-requirements.txt
+
+      - name: Install validation dependencies
+        run: python -m pip install -r scripts/requirements.txt -r scripts/audit-requirements.txt
+
+      - name: Verify generated pages and Open Graph cards
+        run: |
+          python scripts/build_projects.py --check
+          python scripts/build_biography.py --check
+          python scripts/build_early_lessons.py --check
+          python scripts/generate_og_images.py --check
+
+      - name: Test post-deployment audit target validation
+        run: python -m unittest discover -s scripts -p 'test_*.py'

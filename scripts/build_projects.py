@@ -15,6 +15,7 @@ Screenshots are picked up automatically when files exist at
 assets/img/projects/<slug>/screenshot-<n>.webp (see SCREENSHOTS below).
 
 Usage:  python3 scripts/build_projects.py
+        python3 scripts/build_projects.py --check
 """
 import html
 import json
@@ -27,12 +28,33 @@ SITE = "https://michaelpgoodman.com"
 PERSON_ID = f"{SITE}/#person"
 TODAY = "2026-10-19"
 STAMP = "2026-10-19T21:00:00-04:00"
-ASSET_V = "20261018d"
+TAILWIND_V = "20261018d"
+CHROME_V = "20261019a"
+CHECK = "--check" in sys.argv
 
 # One place to update shared claims.
 YEARS_INFRA = "28+"
 
 GENERIC_OG = f"{SITE}/assets/img/og-image.jpg"  # managed by scripts/generate_og_images.py
+PROFESSIONAL_SERVICE = {
+    "@type": "ProfessionalService",
+    "@id": f"{SITE}/#service",
+    "name": "Michael P. Goodman | Sovereign IT, AI Architecture & Managed Services",
+    "url": f"{SITE}/services/",
+    "description": "Sovereign AI, local LLM deployment, private RAG, IT infrastructure automation, and Managed IT Services advisory from Rochester, NY.",
+    "areaServed": [
+        {"@type": "State", "name": "New York"},
+        {"@type": "Country", "name": "United States"},
+    ],
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US",
+    },
+    "founder": {"@id": PERSON_ID},
+    "provider": {"@id": PERSON_ID},
+}
 
 # --------------------------------------------------------------------------- #
 # Shared chrome, extracted from existing pages
@@ -235,6 +257,7 @@ def page_shell(p: dict, main_html: str) -> str:
                 ],
             }
         )
+    graph.append(PROFESSIONAL_SERVICE)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
     og_alt = f"{p['og_title']} — Michael P. Goodman"
     # Keep the card rendered by scripts/generate_og_images.py once it exists.
@@ -272,8 +295,8 @@ def page_shell(p: dict, main_html: str) -> str:
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/assets/tailwind.css?v={ASSET_V}">
-  <link rel="stylesheet" href="/assets/chrome.css?v={ASSET_V}">
+  <link rel="stylesheet" href="/assets/tailwind.css?v={TAILWIND_V}">
+  <link rel="stylesheet" href="/assets/chrome.css?v={CHROME_V}">
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
   <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
@@ -516,7 +539,7 @@ PROJECTS = [
         related=[
             ("IT infrastructure automation", "The same read-only-first, auditable approach for client systems.", "/services/it-infrastructure-automation/"),
             ("About Michael P. Goodman", "Leadership history across IT services and business ownership.", "/about/"),
-            ("All projects", "The full portfolio.", "/projects/"),
+            ("All Michael P. Goodman projects", "The full portfolio.", "/projects/"),
         ],
         faqs=[
             ("What is Fields Of Green?", "Fields Of Green is a lawn care and property services business in Rochester, NY, founded and owned by Michael P. Goodman. Its website is fieldsofgreenrochester.com."),
@@ -594,7 +617,7 @@ PROJECTS = [
         related=[
             ("IT infrastructure automation", "PowerShell and API automation with approval gates.", "/services/it-infrastructure-automation/"),
             ("Services", "Sovereign IT and AI architecture.", "/services/"),
-            ("All projects", "The full portfolio.", "/projects/"),
+            ("All Michael P. Goodman projects", "The full portfolio.", "/projects/"),
         ],
         faqs=[
             ("Is this page about a specific client?", "No. It is a capability profile that describes the approach and technology scope. No client names or results are implied."),
@@ -659,7 +682,7 @@ PROJECTS = [
         related=[
             ("AI migration", "Moving workloads onto private local infrastructure.", "/projects/ai-migration/"),
             ("Case study: private AI stack", "The local-first architecture behind my AI work.", "/case-study/"),
-            ("All projects", "The full portfolio.", "/projects/"),
+            ("All Michael P. Goodman projects", "The full portfolio.", "/projects/"),
         ],
         faqs=[
             ("What is OpenBCI?", "OpenBCI is an open-source brain-computer interface hardware and software ecosystem. This project uses its Cyton and Galea hardware."),
@@ -835,7 +858,7 @@ def hub_page() -> str:
 </section>
 
 <section class="mx-auto max-w-6xl px-6 pb-16" aria-labelledby="all-projects">
-  <h2 id="all-projects" class="font-display text-3xl font-bold text-white">All projects</h2>
+  <h2 id="all-projects" class="font-display text-3xl font-bold text-white">All Michael P. Goodman projects</h2>
   <p class="mt-3 max-w-3xl text-lg text-slate-300">Open research, live software, a working business and the patterns I apply to client infrastructure.</p>
   <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div>
 </section>
@@ -859,10 +882,16 @@ def hub_page() -> str:
 # --------------------------------------------------------------------------- #
 def write(path: str, content: str) -> None:
     out = ROOT / path.strip("/") / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    if not out.exists() or out.read_text(encoding="utf-8") != content:
-        out.write_text(content, encoding="utf-8")
-        print("wrote", out.relative_to(ROOT))
+    if CHECK:
+        if not out.exists() or out.read_text(encoding="utf-8") != content:
+            print("stale", out.relative_to(ROOT))
+            sys.exit(1)
+        print("ok", out.relative_to(ROOT))
+    else:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if not out.exists() or out.read_text(encoding="utf-8") != content:
+            out.write_text(content, encoding="utf-8")
+            print("wrote", out.relative_to(ROOT))
 
 
 def update_sitemap() -> None:
@@ -877,19 +906,29 @@ def update_sitemap() -> None:
         added.append(
             f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n"
         )
+    if added and CHECK:
+        print("sitemap is missing project URLs")
+        sys.exit(1)
     if added:
         text = text.replace("</urlset>", "".join(added) + "</urlset>")
         sm.write_text(text, encoding="utf-8")
         print("sitemap: added", len(added))
+    elif CHECK:
+        print("sitemap is up to date")
 
 
 def update_redirects() -> None:
     rd = ROOT / "_redirects"
     text = rd.read_text(encoding="utf-8")
     block = "\n# Virtual Lab lives at one canonical URL (301)\n/projects/sphere/vl  /projects/sphere-virtual-lab/  301\n/projects/sphere/vl/  /projects/sphere-virtual-lab/  301\n"
-    if "/projects/sphere/vl" not in text:
+    if "/projects/sphere/vl  /projects/sphere-virtual-lab/" not in text or "/projects/sphere/vl/  /projects/sphere-virtual-lab/" not in text:
+        if CHECK:
+            print("redirects are missing Virtual Lab aliases")
+            sys.exit(1)
         rd.write_text(text.rstrip("\n") + "\n" + block, encoding="utf-8")
         print("redirects updated")
+    elif CHECK:
+        print("redirects are up to date")
 
 
 def main() -> None:

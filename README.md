@@ -13,6 +13,8 @@ Professional personal website for Michael P. Goodman, Rochester, NY.
 7. In the Pages project, open **Custom domains → Set up a domain** and add `michaelpgoodman.com`.
 8. Set the apex domain as canonical and redirect `www` to the apex if desired.
 
+Run the post-deployment checks locally with `python -m pip install -r scripts/audit-requirements.txt` followed by `python audit_deployment.py`.
+
 ## Site structure
 
 ```
@@ -34,8 +36,11 @@ assets/tailwind.css                 Compiled Tailwind CSS used by services, case
 assets/chrome.css                   Shared header and footer styles (all pages)
 assets/vlab-core.js  vlab.js        SPHERE Virtual Lab feed: shared renderer + live GitHub loader
 assets/data/vlab.json               Saved copy of the Virtual Lab feed (refreshed by the workflow below)
-scripts/vlab-snapshot.mjs           Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
+scripts/build_projects.py             Builds project pages; use `--check` to verify generated output
+scripts/audit-requirements.txt        Dependencies for `audit_deployment.py`
+scripts/vlab-snapshot.mjs             Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
 .github/workflows/refresh-vlab.yml  Runs the snapshot every 6 hours and commits changes
+.github/workflows/validate-site.yml  Checks generated pages and audit target validation on PRs
 assets/img/mark.svg                 Monogram logo (source)
 assets/img/mark-512.png             Rasterized logo
 assets/img/favicon.ico              Favicon (16x16 + 32x32)

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "scripts" / "fonts"
 OUT_DIR = ROOT / "assets" / "og"
 MANIFEST = OUT_DIR / "manifest.json"
-SCRIPT_BYTES = Path(__file__).read_bytes()
+SCRIPT_BYTES = Path(__file__).read_text(encoding="utf-8").encode("utf-8")
 SITE_URL = "https://michaelpgoodman.com"
 AUTHOR = "Michael P. Goodman"
 DOMAIN = "michaelpgoodman.com"
