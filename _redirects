@@ -14,3 +14,7 @@
 # Name URL -> canonical biography (301)
 /michael-p-goodman   /biography/  301
 /michael-p-goodman/  /biography/  301
+
+# Typo slug -> canonical AI masterclass page (301)
+/ai-masterclasss    /ai-masterclass/  301
+/ai-masterclasss/   /ai-masterclass/  301

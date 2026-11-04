@@ -49,3 +49,6 @@
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+
+/assets/masterclass.css
+  Cache-Control: public, max-age=0, must-revalidate
