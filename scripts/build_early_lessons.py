@@ -267,6 +267,7 @@ def render():
         body = body.replace(k, v)
     t, ot, d = (html.escape(x, quote=True) for x in (TITLE, OG_TITLE, DESC))
     card = f"{SITE}/assets/og/og-about-early-entrepreneurial-lessons.webp"
+    card_alt = html.escape(f"{HEADLINE} — Michael P. Goodman", quote=True)
     head = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -288,12 +289,12 @@ def render():
   <meta property="og:image" content="{card}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{html.escape(HEADLINE, quote=True)}">
+  <meta property="og:image:alt" content="{card_alt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{ot}">
   <meta name="twitter:description" content="{d}">
   <meta name="twitter:image" content="{card}">
-  <meta name="twitter:image:alt" content="{html.escape(HEADLINE, quote=True)}">
+  <meta name="twitter:image:alt" content="{card_alt}">
   <meta name="theme-color" content="#0b0d11">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
