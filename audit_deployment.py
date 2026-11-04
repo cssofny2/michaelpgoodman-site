@@ -55,6 +55,7 @@ IS_PRODUCTION = urlparse(BASE_URL).hostname in {
 REDIRECT_TESTS: List[Tuple[str, str]] = [
     ("/projects/sphere-desci-ai-infrastructure", "/case-study/"),
     ("/projects/sphere-desci-ai-infrastructure/", "/case-study/"),
+    ("/ai-masterclasss/", "/ai-masterclass/"),
 ]
 
 # The www -> apex redirect lives at the Cloudflare zone level, so it only
@@ -71,6 +72,7 @@ TARGET_PAGES = [
     "/services/",
     "/blog/",
     "/blog/ai-transformation-advisor-vs-fractional-cto/",
+    "/ai-masterclass/",
 ]
 
 # header -> acceptable values (substring match, case-insensitive).
