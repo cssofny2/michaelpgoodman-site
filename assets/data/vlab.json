@@ -1,8 +1,52 @@
 {
-  "version": "2.0.0",
-  "pushed_at": "2026-11-04",
-  "commit_count": "90",
+  "version": "2.1.0",
+  "pushed_at": "2026-11-08",
+  "commit_count": "108",
   "releases": [
+    {
+      "version": "2.1.0",
+      "date": "2026-11-07",
+      "groups": [
+        {
+          "title": "Notes",
+          "items": [
+            "Learning Paths (`#/learn`): eight guided lessons in three levels (bring the lab up; calibrate and sweep; shield the measurement; diagnose a clock fault; beat the noise with averaging; find the thermal coefficient; map the location sensitivity; show your repeatability).",
+            "Live Timeline page (`#/timeline`): pressure, temperature, fitted resonance and stage position sampled once per simulated second from start-up (the last hour is kept), with alarms and warnings, operator and system actions, and measurements marked on the same clock.",
+            "Dr. Wire run review: phone him and say \"review my run\", \"how did my run go\" or \"are my measurements any good\".",
+            "Run review card on Experiment Runs shows the same findings as a list.",
+            "Accessibility: an axe-core audit of all 14 pages found 16 critical or serious problems; all are fixed (unlabelled sliders, checkboxes and selects, buttons nested in buttons, invalid ARIA on tabs, low-contrast text, empty table header, hidden-but-focusable content).",
+            "Dialogs: every pop-up now has a dialog role and name, moves focus in, keeps Tab inside, closes on Escape through its Close or Cancel button, and returns focus to what opened it.",
+            "Screen readers: new alarms are announced assertively and each recorded measurement politely, without moving focus.",
+            "Colour-vision-safe Viridis and Cividis palettes for the spatial maps; stronger focus rings under `prefers-contrast: more` and forced-colors support.",
+            "Mobile: no page scrolls sideways at 360 px; the Experiment Runs button row and a chamber control now wrap.",
+            "Deep links: every workspace page has an address (`#/vna`, `#/runs`, ...) that follows the page and opens it when pasted; \"Copy link to this page\" is in Workspace tools.",
+            "Embed mode: `?embed=1` opens in instrument focus (no navigation drawer or journal) for iframes. `public/_headers` now allows framing only by spheredesci.org and www.spheredesci.org (it used to deny all framing).",
+            "Offline: a web app manifest and a service worker let the simulator open offline after one visit.",
+            "Compare runs: pick two to four saved runs on Experiment Runs for an overlay of resonance by position, per-position differences from the baseline with combined uncertainty (z, flagged above 2), and the lab conditions that differ (temperature, pressure, clock, shielding, calibration, model version).",
+            "Spatial Field Explorer: a field model (weighted linear fit of resonance against X, Y and Z with coefficient uncertainties; axes with under 2 mm of spread are reported as unknown), a real coverage figure (share of the stage cube within 10 mm of a measurement, replacing records/25) and ranked suggestions for where to measure next, each with a Go button for the stage.",
+            "Reproducibility bundles: the Bundle button on Experiment Runs exports a versioned, SHA-256 checksummed `.sphere.json` (model and app versions, citation block, runs, measurements, notebook) instead of dumping the whole app state.",
+            "Validated import: bundles are checked for structure, limits, hostile keys and checksum before anything is added; a preview shows counts, warnings and a re-check that rebuilds each record's trace from its saved settings.",
+            "CSV export now escapes fields correctly.",
+            "Durable sessions: measurements and notebook entries are autosaved to this browser (IndexedDB, memory fallback when storage is blocked).",
+            "Run library on Experiment Runs: every run is archived automatically and survives clearing the ledger or switching the breaker off; Load, Export (JSON) and Delete per run.",
+            "The 200-record ledger cap is now 50,000; the ledger table shows the newest 300 rows with \"Show more\".",
+            "Measurement engine: sweeps are fitted with a Lorentzian dip, so f₀ and Q are measured with a standard uncertainty from the fit instead of using the lowest sample and fixed placeholders (0.25 Hz uncertainty, 0.05 Hz repeat SD, Q 1200/4500).",
+            "Experiment Runs: ledger shows per-record uncertainty; new \"Repeatability by position\" table (n, mean, SD, u, 95 % U); rescanned attempts count once.",
+            "Quality gate: a failed resonance fit is a critical failure and triggers the adaptive rescan.",
+            "Dashboard \"Current Resonance\" shows the fitted live trace; before any trace it says so instead of showing the model's true value.",
+            "The resonance model moved out of `MetrologyLabV3.tsx` into `src/simulation/model.ts`.",
+            "Lab Overview: flat map only; every box has an animated illustration drawn from live state; signal packets travel along active lines.",
+            "Animated alerts (Running, Stuck, Error, Needs attention) on the sidebar, status strip, page banners and lab map.",
+            "Live date and time in the header, journal and instrument screens; operator profile (name, nickname, initials) stamped on journal entries, alarms, notebook notes and exports and shared with Dr. Wire.",
+            "Live Operation window: always-visible animation and plain-English explanation of every action.",
+            "3D Chamber & Stage: Engineering model is the default; Camera preset and Viewing mode now work in both 3D views and moved above the viewer; Realistic lab gains an Inside chamber view with live equipment highlights.",
+            "LDV Scanner: pressed-state Acquire 3D Scan with progress, results panel, six scenarios, exports, reference compare and an instrument explainer.",
+            "Oscilloscope: power-on self-test, live signals tied to lab state, trigger, FFT, cursors, measurements, autoset, screenshots and eight guided scenarios.",
+            "Startup wizard: oscilloscope step and a power-LED checklist."
+          ]
+        }
+      ]
+    },
     {
       "version": "2.0.0",
       "date": "2026-10-24",
@@ -134,94 +178,69 @@
           ]
         }
       ]
-    },
-    {
-      "version": "1.2.0",
-      "date": "2026-10-17",
-      "groups": [
-        {
-          "title": "Added",
-          "items": [
-            "Dr. Wire's workstation has two large LCD monitors (browser and email on the left, the SPHERE acquisition screen on the right), a \"Screens\" camera, and a text mirror of his screen beside the 3D view.",
-            "Natural small talk with exact answers: the time, the date, when his shift ends, how his day is going.",
-            "When he does not know something he goes to his computer, types the search with keyboard sounds, shows the results on screen and reads the answer, naming the source (needs `ANTHROPIC_API_KEY`; says so plainly when search is not available).",
-            "Lunch: he builds a DoorDash cart (McDonald's or another place) and hands you a button to check out.",
-            "Parts: he writes a purchase requisition, asks you to approve it, submits it and calls back with the estimated arrival date.",
-            "Email: an address for his computer.",
-            "Typing and new-mail sound effects.",
-            "New endpoints `api/lookup`, `api/email`, `api/email-inbound`."
-          ]
-        },
-        {
-          "title": "Changed",
-          "items": [
-            "Offline question matching no longer treats a single shared word as an answer, so unrelated questions are looked up instead of answered wrongly."
-          ]
-        }
-      ]
     }
   ],
   "commits": [
     {
-      "sha": "a3dae93",
-      "date": "2026-11-04",
-      "msg": "feat: flat illustrated lab overview, live operation window, alerts, operator profile, LDV and scope upgrades (#38)"
+      "sha": "f4b175e",
+      "date": "2026-11-08",
+      "msg": "Apply display units to the header and chamber panels; test the mail double-send guard (#56)"
     },
     {
-      "sha": "e5b099f",
-      "date": "2026-11-04",
-      "msg": "Default chamber to engineering view (#37)"
+      "sha": "26c728d",
+      "date": "2026-11-08",
+      "msg": "Bug fixes, plus Insights, display settings and scan templates (#55)"
     },
     {
-      "sha": "5aacd1b",
-      "date": "2026-11-01",
-      "msg": "Bump @anthropic-ai/sdk from 0.135.0 to 1.3.0"
+      "sha": "2af0951",
+      "date": "2026-11-08",
+      "msg": "feat: UI polish - chart image export, FWHM band, sparklines, toasts, shortcuts, compact layout, spatial legend readout (#54)"
     },
     {
-      "sha": "941d14c",
-      "date": "2026-11-01",
-      "msg": "Bump jsdom from 26.1.0 to 30.1.3 in /tests/mounted"
+      "sha": "ebc7a20",
+      "date": "2026-11-08",
+      "msg": "feat: 3D measurement markers, crash fix, page error boundary, one-command Cloudflare deploy (#53)"
     },
     {
-      "sha": "9ee8207",
-      "date": "2026-11-01",
-      "msg": "Bump actions/checkout from 4.4.0 to 7.0.1"
+      "sha": "aebec06",
+      "date": "2026-11-08",
+      "msg": "fix: alert banner squeezed to a sliver on scrolling pages (#52)"
     },
     {
-      "sha": "02be9c2",
-      "date": "2026-11-01",
-      "msg": "Bump actions/upload-artifact from 4.6.2 to 7.0.2"
+      "sha": "8971233",
+      "date": "2026-11-08",
+      "msg": "perf: fix slow pages and trim paint-heavy animations (#51)"
     },
     {
-      "sha": "41b8b54",
-      "date": "2026-11-01",
-      "msg": "Bump actions/setup-node from 4.4.0 to 7.1.0"
+      "sha": "e35785e",
+      "date": "2026-11-08",
+      "msg": "feat: run suggested points as a validated multi-position plan (#50)"
     },
     {
-      "sha": "092bd2f",
-      "date": "2026-11-01",
-      "msg": "chore: repo audit cleanup"
+      "sha": "a64f160",
+      "date": "2026-11-08",
+      "msg": "chore(release): 2.1.0 (#49)"
     },
     {
-      "sha": "5d89e27",
-      "date": "2026-10-24",
-      "msg": "summary"
+      "sha": "80bc139",
+      "date": "2026-11-08",
+      "msg": "feat: guided Learning Paths with graded lessons and classroom report (#48)"
     },
     {
-      "sha": "d0ac434",
-      "date": "2026-10-24",
-      "msg": "test(seo): index JSON-LD graph nodes by every @type and assert new types"
+      "sha": "65ebdb6",
+      "date": "2026-11-08",
+      "msg": "feat: live timeline with scrub-back and event markers (#47)"
     },
     {
-      "sha": "59f559d",
-      "date": "2026-10-24",
-      "msg": "feat(seo): add SoftwareApplication and EducationalOrganization JSON-LD types"
+      "sha": "f51e6db",
+      "date": "2026-11-08",
+      "msg": "feat: Dr. Wire run review (#46)"
     },
     {
-      "sha": "682c5ff",
-      "date": "2026-10-24",
-      "msg": "perf: defer 3D lab and audio until after dashboard first paint"
+      "sha": "8e70904",
+      "date": "2026-11-08",
+      "msg": "feat: accessibility and mobile fixes from an axe audit (#45)"
     }
   ],
-  "generated": "2026-11-05"
+  "generated": "2026-11-08"
 }
