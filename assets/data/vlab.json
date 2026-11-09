@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
-  "pushed_at": "2026-11-08",
-  "commit_count": "108",
+  "pushed_at": "2026-11-09",
+  "commit_count": "110",
   "releases": [
     {
       "version": "2.1.0",
@@ -182,6 +182,16 @@
   ],
   "commits": [
     {
+      "sha": "8ff4c04",
+      "date": "2026-11-09",
+      "msg": "chore(deps): bump the minor-and-patch group with 8 updates (#58)"
+    },
+    {
+      "sha": "bc3b247",
+      "date": "2026-11-09",
+      "msg": "Palette-aware alert colours, units in the Overview, lazy-load new pages (#57)"
+    },
+    {
       "sha": "f4b175e",
       "date": "2026-11-08",
       "msg": "Apply display units to the header and chamber panels; test the mail double-send guard (#56)"
@@ -230,17 +240,7 @@
       "sha": "65ebdb6",
       "date": "2026-11-08",
       "msg": "feat: live timeline with scrub-back and event markers (#47)"
-    },
-    {
-      "sha": "f51e6db",
-      "date": "2026-11-08",
-      "msg": "feat: Dr. Wire run review (#46)"
-    },
-    {
-      "sha": "8e70904",
-      "date": "2026-11-08",
-      "msg": "feat: accessibility and mobile fixes from an axe audit (#45)"
     }
   ],
-  "generated": "2026-11-08"
+  "generated": "2026-11-09"
 }
