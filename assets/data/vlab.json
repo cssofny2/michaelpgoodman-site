@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "pushed_at": "2026-11-09",
-  "commit_count": "110",
+  "commit_count": "111",
   "releases": [
     {
       "version": "2.1.0",
@@ -182,6 +182,11 @@
   ],
   "commits": [
     {
+      "sha": "721f1ae",
+      "date": "2026-11-09",
+      "msg": "feat: add one-click Copilot lab macro (#59)"
+    },
+    {
       "sha": "8ff4c04",
       "date": "2026-11-09",
       "msg": "chore(deps): bump the minor-and-patch group with 8 updates (#58)"
@@ -235,12 +240,7 @@
       "sha": "80bc139",
       "date": "2026-11-08",
       "msg": "feat: guided Learning Paths with graded lessons and classroom report (#48)"
-    },
-    {
-      "sha": "65ebdb6",
-      "date": "2026-11-08",
-      "msg": "feat: live timeline with scrub-back and event markers (#47)"
     }
   ],
-  "generated": "2026-11-09"
+  "generated": "2026-11-10"
 }
