@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
-  "pushed_at": "2026-11-09",
-  "commit_count": "111",
+  "pushed_at": "2026-11-10",
+  "commit_count": "122",
   "releases": [
     {
       "version": "2.1.0",
@@ -182,9 +182,44 @@
   ],
   "commits": [
     {
+      "sha": "cb24d4d",
+      "date": "2026-11-10",
+      "msg": "Preserve sphere test research"
+    },
+    {
+      "sha": "ddb2f15",
+      "date": "2026-11-10",
+      "msg": "Add synthetic A/B resonance training"
+    },
+    {
+      "sha": "2251eb0",
+      "date": "2026-11-10",
+      "msg": "docs: note simulator upgrade in changelog"
+    },
+    {
+      "sha": "7998349",
+      "date": "2026-11-10",
+      "msg": "feat: add simulator tiers and engineering twin upgrades"
+    },
+    {
+      "sha": "7d97cce",
+      "date": "2026-11-10",
+      "msg": "Add provisional LOC-1 protocol workspace (#60)"
+    },
+    {
+      "sha": "3205bd8",
+      "date": "2026-11-10",
+      "msg": "feat: add provisional LOC-1 protocol workspace"
+    },
+    {
       "sha": "721f1ae",
       "date": "2026-11-09",
       "msg": "feat: add one-click Copilot lab macro (#59)"
+    },
+    {
+      "sha": "4872a8d",
+      "date": "2026-11-09",
+      "msg": "feat: add one-click Copilot lab macro"
     },
     {
       "sha": "8ff4c04",
@@ -205,42 +240,7 @@
       "sha": "26c728d",
       "date": "2026-11-08",
       "msg": "Bug fixes, plus Insights, display settings and scan templates (#55)"
-    },
-    {
-      "sha": "2af0951",
-      "date": "2026-11-08",
-      "msg": "feat: UI polish - chart image export, FWHM band, sparklines, toasts, shortcuts, compact layout, spatial legend readout (#54)"
-    },
-    {
-      "sha": "ebc7a20",
-      "date": "2026-11-08",
-      "msg": "feat: 3D measurement markers, crash fix, page error boundary, one-command Cloudflare deploy (#53)"
-    },
-    {
-      "sha": "aebec06",
-      "date": "2026-11-08",
-      "msg": "fix: alert banner squeezed to a sliver on scrolling pages (#52)"
-    },
-    {
-      "sha": "8971233",
-      "date": "2026-11-08",
-      "msg": "perf: fix slow pages and trim paint-heavy animations (#51)"
-    },
-    {
-      "sha": "e35785e",
-      "date": "2026-11-08",
-      "msg": "feat: run suggested points as a validated multi-position plan (#50)"
-    },
-    {
-      "sha": "a64f160",
-      "date": "2026-11-08",
-      "msg": "chore(release): 2.1.0 (#49)"
-    },
-    {
-      "sha": "80bc139",
-      "date": "2026-11-08",
-      "msg": "feat: guided Learning Paths with graded lessons and classroom report (#48)"
     }
   ],
-  "generated": "2026-11-10"
+  "generated": "2026-11-11"
 }
