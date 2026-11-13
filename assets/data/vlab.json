@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "pushed_at": "2026-11-10",
-  "commit_count": "122",
+  "commit_count": "",
   "releases": [
     {
       "version": "2.1.0",
@@ -242,5 +242,5 @@
       "msg": "Bug fixes, plus Insights, display settings and scan templates (#55)"
     }
   ],
-  "generated": "2026-11-11"
+  "generated": "2026-11-13"
 }
