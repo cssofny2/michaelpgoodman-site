@@ -1,6 +1,6 @@
 {
   "version": "2.1.0",
-  "pushed_at": "2026-11-15",
+  "pushed_at": "2026-11-22",
   "commit_count": "122",
   "releases": [
     {
@@ -242,5 +242,5 @@
       "msg": "Bug fixes, plus Insights, display settings and scan templates (#55)"
     }
   ],
-  "generated": "2026-11-15"
+  "generated": "2026-11-22"
 }
