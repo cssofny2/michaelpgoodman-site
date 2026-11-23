@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
   "pushed_at": "2026-11-22",
-  "commit_count": "122",
+  "commit_count": "124",
   "releases": [
     {
       "version": "2.1.0",
@@ -182,6 +182,11 @@
   ],
   "commits": [
     {
+      "sha": "bde8fe9",
+      "date": "2026-11-22",
+      "msg": "chore(deps): bump the minor-and-patch group across 1 directory with 8 updates"
+    },
+    {
       "sha": "cb24d4d",
       "date": "2026-11-10",
       "msg": "Preserve sphere test research"
@@ -235,12 +240,7 @@
       "sha": "f4b175e",
       "date": "2026-11-08",
       "msg": "Apply display units to the header and chamber panels; test the mail double-send guard (#56)"
-    },
-    {
-      "sha": "26c728d",
-      "date": "2026-11-08",
-      "msg": "Bug fixes, plus Insights, display settings and scan templates (#55)"
     }
   ],
-  "generated": "2026-11-22"
+  "generated": "2026-11-23"
 }
