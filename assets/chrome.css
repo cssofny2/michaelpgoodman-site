@@ -22,6 +22,8 @@
 .sx-footer .sx-foot-map a:hover,.sx-footer .sx-foot-legal a:hover{color:var(--sx-accent)}
 .sx-foot-legal{border-top:1px solid var(--sx-line);padding:20px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:12px;color:var(--sx-muted)}
 .sx-footer .sx-foot-legal a{color:var(--sx-muted)}
+.sx-footer .sx-foot-legal a.sx-version{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;padding:2px 8px;border:1px solid var(--sx-line);border-radius:999px;color:var(--sx-accent);transition:border-color .15s,color .15s}
+.sx-footer .sx-foot-legal a.sx-version:hover{border-color:var(--sx-accent);color:#fcd34d}
 @media(max-width:1000px){.sx-foot-map{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sx-bar{padding:12px 16px;flex-wrap:wrap}.sx-brand img{height:34px}.sx-nav{width:100%;justify-content:flex-start;gap:6px 16px}.sx-foot-inner{padding:36px 16px 0}.sx-foot-map{grid-template-columns:1fr;gap:24px}}
 @media print{.sx-header{position:static}}

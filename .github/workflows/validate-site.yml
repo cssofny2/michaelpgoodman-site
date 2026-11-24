@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - "**/index.html"
+      - "assets/data/changelog.json"
       - "assets/og/**"
       - "scripts/**"
       - "sitemap.xml"
@@ -38,6 +39,7 @@ jobs:
 
       - name: Verify generated pages and Open Graph cards
         run: |
+          python scripts/build_changelog.py --check
           python scripts/build_projects.py --check
           python scripts/build_biography.py --check
           python scripts/build_early_lessons.py --check

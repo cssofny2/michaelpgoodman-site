@@ -1,0 +1,176 @@
+{
+  "version": "1.6.0",
+  "updated": "2026-11-24",
+  "repo": "https://github.com/cssofny2/michaelpgoodman-site",
+  "visible_releases": 4,
+  "releases": [
+    {
+      "version": "1.6.0",
+      "date": "2026-11-24",
+      "title": "Site version tracking and chronological changelog",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Added this Site Version & Changelog section on the homepage with a semantic site version indicator in the global footer across all pages."
+        },
+        {
+          "type": "Added",
+          "text": "Backed the release log with a single-source manifest (assets/data/changelog.json) and automated generator verification (scripts/build_changelog.py --check)."
+        },
+        {
+          "type": "Changed",
+          "text": "Refreshed the SPHERE Virtual Lab static snapshot to v2.1.0 from GitHub.",
+          "link": {
+            "href": "/projects/sphere-virtual-lab/",
+            "label": "SPHERE Virtual Lab"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "date": "2026-11-23",
+      "title": "FTC Safeguards Rule citation fix",
+      "changes": [
+        {
+          "type": "Fixed",
+          "text": "Corrected the FTC Safeguards Rule external URL slug across body citations and JSON-LD structured data in the Shadow AI policy and Cloud AI data-risk articles.",
+          "link": {
+            "href": "/blog/shadow-ai-small-business-policy/",
+            "label": "Shadow AI policy guide"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-11-04",
+      "title": "Shadow AI guide, AI Masterclass launch, and static-site checks",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published the Shadow AI and small-business AI acceptable-use policy guide with structured JSON-LD, inline architecture diagram, detection script, and Open Graph card.",
+          "link": {
+            "href": "/blog/shadow-ai-small-business-policy/",
+            "label": "Read the Shadow AI guide"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Launched the AI Masterclass page with CSP-compliant compiled Tailwind CSS, CourseInstance structured data, post-event lifecycle handling, and a 301 redirect from /ai-masterclasss/.",
+          "link": {
+            "href": "/ai-masterclass/",
+            "label": "AI Masterclass"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Added automated static-site validation (scripts/check_site.py) for canonicals, internal links, fragments, duplicate IDs, JSON-LD, sitemap coverage, and XML feeds."
+        },
+        {
+          "type": "Fixed",
+          "text": "Resolved generated page drift, deterministic Open Graph card generation, duplicated About sections, and shortened five page titles over 65 characters."
+        }
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-11-01",
+      "title": "Three Sovereign AI and SMB advisory articles",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published Why Cloud AI Is a Data Risk for Local SMBs, Lead Reactivation for Local Service Businesses, and AI Margin Leak Detection for SMBs.",
+          "link": {
+            "href": "/blog/",
+            "label": "Browse all blog articles"
+          }
+        },
+        {
+          "type": "Fixed",
+          "text": "Synchronized blog post footers across the site, cleaned up Services page copy, and aligned About page experience metrics."
+        }
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-10-31",
+      "title": "Ground-truth copy alignment and security dependency update",
+      "changes": [
+        {
+          "type": "Changed",
+          "text": "Aligned site-wide schema and copy with verified career ground truth, added About FAQ structured data, and fixed image acquireLicensePage metadata."
+        },
+        {
+          "type": "Fixed",
+          "text": "Upgraded Pillow from 12.3.0 to 13.0.0 in the Open Graph image generator pipeline to remediate published security advisories."
+        }
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-10-24",
+      "title": "Technical SEO, Managed Services schema, and ORCID verification",
+      "changes": [
+        {
+          "type": "Changed",
+          "text": "Completed a technical SEO and entity-disambiguation pass: fixed homepage Rich Results structured data, synced og:title with page titles, and trimmed over-length meta descriptions."
+        },
+        {
+          "type": "Added",
+          "text": "Added Managed IT Services advisory positioning, TechArticle structured data, sitemap lastmod dates, and verified ORCID profile links.",
+          "link": {
+            "href": "/services/",
+            "label": "Explore Services"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-10-21",
+      "title": "Local AI vs. Cloud GPUs cost comparison guide",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published Local AI vs. Cloud GPUs vs. Subscriptions, comparing privacy, latency, and total cost of ownership for small and mid-sized organizations.",
+          "link": {
+            "href": "/blog/local-ai-cloud-gpu-subscriptions-guide/",
+            "label": "Read the comparison guide"
+          }
+        },
+        {
+          "type": "Changed",
+          "text": "Added acquireLicensePage metadata across structured image schemas."
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-10-20",
+      "title": "Canonical Biography, Early Lessons, RSS feed, and sitemap cleanup",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Launched the canonical Biography page (with 301 redirect from /michael-p-goodman/) and the Early Entrepreneurial Lessons story.",
+          "link": {
+            "href": "/biography/",
+            "label": "Read the Biography"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Expanded the About page with a full dated career timeline, employers, certifications, and FAQPage schema.",
+          "link": {
+            "href": "/about/",
+            "label": "About Michael P. Goodman"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Added the blog RSS feed (/blog/feed.xml), web app manifest, and RSS autodiscovery links across all pages, and pruned sitemap.xml to canonical indexable URLs."
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,8 @@ assets/masterclass.css              Compiled Tailwind CSS for the AI masterclass
 assets/chrome.css                   Shared header and footer styles (all pages)
 assets/vlab-core.js  vlab.js        SPHERE Virtual Lab feed: shared renderer + live GitHub loader
 assets/data/vlab.json               Saved copy of the Virtual Lab feed (refreshed by the workflow below)
+assets/data/changelog.json          Single source of truth for the site version number and chronological changelog
+scripts/build_changelog.py          Renders the homepage changelog section and syncs footer version badges (`--check` in CI)
 scripts/build_projects.py             Builds project pages; use `--check` to verify generated output
 scripts/check_site.py                 Dependency-free checks for HTML, internal links, metadata and XML
 scripts/build_masterclass_css.sh      Rebuilds the committed masterclass CSS with Tailwind CSS v3.4.17
