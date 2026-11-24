@@ -1,7 +1,7 @@
 {
   "version": "2.1.0",
-  "pushed_at": "2026-11-23",
-  "commit_count": "128",
+  "pushed_at": "2026-11-24",
+  "commit_count": "129",
   "releases": [
     {
       "version": "2.1.0",
@@ -182,6 +182,11 @@
   ],
   "commits": [
     {
+      "sha": "845da7c",
+      "date": "2026-11-24",
+      "msg": "fix: update simulator live links and add workspace redirects in vercel.json"
+    },
+    {
       "sha": "8b0de03",
       "date": "2026-11-23",
       "msg": "fix(security): remediate code scanning alerts #6-#12 and sanitizer regressions (#66)"
@@ -235,12 +240,7 @@
       "sha": "721f1ae",
       "date": "2026-11-09",
       "msg": "feat: add one-click Copilot lab macro (#59)"
-    },
-    {
-      "sha": "4872a8d",
-      "date": "2026-11-09",
-      "msg": "feat: add one-click Copilot lab macro"
     }
   ],
-  "generated": "2026-11-23"
+  "generated": "2026-11-24"
 }
