@@ -1,8 +1,38 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "pushed_at": "2026-11-24",
-  "commit_count": "129",
+  "commit_count": "130",
   "releases": [
+    {
+      "version": "2.2.0",
+      "date": "2026-11-24",
+      "groups": [
+        {
+          "title": "Notes",
+          "items": [
+            "**2026-11-24** — Added a dedicated **Version & Changes** section (`#/changelog`) and an Operator Dashboard summary card that display the site version number, build metadata, and a chronological list of site updates (sortable newest-first or oldest-first, filterable by release or keyword, and accessible from the sidebar, top-left version badge, Workspace tools, footer, and `g` then `u` shortcut).",
+            "**2026-11-24** — Updated simulator live links and added clean workspace redirects in `vercel.json` so direct paths such as `/vna`, `/protocol`, `/settings`, and `/changelog` resolve to their hash workspace routes.",
+            "**2026-11-23** — Security and sanitization hardening: require access token authentication for technician email operations; eliminate spoofable client session identifiers from rate-limit keys; add pre-request spend reservation to prevent concurrent spend-cap bypass; prevent duplicate email sends through reply claiming; neutralize formula injection in LOC-1 CSV exports; and implement robust HTML tag stripping that handles nested tags safely while preserving clean search text.",
+            "**2026-11-22** — Maintenance dependency update: bumped minor and patch versions across 8 workspace packages.",
+            "**2026-11-10** — Added an isolated A/B resonance training module to the LOC-1 workspace: deterministic synthetic null, thermal-artifact and hypothetical-injection scenarios, draft center coordinates, quality flags, displayed observations and a synthetic JSON export.",
+            "**2026-11-10** — Added a five-tier simulator launcher and saved difficulty preference, high-contrast dropdown styling, reduced decorative motion and a denser glass-style workspace.",
+            "**2026-11-10** — Added the provisional **LOC-1 Protocol** workspace (`#/protocol`) documenting the static 0.400 m A/B positioning rail, protocol JSON export, and manifest generation.",
+            "**2026-11-09** — Added a one-click **Copilot lab macro** that validates safety interlocks, prepares instruments, runs an LDV modal scan and five-position acquisition, retains prior records, and logs completed results to the Lab Notebook.",
+            "**2026-11-09** — The colour-vision-safe palette now also recolours the alert glyphs and the live operation window (Okabe-Ito blue, orange, vermillion and yellow), the Lab Overview follows the chosen display units, and the Insights and Display & Units pages load on demand.",
+            "**2026-11-07** — Display units now also apply to the header status bar, the chamber and calibration panels and the 3D chamber labels (the simulator's own messages and saved notes stay in Torr and °C).",
+            "**2026-11-07** — Ten additions. **Insights** page (Research): (1) Allan deviation with a noise-type reading, (2) drift trend and verdict, (3) robust outlier screen of repeats, (4) per-position uncertainty budget with pooled repeatability and a drift term, (5) conformity to a target ± tolerance using the whole expanded interval (pass, fail or indeterminate), (6) journal search and filtered CSV export (formula-safe), (7) a printable, fully escaped HTML lab report. **Display & Units** page: (8) pressure (Torr, Pa, mbar) and temperature (°C, K, °F) display units, applied to the Live Timeline and Insights; (9) high contrast, text size, reduced motion and a colour-vision-safe palette.",
+            "**2026-11-07** — UI and visualization upgrades: **Save image** on the VNA trace, Live Timeline and Run comparison charts (exports a PNG); the S11 plot shades the resonance linewidth (FWHM, Q); tiny trend sparklines for resonance, temperature and pressure on the Operator Console; thin-space digit grouping for large numbers (230 500.123); friendly empty states; toasts for copy link, exports, restores and run complete/stopped; keyboard shortcuts (`?` lists them, `g` then a letter jumps to a page); a Compact layout option under Workspace tools; the spatial colour scale now has tick values and a hover readout; the live operation window starts collapsed on short screens.",
+            "**2026-11-07** — 3D Engineering model: measured points are now drawn where the stage was when each was taken (green valid, amber suspect or failed; newest 200, 60 when zoomed out), with a legend and per-point tooltips.",
+            "**2026-11-07** — Fixed a crash that blanked the whole app: the Operator Console resonance tile threw when the latest record had no S11 depth or uncertainty (records from a CSV import or an older session).",
+            "**2026-11-07** — `npm run deploy:cloudflare` builds and deploys the Worker; the Cloudflare account is now set in `wrangler.jsonc`, so the deploy is non-interactive.",
+            "**2026-11-07** — Fixed the page alert banner (\"Needs attention\", \"Take me there\") being squeezed to a 22 px sliver with its text cut off: children of the scrolling page column no longer shrink.",
+            "**2026-11-07** — Performance: profiled every page and fixed the slow ones.",
+            "**2026-11-07** — Fewer distracting animations: alarm and attention flashes and shakes now run a few cycles and settle into a steady glow instead of flashing forever (they repainted a box-shadow every frame); the always-on LED brightness pulse and the drifting dashboard particles are removed.",
+            "**2026-11-07** — Spatial Field Explorer: \"Run these N points\" starts a validated run of the suggested next points with 1 to 5 repeats each, in seeded random order."
+          ]
+        }
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-11-07",
@@ -166,21 +196,14 @@
           ]
         }
       ]
-    },
-    {
-      "version": "1.2.1",
-      "date": "2026-10-17",
-      "groups": [
-        {
-          "title": "Fixed",
-          "items": [
-            "Microphone on Android tablets: the call no longer holds the microphone stream open (it blocked speech recognition), recognition restarts per phrase instead of running continuously, and a busy microphone now gives a clear message with typing still available."
-          ]
-        }
-      ]
     }
   ],
   "commits": [
+    {
+      "sha": "2598614",
+      "date": "2026-11-24",
+      "msg": "commit"
+    },
     {
       "sha": "845da7c",
       "date": "2026-11-24",
@@ -235,12 +258,7 @@
       "sha": "3205bd8",
       "date": "2026-11-10",
       "msg": "feat: add provisional LOC-1 protocol workspace"
-    },
-    {
-      "sha": "721f1ae",
-      "date": "2026-11-09",
-      "msg": "feat: add one-click Copilot lab macro (#59)"
     }
   ],
-  "generated": "2026-11-24"
+  "generated": "2026-11-25"
 }
