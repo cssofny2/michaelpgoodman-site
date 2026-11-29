@@ -1,6 +1,6 @@
 {
   "version": "2.2.0",
-  "pushed_at": "2026-11-24",
+  "pushed_at": "2026-11-29",
   "commit_count": "130",
   "releases": [
     {
@@ -260,5 +260,5 @@
       "msg": "feat: add provisional LOC-1 protocol workspace"
     }
   ],
-  "generated": "2026-11-25"
+  "generated": "2026-11-29"
 }
