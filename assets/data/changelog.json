@@ -1,25 +1,56 @@
 {
-  "version": "1.7.1",
+  "version": "1.8.0",
   "updated": "2026-11-30",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
     {
-      "version": "1.7.1",
+      "version": "1.8.0",
       "date": "2026-11-30",
-      "title": "Homepage PuraVR spotlight, Projects hub integration, site-wide navigation, and SEO",
+      "title": "Self-hosted PURAVR videos, PURA syndrome guide, and all-caps PURA naming",
       "changes": [
         {
           "type": "Added",
-          "text": "Added a dedicated PuraVR spotlight section near the top of the homepage (right below the hero and skill marquee) with dark/light theme support, experience previews, and rich structured data.",
+          "text": "Both PURAVR videos are now hosted on michaelpgoodman.com and embedded directly on the page. The overview video autoplays muted when you arrive at /pura/, with a one-tap sound button.",
           "link": {
-            "href": "/#puravr",
-            "label": "View PuraVR spotlight"
+            "href": "/pura/#pura-video",
+            "label": "Watch the PURAVR video"
           }
         },
         {
           "type": "Added",
-          "text": "Added PuraVR to the Projects & Portfolio hub, OpenBCI related links, global navbar, and site-wide footer navigation across all pages.",
+          "text": "Added a new guide at /pura/about/ explaining what PURA syndrome is: its genetic cause, common features, and trusted family resources.",
+          "link": {
+            "href": "/pura/about/",
+            "label": "What is PURA syndrome?"
+          }
+        },
+        {
+          "type": "Changed",
+          "text": "Standardized the naming to PURA and PURAVR across the whole site, and added 301 redirects from uppercase URLs such as /PURA/ and /PURAVR/.",
+          "link": {
+            "href": "/pura/",
+            "label": "Explore PURAVR"
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-11-30",
+      "title": "Homepage PURAVR spotlight, Projects hub integration, site-wide navigation, and SEO",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Added a dedicated PURAVR spotlight section near the top of the homepage (right below the hero and skill marquee) with dark/light theme support, experience previews, and rich structured data.",
+          "link": {
+            "href": "/#puravr",
+            "label": "View PURAVR spotlight"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Added PURAVR to the Projects & Portfolio hub, OpenBCI related links, global navbar, and site-wide footer navigation across all pages.",
           "link": {
             "href": "/projects/",
             "label": "Browse Projects & Portfolio"
@@ -27,10 +58,10 @@
         },
         {
           "type": "Changed",
-          "text": "Strengthened Google and Bing SEO for PuraVR and PURA syndrome across metadata, JSON-LD MedicalCondition/CreativeWork entities, sitemap, llms.txt, and 301 redirects from /puravr and /pura-vr.",
+          "text": "Strengthened Google and Bing SEO for PURAVR and PURA syndrome across metadata, JSON-LD MedicalCondition/CreativeWork entities, sitemap, llms.txt, and 301 redirects from /puravr and /pura-vr.",
           "link": {
             "href": "/pura/",
-            "label": "Explore PuraVR"
+            "label": "Explore PURAVR"
           }
         }
       ]
@@ -38,23 +69,23 @@
     {
       "version": "1.7.0",
       "date": "2026-11-30",
-      "title": "PuraVR fundraising and crowdfunding initiative page",
+      "title": "PURAVR fundraising and crowdfunding initiative page",
       "changes": [
         {
           "type": "Added",
-          "text": "Launched the /pura/ landing page introducing the PuraVR fundraising and crowdfunding effort combining VR, OpenBCI, and adaptive AI for people with PURA syndrome and severe disabilities.",
+          "text": "Launched the /pura/ landing page introducing the PURAVR fundraising and crowdfunding effort combining VR, OpenBCI, and adaptive AI for people with PURA syndrome and severe disabilities.",
           "link": {
             "href": "/pura/",
-            "label": "Explore PuraVR"
+            "label": "Explore PURAVR"
           }
         },
         {
           "type": "Added",
-          "text": "Featured the PuraVR overview video briefing, flagship VR experiences (roller coasters, great ocean reefs, clay sculpting), shared family presence, system architecture, and supporter signup form."
+          "text": "Featured the PURAVR overview video briefing, flagship VR experiences (roller coasters, great ocean reefs, clay sculpting), shared family presence, system architecture, and supporter signup form."
         },
         {
           "type": "Changed",
-          "text": "Added PuraVR to the homepage Selected Work showcase, Contact form topics, sitemap, Open Graph cards, and llms.txt."
+          "text": "Added PURAVR to the homepage Selected Work showcase, Contact form topics, sitemap, Open Graph cards, and llms.txt."
         }
       ]
     },

@@ -827,7 +827,7 @@ section[id] { scroll-margin-top: 76px; }
   .cl-tag { justify-self: start; }
 }
 
-/* ---------------- PuraVR Spotlight (Homepage) ---------------- */
+/* ---------------- PURAVR Spotlight (Homepage) ---------------- */
 .pura-spotlight {
   background:
     radial-gradient(ellipse 75% 60% at 85% 20%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 65%),

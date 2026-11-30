@@ -10,8 +10,8 @@
 - [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
 - [IT Infrastructure Automation](https://michaelpgoodman.com/services/it-infrastructure-automation/): PowerShell and Python automation with read-only-first, human-approved change control.
 - [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
-- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PuraVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green Property Quote Engine, OpenBCI EEG pipeline, and private AI migrations.
-- [PuraVR Initiative (PURA Syndrome VR, OpenBCI & AI)](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort by Michael P. Goodman combining Virtual Reality (VR), non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI so people with PURA syndrome and severe disabilities can ride roller coasters, explore ocean reefs, sculpt clay, and share virtual worlds with parents and loved ones.
+- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green Property Quote Engine, OpenBCI EEG pipeline, and private AI migrations.
+- [PURAVR Initiative (PURA Syndrome VR, OpenBCI & AI)](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort by Michael P. Goodman combining Virtual Reality (VR), non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI so people with PURA syndrome and severe disabilities can ride roller coasters, explore ocean reefs, sculpt clay, and share virtual worlds with parents and loved ones.
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles
