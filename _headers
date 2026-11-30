@@ -52,3 +52,6 @@
 
 /assets/masterclass.css
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/pura.css
+  Cache-Control: public, max-age=0, must-revalidate

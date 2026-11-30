@@ -10,6 +10,7 @@
 - [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
 - [IT Infrastructure Automation](https://michaelpgoodman.com/services/it-infrastructure-automation/): PowerShell and Python automation with read-only-first, human-approved change control.
 - [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
+- [PuraVR Initiative](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort combining VR, OpenBCI, and local-first AI so people with PURA syndrome and disabilities can experience roller coasters, ocean reefs, clay sculpting, and shared virtual worlds with parents and loved ones.
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles

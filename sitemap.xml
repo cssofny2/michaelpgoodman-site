@@ -165,4 +165,12 @@
     <loc>https://michaelpgoodman.com/ai-masterclass/</loc>
     <lastmod>2026-11-04</lastmod>
   </url>
+  <url>
+    <loc>https://michaelpgoodman.com/pura/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-video-poster.webp</image:loc></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-roller-coaster.webp</image:loc></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-ocean-reef.webp</image:loc></image:image>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-family-together.webp</image:loc></image:image>
+  </url>
 </urlset>
