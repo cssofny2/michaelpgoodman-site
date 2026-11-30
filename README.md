@@ -38,7 +38,7 @@ scripts/masterclass.input.css         Tailwind input directives for the mastercl
 scripts/tailwind.masterclass.config.cjs Tailwind content path and masterclass color tokens
 scripts/audit-requirements.txt        Dependencies for `audit_deployment.py`
 scripts/vlab-snapshot.mjs             Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
-.github/workflows/refresh-vlab.yml  Runs the snapshot every 6 hours and commits changes
+.github/workflows/refresh-vlab.yml  Runs the snapshot daily and commits changes
 .github/workflows/validate-site.yml  Checks generated pages and audit target validation on PRs
 .github/workflows/site-checks.yml    Checks static-site integrity on PRs and pushes to main
 .gitignore                            Ignores Python caches, node_modules and Wrangler state
@@ -58,7 +58,7 @@ The homepage and About page body content still follow the visitor's light/dark p
 [cssofny2/sphere-control-room-v2](https://github.com/cssofny2/sphere-control-room-v2) without any manual posting:
 
 1. In the browser, `assets/vlab.js` reads `CHANGELOG.md` and `package.json` from `raw.githubusercontent.com` and commits from the GitHub API, caches the result for 15 minutes in `sessionStorage`, and re-renders the page.
-2. The same renderer pre-renders a saved copy into the HTML (for search engines, no-JavaScript visitors and GitHub outages). `.github/workflows/refresh-vlab.yml` refreshes that copy every 6 hours and commits only when something changed, which triggers the normal Cloudflare Workers Static Assets deployment.
+2. The same renderer pre-renders a saved copy into the HTML (for search engines, no-JavaScript visitors and GitHub outages). `.github/workflows/refresh-vlab.yml` refreshes that copy daily and commits only when something changed, which triggers the normal Cloudflare Workers Static Assets deployment.
 
 To keep the feed useful, keep the app repository's `CHANGELOG.md` in the existing Keep-a-Changelog style (`## [x.y.z] - YYYY-MM-DD`, `### Added/Changed/Fixed`, `- bullets`). Manual refresh: `node scripts/vlab-snapshot.mjs`.
 

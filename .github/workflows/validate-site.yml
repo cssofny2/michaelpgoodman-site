@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "index.html"
       - "**/index.html"
       - "assets/data/changelog.json"
       - "assets/og/**"
@@ -15,9 +16,14 @@ on:
       - "audit_deployment.py"
       - ".github/workflows/validate-site.yml"
       - ".github/workflows/post-deploy-audit.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validate-site-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:

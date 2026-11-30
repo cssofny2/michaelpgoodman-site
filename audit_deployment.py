@@ -56,6 +56,10 @@ REDIRECT_TESTS: List[Tuple[str, str]] = [
     ("/projects/sphere-desci-ai-infrastructure", "/case-study/"),
     ("/projects/sphere-desci-ai-infrastructure/", "/case-study/"),
     ("/ai-masterclasss/", "/ai-masterclass/"),
+    ("/puravr", "/pura/"),
+    ("/puravr/", "/pura/"),
+    ("/pura-vr", "/pura/"),
+    ("/pura-vr/", "/pura/"),
 ]
 
 # The www -> apex redirect lives at the Cloudflare zone level, so it only
@@ -68,6 +72,8 @@ ABSOLUTE_REDIRECT_TESTS: List[Tuple[str, str]] = (
 
 TARGET_PAGES = [
     "/",
+    "/pura/",
+    "/projects/",
     "/about/",
     "/services/",
     "/blog/",
