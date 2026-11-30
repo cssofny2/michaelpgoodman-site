@@ -73,6 +73,7 @@ ABSOLUTE_REDIRECT_TESTS: List[Tuple[str, str]] = (
 TARGET_PAGES = [
     "/",
     "/pura/",
+    "/pura/about/",
     "/projects/",
     "/about/",
     "/services/",

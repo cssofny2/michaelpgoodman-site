@@ -19,8 +19,16 @@
 /ai-masterclasss    /ai-masterclass/  301
 /ai-masterclasss/   /ai-masterclass/  301
 
-# PuraVR URL aliases -> canonical /pura/ (301)
+# PURAVR URL aliases -> canonical /pura/ and /pura/about/ (301)
 /puravr             /pura/  301
 /puravr/            /pura/  301
+/PURAVR             /pura/  301
+/PURAVR/            /pura/  301
+/PURA               /pura/  301
+/PURA/              /pura/  301
 /pura-vr            /pura/  301
 /pura-vr/           /pura/  301
+/PURA/about         /pura/about/  301
+/PURA/about/        /pura/about/  301
+/pura/what-is-pura  /pura/about/  301
+/pura/what-is-pura/ /pura/about/  301

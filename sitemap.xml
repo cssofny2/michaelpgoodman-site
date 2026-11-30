@@ -177,4 +177,8 @@
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-ocean-reef.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-family-together.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://michaelpgoodman.com/pura/about/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
 </urlset>
