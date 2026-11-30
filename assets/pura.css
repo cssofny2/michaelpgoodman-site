@@ -255,7 +255,7 @@ body.pura-page {
   color: var(--p-amber);
 }
 
-/* Featured Video Stage (near top of landing page) */
+/* Featured Video Stage (near top of landing page & technical deep dive) */
 .p-video-stage {
   margin-top: 28px;
   background: var(--p-surface);
@@ -263,6 +263,10 @@ body.pura-page {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
+}
+
+.p-video-stage--inline {
+  margin-top: 36px;
 }
 
 .p-video-frame {
@@ -275,14 +279,17 @@ body.pura-page {
   text-decoration: none;
 }
 
-.p-video-frame img {
+.p-video-frame img,
+.p-video-frame > svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
-.p-video-frame:hover img {
+.p-video-frame:hover img,
+.p-video-frame:hover > svg {
   transform: scale(1.025);
   filter: brightness(1.05);
 }
