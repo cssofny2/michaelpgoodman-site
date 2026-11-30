@@ -18,3 +18,9 @@
 # Typo slug -> canonical AI masterclass page (301)
 /ai-masterclasss    /ai-masterclass/  301
 /ai-masterclasss/   /ai-masterclass/  301
+
+# PuraVR URL aliases -> canonical /pura/ (301)
+/puravr             /pura/  301
+/puravr/            /pura/  301
+/pura-vr            /pura/  301
+/pura-vr/           /pura/  301

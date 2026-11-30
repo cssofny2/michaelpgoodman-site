@@ -827,3 +827,176 @@ section[id] { scroll-margin-top: 76px; }
   .cl-tag { justify-self: start; }
 }
 
+/* ---------------- PuraVR Spotlight (Homepage) ---------------- */
+.pura-spotlight {
+  background:
+    radial-gradient(ellipse 75% 60% at 85% 20%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 65%),
+    var(--color-bg);
+}
+.pura-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(var(--space-8), 5vw, var(--space-12));
+  align-items: center;
+}
+.pura-copy h2 {
+  font-size: var(--text-2xl);
+  max-width: 18ch;
+  margin-bottom: var(--space-4);
+}
+.pura-lede {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  line-height: 1.68;
+  max-width: 58ch;
+}
+.pura-lede strong {
+  color: var(--color-text);
+  font-weight: 650;
+}
+.pura-highlights {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.pura-highlights li {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-primary);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+.pura-highlights strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.pura-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-6);
+}
+.pura-inline-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.pura-inline-link:hover {
+  color: var(--color-primary-hover);
+  border-bottom-color: currentColor;
+}
+.pura-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.pura-feature-card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pura-feature-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+.pura-feature-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d1017;
+}
+.pura-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.pura-feature-card:hover .pura-feature-media img {
+  transform: scale(1.025);
+}
+.pura-feature-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-divider);
+}
+.pura-feature-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: 1.25;
+}
+.pura-feature-caption span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+.pura-feature-arrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+.pura-thumb-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.pura-thumb {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pura-thumb:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+.pura-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.pura-thumb span {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+.pura-thumb:hover span {
+  color: var(--color-primary);
+}
+@media (max-width: 960px) {
+  .pura-grid {
+    grid-template-columns: 1fr;
+  }
+  .pura-copy h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .pura-thumb-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+

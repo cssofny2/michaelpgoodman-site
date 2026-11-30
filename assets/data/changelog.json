@@ -1,9 +1,40 @@
 {
-  "version": "1.7.0",
+  "version": "1.7.1",
   "updated": "2026-11-30",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.7.1",
+      "date": "2026-11-30",
+      "title": "Homepage PuraVR spotlight, Projects hub integration, site-wide navigation, and SEO",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Added a dedicated PuraVR spotlight section near the top of the homepage (right below the hero and skill marquee) with dark/light theme support, experience previews, and rich structured data.",
+          "link": {
+            "href": "/#puravr",
+            "label": "View PuraVR spotlight"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Added PuraVR to the Projects & Portfolio hub, OpenBCI related links, global navbar, and site-wide footer navigation across all pages.",
+          "link": {
+            "href": "/projects/",
+            "label": "Browse Projects & Portfolio"
+          }
+        },
+        {
+          "type": "Changed",
+          "text": "Strengthened Google and Bing SEO for PuraVR and PURA syndrome across metadata, JSON-LD MedicalCondition/CreativeWork entities, sitemap, llms.txt, and 301 redirects from /puravr and /pura-vr.",
+          "link": {
+            "href": "/pura/",
+            "label": "Explore PuraVR"
+          }
+        }
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-11-30",

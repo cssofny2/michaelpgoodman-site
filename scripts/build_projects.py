@@ -26,8 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://michaelpgoodman.com"
 PERSON_ID = f"{SITE}/#person"
-TODAY = "2026-10-19"
-STAMP = "2026-10-19T21:00:00-04:00"
+TODAY = "2026-11-30"
+STAMP = "2026-11-30T19:45:00-05:00"
 TAILWIND_V = "20261018d"
 CHROME_V = "20261019a"
 CHECK = "--check" in sys.argv
@@ -680,7 +680,7 @@ PROJECTS = [
             ("Infrastructure", ["Local workstation", "Local-only storage"]),
         ],
         related=[
-            ("AI migration", "Moving workloads onto private local infrastructure.", "/projects/ai-migration/"),
+            ("PuraVR Initiative", "VR, non-invasive OpenBCI, and local-first AI opening shared virtual worlds for people with PURA syndrome.", "/pura/"),
             ("Case study: private AI stack", "The local-first architecture behind my AI work.", "/case-study/"),
             ("All Michael P. Goodman projects", "The full portfolio.", "/projects/"),
         ],
@@ -793,6 +793,7 @@ PROJECTS = [
 # Hub
 # --------------------------------------------------------------------------- #
 HUB_ITEMS = [
+    ("PuraVR", "/pura/", "Crowdfunding", "Fundraising and crowdfunding initiative combining Virtual Reality, non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI for people with PURA syndrome and severe disabilities.", ["VR", "OpenBCI", "Adaptive AI", "PURA Syndrome"]),
     ("Project S.P.H.E.R.E.", "/projects/sphere/", "Open research", "Open, reproducible DeSci metrology research with documented protocols and budgets, plus a private local-AI reference architecture.", ["Ollama", "Qdrant", "LlamaIndex", "FastAPI"]),
     ("SPHERE Virtual Lab", "/projects/sphere-virtual-lab/", "Live simulator", "A free browser-based metrology laboratory with a 3D lab and a talking technician. Release notes update automatically from GitHub.", ["React", "TypeScript", "Three.js", "Vite"]),
     ("Fields Of Green", "/projects/fieldsofgreenrochester/", "Live business", "A Rochester property-services business and its custom Property Quote Engine, built on verified data and server-side pricing.", ["FastAPI", "SQLite", "Census geocoder", "JavaScript"]),
@@ -816,7 +817,7 @@ def hub_page() -> str:
         path="/projects/",
         title="Projects & Portfolio | Michael P. Goodman",
         og_title="Projects and Portfolio: Sovereign AI, Infrastructure and Automation",
-        meta="Projects by Michael P. Goodman, Rochester NY: private local AI, the SPHERE Virtual Lab, a property quote engine, Microsoft 365 and BCI pipelines.",
+        meta="Projects by Michael P. Goodman, Rochester NY: PuraVR for PURA syndrome, private local AI, SPHERE Virtual Lab, property quote engine, and OpenBCI pipelines.",
         crumbs=[("Home", "/"), ("Projects", None)],
         page_type="CollectionPage",
         faqs=[
@@ -861,7 +862,7 @@ def hub_page() -> str:
 
 <section class="mx-auto max-w-6xl px-6 pb-16" aria-labelledby="all-projects">
   <h2 id="all-projects" class="font-display text-3xl font-bold text-white">All Michael P. Goodman projects</h2>
-  <p class="mt-3 max-w-3xl text-lg text-slate-300">Open research, live software, a working business and the patterns I apply to client infrastructure.</p>
+  <p class="mt-3 max-w-3xl text-lg text-slate-300">PuraVR assistive virtual reality, open research, live software, a working business and the patterns I apply to client infrastructure.</p>
   <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{cards}</div>
 </section>
 
