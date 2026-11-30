@@ -971,6 +971,7 @@ section[id] { scroll-margin-top: 76px; }
 }
 .pura-thumb img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
