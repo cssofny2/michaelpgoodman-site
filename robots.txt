@@ -10,6 +10,7 @@ Disallow: /staging/
 Disallow: /private/
 Disallow: /_next/
 Disallow: /_cloudflare/
+Crawl-delay: 2
 
 # ==============================================================================
 # AI SEARCH & ANSWER ENGINE CRAWLERS (Explicitly Permitted)
@@ -50,8 +51,6 @@ User-agent: Diffbot
 Disallow: /
 
 # ==============================================================================
-# CRAWL RATE LIMITING & SITEMAP DECLARATION
+# SITEMAP DECLARATION
 # ==============================================================================
-Crawl-delay: 2
-
 Sitemap: https://michaelpgoodman.com/sitemap.xml
