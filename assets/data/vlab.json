@@ -1,7 +1,7 @@
 {
   "version": "2.2.0",
-  "pushed_at": "2026-11-29",
-  "commit_count": "130",
+  "pushed_at": "2026-12-01",
+  "commit_count": "133",
   "releases": [
     {
       "version": "2.2.0",
@@ -200,6 +200,21 @@
   ],
   "commits": [
     {
+      "sha": "90e4cff",
+      "date": "2026-11-30",
+      "msg": "yo"
+    },
+    {
+      "sha": "98c0175",
+      "date": "2026-11-30",
+      "msg": "chore(deps): bump the minor-and-patch group with 5 updates (#67)"
+    },
+    {
+      "sha": "3cb4bae",
+      "date": "2026-11-30",
+      "msg": "perf(build): split oversized entry and three.js bundles below 500 kB (#68)"
+    },
+    {
       "sha": "2598614",
       "date": "2026-11-24",
       "msg": "commit"
@@ -243,22 +258,7 @@
       "sha": "2251eb0",
       "date": "2026-11-10",
       "msg": "docs: note simulator upgrade in changelog"
-    },
-    {
-      "sha": "7998349",
-      "date": "2026-11-10",
-      "msg": "feat: add simulator tiers and engineering twin upgrades"
-    },
-    {
-      "sha": "7d97cce",
-      "date": "2026-11-10",
-      "msg": "Add provisional LOC-1 protocol workspace (#60)"
-    },
-    {
-      "sha": "3205bd8",
-      "date": "2026-11-10",
-      "msg": "feat: add provisional LOC-1 protocol workspace"
     }
   ],
-  "generated": "2026-11-29"
+  "generated": "2026-12-02"
 }
