@@ -1,7 +1,7 @@
 {
   "version": "2.2.0",
-  "pushed_at": "2026-12-01",
-  "commit_count": "133",
+  "pushed_at": "2026-12-04",
+  "commit_count": "136",
   "releases": [
     {
       "version": "2.2.0",
@@ -200,6 +200,21 @@
   ],
   "commits": [
     {
+      "sha": "053a0fd",
+      "date": "2026-12-04",
+      "msg": "re"
+    },
+    {
+      "sha": "cd11fcd",
+      "date": "2026-12-04",
+      "msg": "chore(deps): bump jsdom from 30.1.3 to 31.0.1 in /tests/mounted (#70)"
+    },
+    {
+      "sha": "2b11629",
+      "date": "2026-12-04",
+      "msg": "chore(deps): bump actions/setup-node from 4.4.0 to 7.1.0 (#69)"
+    },
+    {
       "sha": "90e4cff",
       "date": "2026-11-30",
       "msg": "yo"
@@ -243,22 +258,7 @@
       "sha": "bde8fe9",
       "date": "2026-11-22",
       "msg": "chore(deps): bump the minor-and-patch group across 1 directory with 8 updates"
-    },
-    {
-      "sha": "cb24d4d",
-      "date": "2026-11-10",
-      "msg": "Preserve sphere test research"
-    },
-    {
-      "sha": "ddb2f15",
-      "date": "2026-11-10",
-      "msg": "Add synthetic A/B resonance training"
-    },
-    {
-      "sha": "2251eb0",
-      "date": "2026-11-10",
-      "msg": "docs: note simulator upgrade in changelog"
     }
   ],
-  "generated": "2026-12-02"
+  "generated": "2026-12-04"
 }
