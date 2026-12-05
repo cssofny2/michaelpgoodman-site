@@ -6,12 +6,22 @@
     <atom:link href="https://michaelpgoodman.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical writing on private AI architecture, local LLMs, RAG, and IT infrastructure by Michael P. Goodman, Rochester, NY.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 04 Nov 2026 17:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 21:30:00 GMT</lastBuildDate>
     <image>
       <url>https://michaelpgoodman.com/assets/img/apple-touch-icon.png</url>
       <title>Michael P. Goodman: AI Strategy and Infrastructure</title>
       <link>https://michaelpgoodman.com/blog/</link>
     </image>
+    <item>
+      <title>How to Compare AI Agents and Build Your Own Stack: Cloud, Hybrid, and Local Hardware in 2026</title>
+      <link>https://michaelpgoodman.com/blog/ai-agent-comparison-and-custom-agent-builder/</link>
+      <guid isPermaLink="true">https://michaelpgoodman.com/blog/ai-agent-comparison-and-custom-agent-builder/</guid>
+      <pubDate>Fri, 04 Dec 2026 21:30:00 GMT</pubDate>
+      <dc:creator>Michael P. Goodman</dc:creator>
+      <category>Private AI infrastructure</category>
+      <description>A walkthrough of AgentAtlas—comparing 19 AI agents across cloud, hybrid, and 100% local hardware, calculating Cloud vs. Local TCO break-even, and building a custom agent stack.</description>
+      <enclosure url="https://michaelpgoodman.com/assets/og/og-blog-ai-agent-comparison-and-custom-agent-builder.webp" type="image/webp" length="31922"/>
+    </item>
     <item>
       <title>Shadow AI in Small Business: How to Find It, Fix It, and Write an AI Acceptable Use Policy</title>
       <link>https://michaelpgoodman.com/blog/shadow-ai-small-business-policy/</link>

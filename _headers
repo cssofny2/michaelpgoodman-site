@@ -60,5 +60,8 @@
 /assets/pura.css
   Cache-Control: public, max-age=0, must-revalidate
 
+/assets/agent-atlas.css
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/video/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800

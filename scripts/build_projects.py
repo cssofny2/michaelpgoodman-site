@@ -794,6 +794,7 @@ PROJECTS = [
 # --------------------------------------------------------------------------- #
 HUB_ITEMS = [
     ("PURAVR", "/pura/", "Crowdfunding", "Fundraising and crowdfunding initiative combining Virtual Reality, non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI for people with PURA syndrome and severe disabilities.", ["VR", "OpenBCI", "Adaptive AI", "PURA Syndrome"]),
+    ("AgentAtlas", "/agent-atlas/", "Interactive tool", "Free browser-based AI agent comparison matrix indexing 19 cloud, hybrid, and 100% local agents, with a Cloud vs. Local hardware TCO calculator and custom agent stack builder.", ["AI Agents", "Local LLMs", "TCO Calculator", "Docker"]),
     ("Project S.P.H.E.R.E.", "/projects/sphere/", "Open research", "Open, reproducible DeSci metrology research with documented protocols and budgets, plus a private local-AI reference architecture.", ["Ollama", "Qdrant", "LlamaIndex", "FastAPI"]),
     ("SPHERE Virtual Lab", "/projects/sphere-virtual-lab/", "Live simulator", "A free browser-based metrology laboratory with a 3D lab and a talking technician. Release notes update automatically from GitHub.", ["React", "TypeScript", "Three.js", "Vite"]),
     ("Fields Of Green", "/projects/fieldsofgreenrochester/", "Live business", "A Rochester property-services business and its custom Property Quote Engine, built on verified data and server-side pricing.", ["FastAPI", "SQLite", "Census geocoder", "JavaScript"]),

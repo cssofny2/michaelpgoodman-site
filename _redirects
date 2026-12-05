@@ -32,3 +32,15 @@
 /PURA/about/        /pura/about/  301
 /pura/what-is-pura  /pura/about/  301
 /pura/what-is-pura/ /pura/about/  301
+
+# AgentAtlas URL aliases -> canonical /agent-atlas/ (301)
+/agentatlas             /agent-atlas/  301
+/agentatlas/            /agent-atlas/  301
+/AgentAtlas             /agent-atlas/  301
+/AgentAtlas/            /agent-atlas/  301
+/ai-agents              /agent-atlas/  301
+/ai-agents/             /agent-atlas/  301
+/ai-agent-comparison    /agent-atlas/  301
+/ai-agent-comparison/   /agent-atlas/  301
+/agent-builder          /agent-atlas/  301
+/agent-builder/         /agent-atlas/  301

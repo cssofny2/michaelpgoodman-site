@@ -1,0 +1,2842 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentAtlas: AI Agent Comparison &amp; Custom Agent Builder | Michael P. Goodman</title>
+  <meta name="description" content="Compare 19 leading AI agents side by side across pricing, capabilities, and cloud vs. local hosting. Model Cloud vs. Local GPU TCO and build your own custom AI agent stack.">
+  <meta name="keywords" content="AgentAtlas, AI agent comparison, custom AI agent builder, local AI agents, self-hosted AI agents, cloud vs local AI TCO, Claude Code, OpenAI Codex, Gemini CLI, OpenClaw, OpenHands, n8n, Dify, CrewAI, LangGraph, Michael P. Goodman">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/agent-atlas/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="AgentAtlas: AI Agent Comparison &amp; Custom Agent Builder">
+  <meta property="og:description" content="Compare 19 leading AI agents across cloud, hybrid, and 100% local self-hosted hardware, calculate Cloud vs. Local TCO, and generate a custom agent setup blueprint.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/agent-atlas/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-agent-atlas.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AgentAtlas: AI Agent Comparison &amp; Custom Agent Builder — Michael P. Goodman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AgentAtlas: AI Agent Comparison &amp; Custom Agent Builder">
+  <meta name="twitter:description" content="Interactive 2026 matrix of 19 AI agents, Cloud vs. Local hardware TCO calculator, and custom AI agent blueprint builder.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-agent-atlas.webp">
+  <meta name="twitter:image:alt" content="AgentAtlas: AI Agent Comparison &amp; Custom Agent Builder — Michael P. Goodman">
+  <meta name="theme-color" content="#0b0d11">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="/assets/agent-atlas.css?v=20261204a">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
+      "url": "https://michaelpgoodman.com/",
+      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://spheredesci.org/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/agent-atlas/#webpage",
+      "url": "https://michaelpgoodman.com/agent-atlas/",
+      "name": "AgentAtlas: AI Agent Comparison & Custom Agent Builder",
+      "description": "Compare 19 leading AI agents side by side across pricing, capabilities, and cloud vs. local hosting. Model Cloud vs. Local GPU TCO and build your own custom AI agent stack.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "datePublished": "2026-12-04T16:30:00-05:00",
+      "dateModified": "2026-12-04T16:30:00-05:00",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/agent-atlas/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://michaelpgoodman.com/assets/og/og-agent-atlas.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntity": {
+        "@id": "https://michaelpgoodman.com/agent-atlas/#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://michaelpgoodman.com/agent-atlas/#app",
+      "name": "AgentAtlas — AI Agent Comparison & Custom Agent Builder",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "url": "https://michaelpgoodman.com/agent-atlas/",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "description": "Interactive web tool indexing 19 AI agents across 100% local, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side comparison matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
+      "featureList": [
+        "Filterable directory of 19 major AI agents (Claude Code, ChatGPT Codex, Gemini CLI, OpenClaw, OpenHands, Cline, Cursor, n8n, Dify, CrewAI, LangGraph, Goose, Microsoft 365 Copilot, and more)",
+        "Side-by-side AI agent comparison matrix covering cost, hosting, pros, cons, and hardware requirements",
+        "Interactive Cloud vs. Local Hardware Total Cost of Ownership (TCO) break-even calculator",
+        "Custom AI Agent Stack Builder generating step-by-step setup commands, starter config files, and security checklists"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/agent-atlas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AgentAtlas",
+          "item": "https://michaelpgoodman.com/agent-atlas/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://michaelpgoodman.com/agent-atlas/#faq",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/agent-atlas/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which AI agents can run 100% locally on my own hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open-source agents and frameworks such as OpenClaw, Hermes Agent, OpenHands, Cline/Aider, n8n, Dify, CrewAI, LangGraph, Browser Use, and Goose can run entirely on your own hardware when paired with local model runners like Ollama, LM Studio, or vLLM—keeping prompts and files off third-party clouds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a hybrid AI agent and a 100% local agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A hybrid agent (such as Claude Code, Cursor, GitHub Copilot Agent, or Gemini CLI) runs a local app or CLI on your workstation to read files and execute commands, while sending prompts and context to a vendor cloud model. A 100% local agent runs both the orchestration layer and the LLM weights on hardware you control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does buying local AI hardware beat paying for cloud agent subscriptions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a single light user, a $20/month cloud plan is usually cheaper upfront. Once you have a small team paying for multiple pro seats, heavy API token usage, or strict privacy requirements for client files, a dedicated local GPU workstation or Mac Studio typically breaks even in 6 to 18 months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AgentAtlas send my configuration or data to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AgentAtlas runs entirely in your browser as a static client-side application. Your filter selections, TCO calculator inputs, and custom agent blueprints stay locally in your browser session."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500/20 selection:text-brand-600 dark:selection:text-brand-300 min-h-screen flex flex-col">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">Skip to main content</a>
+
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/" aria-current="page">AgentAtlas</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <div class="relative z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('directory')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-brand-500/25">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">AgentAtlas</span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">2026</span>
+            </div>
+            <p class="hidden md:block text-[11px] text-slate-500 dark:text-slate-400 leading-none">AI Agent Matrix &amp; Setup Builder</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs (Desktop) -->
+        <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" aria-label="Main Tabs">
+          <button id="nav-directory" onclick="switchTab('directory')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" /></svg>
+            Explore Agents
+          </button>
+          <button id="nav-compare" onclick="switchTab('compare')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" /></svg>
+            Compare
+            <span id="compare-count-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-brand-600 text-white font-bold">3</span>
+          </button>
+          <button id="nav-calculator" onclick="switchTab('calculator')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            Cloud vs Local TCO
+          </button>
+          <button id="nav-builder" onclick="switchTab('builder')" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" /></svg>
+            Agent Builder
+          </button>
+        </nav>
+
+        <!-- Right Controls: Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchTab('builder')" class="hidden sm:inline-flex md:hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold shadow-sm">
+            Build Agent
+          </button>
+          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Bar -->
+      <div class="flex md:hidden items-center gap-1 pb-2.5 overflow-x-auto no-scrollbar">
+        <button id="mnav-directory" onclick="switchTab('directory')" class="mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all">Explore</button>
+        <button id="mnav-compare" onclick="switchTab('compare')" class="mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          Compare <span id="mcompare-count-badge" class="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px]">3</span>
+        </button>
+        <button id="mnav-calculator" onclick="switchTab('calculator')" class="mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all">Cloud vs Local</button>
+        <button id="mnav-builder" onclick="switchTab('builder')" class="mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all">Agent Builder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: EXPLORE & DIRECTORY ==================== -->
+    <section id="tab-directory" class="tab-section space-y-6 animate-fade-up">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 lg:p-10 shadow-xl border border-slate-800">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-indigo-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              19 Leading AI Agents Indexed · Cloud, Hybrid &amp; Self-Hosted Local Hardware
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Compare Every Major AI Agent &amp; Build Your Own Stack
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              See exact costs, pros &amp; cons, capabilities, limitations, and whether each agent is <strong class="text-white">cloud-only</strong>, <strong class="text-white">runs locally</strong>, or can be <strong class="text-white">downloaded onto your own hardware</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
+            <button onclick="switchTab('builder')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-400 text-white font-semibold text-sm shadow-lg shadow-brand-500/30 transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" /></svg>
+              Launch Agent Builder
+            </button>
+            <button onclick="switchTab('compare')" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+              Side-by-Side Matrix
+            </button>
+            <a href="/blog/ai-agent-comparison-and-custom-agent-builder/" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-200 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+              Read the Guide →
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Legend Strip -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="flex items-center gap-2 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span><strong class="text-white">100% Local / Offline:</strong> Own GPU/CPU</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+            <span><strong class="text-white">Self-Hostable:</strong> Docker / Open Source</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span><strong class="text-white">Hybrid App:</strong> Local Tool + Cloud AI</span>
+          </div>
+          <div class="flex items-center gap-2 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+            <span><strong class="text-white">Cloud Only:</strong> Vendor-Hosted SaaS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <!-- Search input -->
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+            <input id="search-input" type="text" placeholder="Search agents, capabilities, licenses, models (e.g., 'Docker', 'WhatsApp', 'coding', 'offline')..." oninput="renderDirectory()" class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all" />
+          </div>
+
+          <!-- Deployment Filter -->
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <select id="filter-deployment" onchange="renderDirectory()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="all">All Hosting Types</option>
+              <option value="downloadable-local">Download &amp; Run on Own Hardware (100% Local)</option>
+              <option value="hybrid">Local App + Cloud AI (Hybrid)</option>
+              <option value="cloud-only">Cloud Only</option>
+            </select>
+
+            <select id="filter-pricing" onchange="renderDirectory()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="all">All Price Tiers</option>
+              <option value="free-oss">Free / Open Source</option>
+              <option value="budget">Starter ($8–$30/mo)</option>
+              <option value="pro">High-Usage / Team ($50+/mo)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills + Results Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="category-pills" class="flex flex-wrap gap-2">
+            <!-- Injected by JS -->
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <span id="results-count" class="font-semibold">Showing 19 agents</span>
+            <button onclick="resetFilters()" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Cards Grid -->
+      <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="directory-empty" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <p class="text-lg font-bold text-slate-800 dark:text-slate-200">No AI agents match those filters</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try broadening your search or resetting the deployment filter.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-500">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SIDE-BY-SIDE COMPARISON MATRIX ==================== -->
+    <section id="tab-compare" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Side-by-Side Comparison Matrix</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Compare up to 4 agents across costs, local hardware support, offline capability, pros/cons, and hard limits.
+          </p>
+        </div>
+        <!-- Quick Comparison Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Presets:</span>
+          <button onclick="applyComparePreset(['claude-code','openai-codex','openhands','cline'])" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold transition-colors">Coding: Cloud vs Local</button>
+          <button onclick="applyComparePreset(['manus','chatgpt-work','openclaw','hermes'])" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold transition-colors">Autonomous &amp; Personal</button>
+          <button onclick="applyComparePreset(['n8n','dify','crewai','langgraph'])" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold transition-colors">Self-Hosted Builders</button>
+          <button onclick="applyComparePreset(['cursor','devin','github-copilot','gemini-cli'])" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-xs font-semibold transition-colors">Top IDE &amp; CLI</button>
+        </div>
+      </div>
+
+      <!-- Agent Selector Chips -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Selected Agents (Max 4)</span>
+          <div class="flex items-center gap-2">
+            <select id="add-compare-select" onchange="addAgentFromDropdown()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="">+ Add an agent to compare...</option>
+            </select>
+          </div>
+        </div>
+        <div id="compare-selected-pills" class="flex flex-wrap gap-2">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Comparison Table Container -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse min-w-[780px]">
+            <!-- Populated dynamically by JS -->
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLOUD VS LOCAL HARDWARE TCO CALCULATOR ==================== -->
+    <section id="tab-calculator" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cloud Subscriptions vs. Own Hardware Calculator</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Find your financial break-even point between paying monthly cloud AI subscriptions/API tokens vs. buying your own local GPU / Apple Silicon / AI box to run downloadable agents like OpenClaw, OpenHands, n8n, or Cline.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Controls Panel -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <label for="calc-users">Number of Users / Active Agents</label>
+              <span id="val-users" class="text-brand-600 dark:text-brand-400 font-mono">1 user</span>
+            </div>
+            <input id="calc-users" type="range" min="1" max="50" value="1" oninput="updateTCO()" class="w-full accent-brand-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>Solo (1)</span><span>Small Team (10)</span><span>Company (50)</span></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-semibold mb-2">
+              <label for="calc-tokens">Monthly Token Volume (All Users)</label>
+              <span id="val-tokens" class="text-brand-600 dark:text-brand-400 font-mono">25M tokens/mo</span>
+            </div>
+            <input id="calc-tokens" type="range" min="1" max="200" value="25" oninput="updateTCO()" class="w-full accent-brand-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>Light (1M)</span><span>Heavy Dev (50M)</span><span>24/7 Fleet (200M)</span></div>
+          </div>
+
+          <div>
+            <label for="calc-cloud-tier" class="block text-sm font-semibold mb-2">Cloud Pricing Approach</label>
+            <select id="calc-cloud-tier" onchange="updateTCO()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+              <option value="sub20">Standard Seat Subscriptions ($20/user/mo)</option>
+              <option value="sub100">Power Agent Plans ($100/user/mo e.g. Max/Pro)</option>
+              <option value="api">Pay-As-You-Go Frontier API (~$8 / 1M blended tokens)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-hardware" class="block text-sm font-semibold mb-2">Local Hardware Setup (Amortized over 36 Months)</label>
+            <select id="calc-hardware" onchange="updateTCO()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+              <option value="existing">Already Own Laptop/Mac 16–32GB ($0 upfront, 7B–14B models)</option>
+              <option value="gpu24" selected>Single 24GB GPU Rig / RTX 4090 or 5090 ($2,400 upfront, 32B models)</option>
+              <option value="mac64">Mac Studio / Mac Mini M4 Pro 64GB ($2,800 upfront, 32B–70B Q4)</option>
+              <option value="spark128">128GB AI Box / NVIDIA DGX Spark ($6,950 upfront, 70B+ team models)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+            <p class="font-semibold text-slate-800 dark:text-slate-200">What's factored in?</p>
+            <p>Local estimates include hardware amortized over 36 months plus estimated electricity (~$15–$45/mo depending on rig). Remember that complex frontier reasoning is still often 10x faster via Cloud APIs, making a <strong>Hybrid Router</strong> popular.</p>
+          </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cloud Monthly</p>
+              <p id="res-cloud-mo" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono">$200</p>
+              <p id="res-cloud-yr" class="text-xs text-slate-500 mt-1">$2,400 / year</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Local Monthly (Amort.)</p>
+              <p id="res-local-mo" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 font-mono">$87</p>
+              <p id="res-local-yr" class="text-xs text-slate-500 mt-1">Includes electricity</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hardware Payback</p>
+              <p id="res-payback" class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1 font-mono">13 mo</p>
+              <p id="res-verdict-short" class="text-xs text-slate-500 mt-1">Local wins long-term</p>
+            </div>
+          </div>
+
+          <!-- Visual Bar Comparison & Verdict -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+            <h3 class="font-bold text-base">3-Year Total Cost of Ownership Comparison</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Cloud Hosted (36 Months)</span>
+                  <span id="bar-cloud-label" class="font-mono">$7,200</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-cloud-fill" class="h-full bg-gradient-to-r from-rose-500 to-orange-500 rounded-full transition-all duration-500" style="width: 75%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Own Local Hardware + Power (36 Months)</span>
+                  <span id="bar-local-label" class="font-mono">$3,120</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-local-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 35%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Hybrid (80% Local Routine + 20% Cloud Frontier API)</span>
+                  <span id="bar-hybrid-label" class="font-mono">$4,560</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-hybrid-fill" class="h-full bg-gradient-to-r from-brand-500 to-cyan-500 rounded-full transition-all duration-500" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tco-recommendation-box" class="p-4 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800/70 text-sm text-slate-700 dark:text-slate-200">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Local Hardware Quick Reference Table -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="font-bold text-sm mb-3">What Local Models Can Your Hardware Actually Run?</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th class="py-2 pr-3 font-semibold">Hardware Tier</th>
+                    <th class="py-2 px-3 font-semibold">Best Open Models (2026)</th>
+                    <th class="py-2 pl-3 font-semibold">Agent Capability Level</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  <tr>
+                    <td class="py-2.5 pr-3 font-semibold">16GB RAM Laptop / 8GB VRAM</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px]">Qwen3-8B, Llama-3.2-8B, DeepSeek-R1-7B</td>
+                    <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-400">Simple tool calling, summaries, basic local RAG</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-semibold">24GB GPU / 32GB Apple Silicon</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px]">Qwen3-32B (Q4), Gemma-3-27B, Mistral-Small-24B</td>
+                    <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-400">Strong multi-step coding, n8n workflows, OpenClaw</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-semibold">Dual 24GB GPU / 64–128GB Unified</td>
+                    <td class="py-2.5 px-3 font-mono text-[11px]">Llama-3.3-70B, Qwen3-72B / MoE 235B (Q4)</td>
+                    <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-400">Near-frontier autonomous coding, browser use &amp; multi-agent crews</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CUSTOM AI AGENT BUILDER ==================== -->
+    <section id="tab-builder" class="tab-section hidden space-y-6 animate-fade-up">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-bold mb-2">
+            Interactive Setup Blueprint Generator
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Custom AI Agent Builder</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Specify exactly what you want your AI agent to do, your privacy/hardware preferences, and your technical comfort level. We will recommend the ideal stack and generate step-by-step setup instructions plus starter config code.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: CONFIGURATION WIZARD -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-6">
+          <!-- Step 1: Capabilities -->
+          <div>
+            <label class="block text-sm font-bold mb-1">1. What should your agent be able to do?</label>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Select one or more capabilities.</p>
+            <div id="builder-capabilities" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Step 2: Custom Goal Description -->
+          <div>
+            <label for="builder-goal" class="block text-sm font-bold mb-1">2. Describe your exact goal (Optional)</label>
+            <textarea id="builder-goal" rows="3" placeholder="e.g., Monitor my Gmail for client invoices, extract line items into a local spreadsheet, and ping me on Telegram every Friday at 5pm..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-y"></textarea>
+          </div>
+
+          <!-- Step 3: Where should it run? -->
+          <div>
+            <label class="block text-sm font-bold mb-2">3. Where do you want it to run?</label>
+            <div class="grid grid-cols-1 gap-2" id="builder-hosting-options">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-brand-500 transition-colors has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50 dark:has-[:checked]:bg-brand-950/30">
+                <input type="radio" name="builder-hosting" value="local-offline" class="mt-1 accent-brand-600" onchange="generateBlueprint()" />
+                <div>
+                  <span class="text-sm font-semibold block">100% Local &amp; Offline on Own Hardware</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Zero data leaves your machine. $0 API fees using Ollama / vLLM.</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-brand-500 transition-colors has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50 dark:has-[:checked]:bg-brand-950/30">
+                <input type="radio" name="builder-hosting" value="self-host-api" checked class="mt-1 accent-brand-600" onchange="generateBlueprint()" />
+                <div>
+                  <span class="text-sm font-semibold block">Self-Hosted Locally + Cloud LLM API (Best Balance)</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Agent runs on your PC/server with top frontier intelligence (Claude/GPT/Gemini).</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-brand-500 transition-colors has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50/50 dark:has-[:checked]:bg-brand-950/30">
+                <input type="radio" name="builder-hosting" value="cloud-managed" class="mt-1 accent-brand-600" onchange="generateBlueprint()" />
+                <div>
+                  <span class="text-sm font-semibold block">Cloud Managed / Zero Infrastructure</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">No Docker or local setup. Ready in minutes via browser.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 4: Technical Level & Hardware -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="builder-skill" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">4. Tech Comfort</label>
+              <select id="builder-skill" onchange="generateBlueprint()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium">
+                <option value="nocode">No-Code / Visual UI</option>
+                <option value="intermediate" selected>Terminal / Docker OK</option>
+                <option value="developer">Developer (Python / TS)</option>
+              </select>
+            </div>
+            <div>
+              <label for="builder-hardware" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">5. Your Hardware</label>
+              <select id="builder-hardware" onchange="generateBlueprint()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-medium">
+                <option value="laptop">Standard Laptop (16GB RAM)</option>
+                <option value="mac" selected>Apple Silicon Mac (32–64GB)</option>
+                <option value="gpu">Desktop GPU (24GB+ VRAM)</option>
+                <option value="vps">Cloud VPS / Home Server</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <button onclick="generateBlueprint(true)" class="flex-1 px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+              Generate Blueprint
+            </button>
+            <button id="ai-customize-btn" onclick="enhanceBlueprintWithGemini()" class="flex-1 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" /></svg>
+              AI-Tailor Guide
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center">Instant blueprints run locally in-browser. Click <strong>AI-Tailor Guide</strong> to customize instructions for your specific written goal via Gemini.</p>
+        </div>
+
+        <!-- RIGHT COLUMN: GENERATED STEP-BY-STEP BLUEPRINT -->
+        <div id="blueprint-output" class="lg:col-span-7 space-y-5">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== COMPANION GUIDE, OVERVIEW & FAQ (SEO) ==================== -->
+    <section aria-labelledby="agentatlas-overview-heading" class="mt-12 pt-10 border-t border-slate-200 dark:border-slate-800 space-y-8">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-3xl space-y-3">
+            <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">Companion Technical Guide</p>
+            <h2 id="agentatlas-overview-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              How to Choose Between Cloud, Hybrid, and Self-Hosted Local AI Agents
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>AgentAtlas</strong> is a free interactive reference built by <a href="/about/" class="text-brand-600 dark:text-brand-400 underline underline-offset-4">Michael P. Goodman</a> to compare 19 leading AI agents—including Claude Code, ChatGPT Codex, Gemini CLI, OpenClaw, OpenHands, Cline, Cursor, n8n, Dify, CrewAI, LangGraph, Goose, and Microsoft 365 Copilot—across hosting architecture, pricing, hardware requirements, and privacy trade-offs.
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-wrap gap-3">
+            <a href="/blog/ai-agent-comparison-and-custom-agent-builder/" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-md shadow-brand-500/20 transition-all">
+              Read the Full Walkthrough →
+            </a>
+            <a href="/services/" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-500 font-semibold text-sm transition-all">
+              Sovereign AI Services
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-bold text-slate-900 dark:text-white">1. Directory &amp; Side-by-Side Matrix</h3>
+            <p class="mt-1.5 text-slate-600 dark:text-slate-400">Filter 19 coding, messaging, browser, and workflow agents by 100% local offline capability, Docker self-hosting, hybrid local-app/cloud-model, or cloud-only SaaS.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-bold text-slate-900 dark:text-white">2. Cloud vs. Local Hardware TCO</h3>
+            <p class="mt-1.5 text-slate-600 dark:text-slate-400">Model seat counts, monthly cloud subscriptions, API token spend, and one-time GPU or Mac Studio hardware costs to find your exact break-even month.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800">
+            <h3 class="font-bold text-slate-900 dark:text-white">3. Custom Agent Builder</h3>
+            <p class="mt-1.5 text-slate-600 dark:text-slate-400">Pick your role, privacy requirement, hardware, and capabilities to generate a tailored setup blueprint, starter config file, and security hardening checklist.</p>
+          </div>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">
+          Related reading: <a href="/blog/local-ai-cloud-gpu-subscriptions-guide/" class="text-brand-600 dark:text-brand-400 hover:underline">Local AI vs Cloud GPUs vs Subscriptions</a> · <a href="/blog/cloud-ai-data-risk-sovereign-llm/" class="text-brand-600 dark:text-brand-400 hover:underline">Why Cloud AI Is a Data Security Risk for Local SMBs</a> · <a href="/blog/shadow-ai-small-business-policy/" class="text-brand-600 dark:text-brand-400 hover:underline">Shadow AI Policy Guide</a> · <a href="/contact/#topic-sovereign-ai" class="text-brand-600 dark:text-brand-400 hover:underline">Request a Private AI Architecture Review</a>
+        </p>
+      </div>
+
+      <!-- Frequently Asked Questions -->
+      <div class="space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Frequently Asked Questions About AI Agents &amp; Local Hosting</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">Which AI agents can run 100% locally on my own hardware?</summary>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Open-source agents and frameworks such as OpenClaw, Hermes Agent, OpenHands, Cline/Aider, n8n, Dify, CrewAI, LangGraph, Browser Use, and Goose can run entirely on your own hardware when paired with local model runners like Ollama, LM Studio, or vLLM—keeping prompts and files off third-party clouds.</p>
+          </details>
+          <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">What is the difference between a hybrid AI agent and a 100% local agent?</summary>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">A hybrid agent (such as Claude Code, Cursor, GitHub Copilot Agent, or Gemini CLI) runs a local app or CLI on your workstation to read files and execute commands, while sending prompts and context to a vendor cloud model. A 100% local agent runs both the orchestration layer and the LLM weights on hardware you control.</p>
+          </details>
+          <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">When does buying local AI hardware beat paying for cloud agent subscriptions?</summary>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">For a single light user, a $20/month cloud plan is usually cheaper upfront. Once you have a small team paying for multiple pro seats, heavy API token usage, or strict privacy requirements for client files, a dedicated local GPU workstation or Mac Studio typically breaks even in 6 to 18 months—model your exact numbers in the Cloud vs Local TCO tab.</p>
+          </details>
+          <details class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <summary class="cursor-pointer font-bold text-slate-900 dark:text-white">Does AgentAtlas send my configuration or data to a server?</summary>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">No. AgentAtlas runs entirely in your browser as a static client-side application. Your filter selections, TCO calculator inputs, and custom agent blueprints stay locally in your browser session.</p>
+          </details>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
+          <strong>Note:</strong> Pricing and tiers in AgentAtlas reflect standard public plans in the 2026 landscape and may vary by region or enterprise contract. Built for transparent Cloud vs. Local Hardware decisions.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== AGENT DETAIL MODAL ==================== -->
+  <div id="agent-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+      <!-- Modal Header -->
+      <div id="modal-header" class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+        <!-- Injected by JS -->
+      </div>
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- Injected by JS -->
+      </div>
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="p-4 sm:px-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING COMPARE BAR ==================== -->
+  <div id="floating-compare-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden">
+    <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-slate-300 flex items-center gap-3 text-xs sm:text-sm">
+      <span id="floating-compare-text" class="font-semibold">3 agents selected</span>
+      <button onclick="switchTab('compare')" class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-white font-bold text-xs transition-colors">
+        Compare Now →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-inner" class="px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+      <span id="toast-msg">Copied!</span>
+    </div>
+  </div>
+
+  
+
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li><li><a href="/#changelog">Site Changelog</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a></li><li><a href="https://fieldsofgreenrochester.com/" rel="me noopener">Fields Of Green</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="/#changelog" title="Site version and changelog">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+
+<!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. COMPREHENSIVE AI AGENT DATASET (2026 LANDSCAPE)
+       Covers Cloud-only, Hybrid (Local client + Cloud model), and 100% Local
+       Downloadable / Self-Hosted agents & frameworks.
+       ========================================================================= */
+    const AGENTS = [
+      {
+        id: 'claude-code',
+        name: 'Claude (Code & Cowork)',
+        vendor: 'Anthropic',
+        category: 'Coding & Knowledge',
+        categoryGroup: 'coding',
+        license: 'Proprietary SaaS + CLI',
+        pricingTier: 'budget',
+        costSummary: '$20/mo Pro · $100 Max · $200 Ultra · or API',
+        costDetail: 'Included in Claude Pro ($20/mo), Max ($100/mo, 5x usage), Ultra ($200/mo, 20x usage), or pay-as-you-go Console API. Free tier does not include Claude Code.',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'CLI, IDE & Desktop run locally on your filesystem; AI brain runs in Anthropic cloud.',
+        downloadOwnHardware: false,
+        downloadNote: 'You install the lightweight CLI/Desktop app locally, but Claude model weights CANNOT be downloaded.',
+        offlineCapable: false,
+        minHardware: 'Any laptop (4GB+ RAM) + Internet',
+        privacyPosture: 'Cloud inference (Zero-data-retention available on API / Enterprise).',
+        tagline: 'Terminal-first coding agent and unified desktop file/document collaborator with MCP tool support.',
+        pros: [
+          'Industry-leading multi-file code reasoning, debugging, and careful writing',
+          'Runs natively in your local terminal with full Git, shell, and MCP server integrations',
+          'Unified Cowork mode handles local documents, spreadsheets, and research seamlessly',
+          'Predictable subscription tiers ($20–$200/mo) avoid surprise API bills'
+        ],
+        cons: [
+          'Model weights are proprietary — cannot run offline or on local GPUs',
+          'Strict 5-hour and weekly usage caps on lower tiers during heavy coding loops',
+          'Locked into Anthropic model family only'
+        ],
+        canDo: [
+          'Read, refactor, test, and commit across entire local codebases',
+          'Execute terminal commands, run test suites, and fix build errors autonomously',
+          'Connect to databases, Slack, GitHub, and custom local tools via MCP',
+          'Create polished reports, documents, and analyses from local files'
+        ],
+        cannotDo: [
+          'Run offline or air-gapped on your own hardware without internet',
+          'Swap in open-weight local models like Llama or Qwen natively',
+          'Operate unattended 24/7 as an always-on chat daemon without external orchestration'
+        ],
+        builderPreset: { caps: ['coding', 'desktop'], hosting: 'self-host-api', skill: 'intermediate' }
+      },
+      {
+        id: 'openai-codex',
+        name: 'ChatGPT Work & Codex',
+        vendor: 'OpenAI',
+        category: 'Coding & General',
+        categoryGroup: 'general',
+        license: 'Proprietary SaaS + CLI',
+        pricingTier: 'budget',
+        costSummary: '$20/mo Plus · $100–$500 Pro · or API',
+        costDetail: 'Bundled into ChatGPT Plus ($20/mo), Business ($20/seat/mo annual), and Pro ($100/$200/$500/mo with higher limits and API credits). OpenAI Agents SDK is MIT open-source.',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Codex CLI & Desktop run locally; ChatGPT Work Cloud Browser runs in OpenAI cloud sandboxes.',
+        downloadOwnHardware: false,
+        downloadNote: 'CLI tool is installable locally, but frontier GPT models run exclusively on OpenAI cloud servers.',
+        offlineCapable: false,
+        minHardware: 'Any modern computer + Internet',
+        privacyPosture: 'Cloud-processed; Business/Enterprise & API exclude data from training.',
+        tagline: 'All-in-one knowledge work agent with a dedicated cloud browser plus local/cloud Codex software engineering.',
+        pros: [
+          'Familiar ecosystem with huge library of pre-approved enterprise SaaS connectors',
+          'Cloud Browser runs web tasks on an isolated virtual computer in the cloud',
+          'Codex handles parallel cloud coding tasks and local terminal workflows',
+          'Strong multimodal support (voice, vision, spreadsheets, slide decks)'
+        ],
+        cons: [
+          'Cannot download models or run completely offline on local hardware',
+          'Agentic browser/coding tasks burn through Plus plan quotas quickly',
+          'Tied strictly to OpenAI models within the managed app'
+        ],
+        canDo: [
+          'Browse websites, fill forms, and complete multi-step web workflows in a cloud browser',
+          'Spin up parallel coding sandboxes to write PRs and run tests',
+          'Generate complete spreadsheets, presentations, and deep research briefs',
+          'Connect to Google Drive, SharePoint, GitHub, and Slack'
+        ],
+        cannotDo: [
+          'Run air-gapped or fully locally on your own GPU',
+          'Keep persistent 24/7 background daemons running arbitrary host OS services',
+          'Bypass human confirmation checkpoints on sensitive web purchases/logins'
+        ],
+        builderPreset: { caps: ['browse', 'coding'], hosting: 'cloud-managed', skill: 'nocode' }
+      },
+      {
+        id: 'gemini-cli',
+        name: 'Gemini Agent & Antigravity CLI',
+        vendor: 'Google',
+        category: 'Coding & Workspace',
+        categoryGroup: 'coding',
+        license: 'Open-Source CLI (Apache 2.0) + Cloud Models',
+        pricingTier: 'budget',
+        costSummary: 'Free Tier · $19.99/mo AI Pro · $99–$199 Ultra',
+        costDetail: 'Generous free tier for terminal coding via Google login; Google AI Pro ($19.99/mo) & AI Ultra ($99.99–$199.99/mo) unlock massive context & frontier quotas; Vertex AI / API available.',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Open-source CLI executes locally on your files & shell; Gemini models run on Google Cloud.',
+        downloadOwnHardware: false,
+        downloadNote: 'CLI software is downloadable open-source; Gemini frontier models are cloud-only (Google Gemma open weights are separate).',
+        offlineCapable: false,
+        minHardware: 'Any machine with Node.js / Terminal + Internet',
+        privacyPosture: 'Cloud inference; Enterprise Workspace & Vertex AI offer strict data residency.',
+        tagline: 'Massive-context terminal coding agent and Google Workspace task automator with a generous free entry tier.',
+        pros: [
+          'Huge 1M+ token context window ingests massive repositories and PDFs in one pass',
+          'Best-in-class free tier to start using a real terminal agent at $0',
+          'Native Google Search grounding and deep Workspace (Gmail/Docs/Sheets) integration',
+          'Open-source CLI with full MCP extensibility'
+        ],
+        cons: [
+          'Frontier Gemini models cannot be downloaded for offline local GPU hosting',
+          'Consumer free tier has tighter privacy/logging defaults than paid API/Vertex AI',
+          'Google-only model ecosystem in default CLI'
+        ],
+        canDo: [
+          'Analyze entire monorepos, logs, and multimedia assets with massive context',
+          'Search live web documentation automatically while coding or researching',
+          'Automate terminal scripts, Git workflows, and Google Workspace tasks',
+          'Integrate with Vertex AI Agent Builder & ADK for production deployment'
+        ],
+        cannotDo: [
+          'Run Gemini frontier weights offline on local hardware',
+          'Directly control arbitrary non-browser native desktop GUIs out of the box'
+        ],
+        builderPreset: { caps: ['coding', 'rag'], hosting: 'self-host-api', skill: 'intermediate' }
+      },
+      {
+        id: 'manus',
+        name: 'Manus 2.0',
+        vendor: 'Manus AI',
+        category: 'Autonomous General',
+        categoryGroup: 'general',
+        license: 'Proprietary SaaS',
+        pricingTier: 'budget',
+        costSummary: 'Free Tier · Pro from $20/mo · Usage Credits',
+        costDetail: 'Free starter credits; Pro plans start around $20/mo with tiered task credit pools for heavy multi-step cloud sandboxes and automations.',
+        deploymentType: 'cloud-only',
+        cloudOnly: true,
+        runsLocally: false,
+        runsLocallyNote: 'Runs primarily in managed cloud Linux sandboxes (with optional browser/desktop connectors).',
+        downloadOwnHardware: false,
+        downloadNote: 'Closed-source platform; cannot be self-hosted or run on local hardware.',
+        offlineCapable: false,
+        minHardware: 'Web Browser Only (Cloud Compute)',
+        privacyPosture: 'All task execution, files, and browser sessions occur in Manus cloud sandboxes.',
+        tagline: 'One-prompt autonomous agent with its own cloud Linux computer and parallel sub-agents for finished deliverables.',
+        pros: [
+          'Excels at turning a single high-level prompt into a finished deliverable (deck, report, site, CSV)',
+          'Spawns parallel sub-agents with real bash, Python, and browser access in the cloud',
+          'Works asynchronously while your laptop is closed',
+          'Zero setup required — non-technical users get immediate results'
+        ],
+        cons: [
+          'Cloud-only proprietary black box — not suitable for strict local-only data compliance',
+          'Complex tasks can consume credits rapidly if the agent loops',
+          'Less suited for ongoing production maintenance of existing private codebases'
+        ],
+        canDo: [
+          'Conduct deep multi-site web research and synthesize formatted PDF/slide decks',
+          'Scrape, clean, visualize data, and deploy live prototype websites',
+          'Run event-triggered cloud automations in Manus 2.0',
+          'Execute Python scripts and browse pages autonomously in its cloud VM'
+        ],
+        cannotDo: [
+          'Be downloaded, self-hosted, or run on local GPUs',
+          'Directly access air-gapped internal corporate networks without tunneling',
+          'Guarantee deterministic enterprise SLAs like a coded workflow engine'
+        ],
+        builderPreset: { caps: ['browse', 'multiagent'], hosting: 'cloud-managed', skill: 'nocode' }
+      },
+      {
+        id: 'openclaw',
+        name: 'OpenClaw',
+        vendor: 'OpenClaw Foundation',
+        category: 'Personal Assistant',
+        categoryGroup: 'personal',
+        license: 'MIT Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Software ($0) + Local Model or Your API',
+        costDetail: '100% free MIT-licensed software. Costs $0 if paired with local Ollama/vLLM models, or pay only for your own API keys (Claude, OpenAI, OpenRouter, Gemini).',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs 24/7 directly on your Mac, Linux, Windows PC, Raspberry Pi, or home server.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Download full source/binaries and pair with local weights via Ollama/llama.cpp for 100% local execution.',
+        offlineCapable: true,
+        minHardware: '8GB RAM (with Cloud API) or 24GB VRAM / 32GB Mac (for strong local LLMs)',
+        privacyPosture: 'Maximum privacy when paired with local LLMs — your files and chats stay on your machine.',
+        tagline: 'Always-on open-source personal AI assistant living inside WhatsApp, Telegram, Slack, Discord, iMessage & your OS.',
+        pros: [
+          'Massive MIT open-source ecosystem with 29+ messaging channels and ClawHub skill registry',
+          'Model-agnostic: plug in local Ollama models OR any cloud subscription/API',
+          'Runs continuously on your own hardware, reading email, calendar, files, and web',
+          'Zero vendor lock-in and $0 software license cost'
+        ],
+        cons: [
+          'High security responsibility: host shell access + inbound chat messages create prompt-injection risks if unsandboxed',
+          'Third-party community skills require vetting before granting credentials',
+          'Requires technical setup and ongoing self-maintenance'
+        ],
+        canDo: [
+          'Respond to you via WhatsApp, Telegram, Signal, Slack, iMessage, and Discord',
+          'Manage emails, calendar invites, local files, browser tasks, and shell commands',
+          'Run 100% locally and offline using Ollama/llama.cpp on your own hardware',
+          'Install modular community skills and custom automations'
+        ],
+        cannotDo: [
+          'Guarantee zero-config enterprise security out of the box without enabling sandboxing',
+          'Match cloud speed on low-end laptops when running large local models'
+        ],
+        builderPreset: { caps: ['comms', 'desktop', 'schedule'], hosting: 'local-offline', skill: 'intermediate' }
+      },
+      {
+        id: 'hermes',
+        name: 'Hermes Agent',
+        vendor: 'Nous Research',
+        category: 'Personal Assistant',
+        categoryGroup: 'personal',
+        license: 'MIT Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Software ($0) + Local Model or Any API',
+        costDetail: 'MIT open-source. Use free with local models (Ollama/vLLM) or point to OpenRouter, OpenAI, Anthropic, or optional Nous portal credits.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs locally via CLI, TUI, Desktop, and chat gateways with built-in cron scheduler.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Fully downloadable and supports local models plus Docker, SSH, and Singularity sandboxes.',
+        offlineCapable: true,
+        minHardware: '16GB+ RAM + Docker; 24GB+ VRAM / 32GB+ Unified RAM for local models',
+        privacyPosture: 'Strong local-first privacy with out-of-the-box Docker/container sandboxing.',
+        tagline: 'Self-improving open-source agent with persistent curated memory, isolated sub-agents, and built-in sandboxes.',
+        pros: [
+          'Closed learning loop: writes and refines its own reusable skills from experience',
+          'Stronger default sandboxing backends (Docker, SSH, Singularity, Modal)',
+          'Built-in cron scheduler and multi-channel gateways (Telegram, Discord, Slack, Signal)',
+          'Works with any local or cloud model provider'
+        ],
+        cons: [
+          'Self-modifying skills require human review/auditing to prevent drift',
+          'More technical setup than commercial SaaS assistants',
+          'Local performance depends heavily on your GPU/RAM capacity'
+        ],
+        canDo: [
+          'Remember past sessions and autonomously build reusable workflow skills',
+          'Run scheduled recurring jobs and delegate to isolated sub-agents',
+          'Execute code safely inside Docker containers on your own machine',
+          'Operate fully offline with local LLMs'
+        ],
+        cannotDo: [
+          'Provide turnkey no-code onboarding for completely non-technical users',
+          'Guarantee safe autonomous skill edits without human audit rules'
+        ],
+        builderPreset: { caps: ['schedule', 'comms', 'multiagent'], hosting: 'local-offline', skill: 'intermediate' }
+      },
+      {
+        id: 'openhands',
+        name: 'OpenHands (formerly OpenDevin)',
+        vendor: 'All Hands AI',
+        category: 'Autonomous Coding',
+        categoryGroup: 'coding',
+        license: 'MIT Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Self-Hosted ($0 + Model) · Teams $499/mo',
+        costDetail: 'Open-source Agent Canvas is free to self-host via Docker/K8s (bring your own local model or API key). Managed Teams/Enterprise starts at $499/mo.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs in isolated Docker containers on your workstation or Kubernetes cluster.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Full Docker image & source downloadable; supports local vLLM/Ollama or any cloud API.',
+        offlineCapable: true,
+        minHardware: '16GB RAM + Docker (with API); 48GB+ VRAM/Unified recommended for strong local coding models',
+        privacyPosture: 'Full on-premises code privacy when self-hosted with local models.',
+        tagline: 'Open-source autonomous software engineer with its own Docker bash shell, browser, and Git workspace.',
+        pros: [
+          'Best open-source, self-hostable alternative to Devin',
+          'Strong isolation: every run executes in a clean per-task Docker container',
+          'Supports any LLM (Claude, GPT, Gemini, or local Qwen3/DeepSeek via vLLM/Ollama)',
+          'Web control center plus headless CLI/CI automation modes'
+        ],
+        cons: [
+          'Requires Docker and non-trivial compute resources',
+          'Can burn significant API tokens on long autonomous debugging loops if uncapped',
+          'Smaller local models (<32B) struggle on complex multi-file repositories'
+        ],
+        canDo: [
+          'Autonomously resolve GitHub issues, write full-stack features, and open PRs',
+          'Run bash commands, inspect web UIs in a headless browser, and fix failing tests',
+          'Deploy completely on-premises inside private corporate infrastructure'
+        ],
+        cannotDo: [
+          'Run smoothly on an older low-RAM laptop without Docker or external API',
+          'Replace senior architectural review on mission-critical production merges'
+        ],
+        builderPreset: { caps: ['coding', 'browse'], hosting: 'local-offline', skill: 'developer' }
+      },
+      {
+        id: 'cline',
+        name: 'Cline & OpenCode / Aider',
+        vendor: 'Open-Source Community',
+        category: 'IDE & Terminal Coding',
+        categoryGroup: 'coding',
+        license: 'Apache 2.0 / MIT',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Software ($0) + Local Model or API Key',
+        costDetail: '100% free open-source extensions/CLIs. Pay zero markup — connect directly to Ollama/LM Studio for $0, or bring your own OpenRouter/Anthropic/OpenAI/Gemini API keys.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs inside VS Code (Cline) or your local terminal (OpenCode / Aider).',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Completely downloadable; works 100% offline with Ollama, LM Studio, or llama.cpp.',
+        offlineCapable: true,
+        minHardware: '8GB RAM (API mode) or 24GB+ VRAM / 32GB+ Mac (Local 32B coding models)',
+        privacyPosture: 'Zero telemetry/proxy layer when pointed directly at a local Ollama/LM Studio server.',
+        tagline: 'Transparent, model-agnostic coding agents inside VS Code and your terminal with step-by-step diff approval.',
+        pros: [
+          'Complete freedom to choose ANY model (local Ollama, Claude, GPT, Gemini, DeepSeek)',
+          'Zero subscription lock-in and transparent real-time token cost tracking',
+          'Human-in-the-loop approval for every file diff and shell command',
+          'Supports MCP servers, browser inspection, and Git auto-commits'
+        ],
+        cons: [
+          'Pay-as-you-go API usage can exceed flat $20 subscriptions if you code heavily all day',
+          'No built-in cloud VM to run tasks while your laptop is closed',
+          'Local coding models need 24GB+ VRAM to feel competitive on large repos'
+        ],
+        canDo: [
+          'Edit multi-file repositories, run linters/tests, and auto-commit clean Git diffs',
+          'Work completely offline on air-gapped developer machines with local weights',
+          'Switch models mid-session (e.g., local model for edits, frontier model for hard bugs)'
+        ],
+        cannotDo: [
+          'Run unattended background cloud jobs while your computer is turned off',
+          'Bundle flat-rate frontier model tokens into a cheap fixed subscription'
+        ],
+        builderPreset: { caps: ['coding'], hosting: 'local-offline', skill: 'developer' }
+      },
+      {
+        id: 'devin',
+        name: 'Devin & Devin Desktop',
+        vendor: 'Cognition',
+        category: 'Autonomous Coding',
+        categoryGroup: 'coding',
+        license: 'Proprietary SaaS + Desktop IDE',
+        pricingTier: 'pro',
+        costSummary: 'Free · $20 Pro · $200 Max · Teams $80+ min',
+        costDetail: 'Devin Desktop (formerly Windsurf) offers Free, Pro ($20/mo), Max ($200/mo); Teams has an $80/mo minimum ($40/seat) with rollover on-demand credits.',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Devin Desktop IDE runs locally; Autonomous Devin SWE runs in Cognition cloud sandboxes.',
+        downloadOwnHardware: false,
+        downloadNote: 'Desktop IDE is downloadable, but autonomous cloud sandboxes & AI models cannot be self-hosted on your hardware.',
+        offlineCapable: false,
+        minHardware: '8GB+ RAM for Desktop IDE + Internet',
+        privacyPosture: 'Cloud-hosted execution & inference; SOC2 / Enterprise VPC options available.',
+        tagline: 'Autonomous AI software engineer in the cloud paired with a full agentic desktop code editor.',
+        pros: [
+          'True asynchronous cloud teammate — assign Jira/Linear/Slack tickets and review PRs',
+          'Combines interactive local IDE editing (Devin Desktop) with cloud autonomy',
+          'Purchased on-demand credits roll over and do not expire',
+          'Supports multiple frontier model vendors'
+        ],
+        cons: [
+          'Cannot be self-hosted or run offline on local models',
+          'Teams minimum ($80/mo) and heavy autonomous sessions get expensive quickly',
+          'Can still get stuck on ambiguous product requirements without clear specs'
+        ],
+        canDo: [
+          'Take Slack/Linear tickets, spin up a full dev environment, write code, test, and open PRs',
+          'Perform large-scale repo migrations, dependency upgrades, and unit-test backfills',
+          'Pair program interactively inside Devin Desktop IDE'
+        ],
+        cannotDo: [
+          'Run offline or download models onto your local workstation',
+          'Operate inside air-gapped networks without Enterprise deployment'
+        ],
+        builderPreset: { caps: ['coding'], hosting: 'cloud-managed', skill: 'intermediate' }
+      },
+      {
+        id: 'cursor',
+        name: 'Cursor',
+        vendor: 'Anysphere / SpaceXAI',
+        category: 'IDE Coding Agent',
+        categoryGroup: 'coding',
+        license: 'Proprietary Editor + Cloud Agent',
+        pricingTier: 'budget',
+        costSummary: '$8 Plus · $20–$30 Pro/Premium · $100–$200 Ultra',
+        costDetail: 'Tiered monthly usage pools (Plus $8, Pro/Premium $20–$30, Super $100, Ultra $200; Teams $40/user/mo). Supports routing across multiple frontier model vendors.',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'VS Code-forked IDE runs locally; Tab autocomplete & Composer/Background agents use cloud inference.',
+        downloadOwnHardware: false,
+        downloadNote: 'Editor installs locally, but core Tab models and background cloud agents require cloud servers (custom OpenAI endpoints have limited feature support).',
+        offlineCapable: false,
+        minHardware: '8–16GB RAM + Internet',
+        privacyPosture: 'Privacy Mode prevents code storage/training on cloud servers, but code snippets still traverse cloud APIs.',
+        tagline: 'Fast, polished AI-native code editor with multi-file agent composer, predictive tab edits, and background cloud agents.',
+        pros: [
+          'Best-in-class interactive developer UX and predictive multi-line Tab edits',
+          'Multi-vendor model switching inside one editor (Claude, GPT, Gemini, Grok)',
+          'Background cloud agents let you delegate parallel branches asynchronously',
+          'Drop-in compatibility with all VS Code extensions and keybindings'
+        ],
+        cons: [
+          'Not open source and cannot operate offline with local weights for full features',
+          'Complex tiered usage pools and routed API billing can be confusing',
+          'Strictly focused on software engineering rather than general business ops'
+        ],
+        canDo: [
+          'Edit dozens of files coherently from natural language prompts with instant diff review',
+          'Run terminal commands, read compiler errors, and self-correct bugs',
+          'Launch background cloud agents directly from the IDE or Slack'
+        ],
+        cannotDo: [
+          'Run completely offline on local GPUs with full Tab + Composer capabilities',
+          'Act as a general-purpose consumer chat/email/calendar assistant'
+        ],
+        builderPreset: { caps: ['coding'], hosting: 'self-host-api', skill: 'developer' }
+      },
+      {
+        id: 'github-copilot',
+        name: 'GitHub Copilot Agent',
+        vendor: 'GitHub / Microsoft',
+        category: 'IDE & Repo Coding',
+        categoryGroup: 'coding',
+        license: 'Proprietary SaaS',
+        pricingTier: 'budget',
+        costSummary: 'Free Tier · $10 Pro · $39 Pro+ · $19/seat Business',
+        costDetail: 'Lowest-cost paid entry ($10/mo Pro with unlimited completions + agent credit allowance; $39 Pro+ delegates to Claude/Codex; $100 Max; $19–$39/seat Enterprise).',
+        deploymentType: 'hybrid',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'IDE extension runs locally; Copilot Coding Agent runs inside GitHub Actions cloud VMs.',
+        downloadOwnHardware: false,
+        downloadNote: 'Extension is local, but all AI inference and autonomous PR agents run on GitHub/Azure cloud.',
+        offlineCapable: false,
+        minHardware: 'Any IDE-capable computer + Internet',
+        privacyPosture: 'Enterprise-grade GitHub governance, IP indemnity, and zero training on Business/Enterprise.',
+        tagline: 'Enterprise-standard IDE agent and GitHub Issue-to-PR autonomous coder integrated natively into GitHub.',
+        pros: [
+          'Cheapest paid entry ($10/mo) with unlimited inline completions',
+          'Native GitHub Issues, PR review, and GitHub Actions workflow integration',
+          'Supports multiple models (Claude, GPT, Gemini) under one corporate invoice',
+          'Strong enterprise security, audit logs, and IP indemnity'
+        ],
+        cons: [
+          'Cloud-only AI models — zero offline or self-hosted GPU support',
+          'Credit consumption rules for premium agent requests can throttle heavy users',
+          'Less customizable than open-source frameworks'
+        ],
+        canDo: [
+          'Assign a GitHub Issue directly to Copilot to write code and open a draft PR',
+          'Perform inline edits, multi-file agent loops, and CLI explanations in VS Code/JetBrains',
+          'Enforce organization-wide policies and repository instructions'
+        ],
+        cannotDo: [
+          'Run locally or offline on your own hardware',
+          'Automate non-coding personal or browser tasks outside dev ecosystems'
+        ],
+        builderPreset: { caps: ['coding'], hosting: 'cloud-managed', skill: 'intermediate' }
+      },
+      {
+        id: 'n8n',
+        name: 'n8n (AI Agent Nodes)',
+        vendor: 'n8n GmbH',
+        category: 'Visual Workflow Automation',
+        categoryGroup: 'workflow',
+        license: 'Sustainable Use (Fair-Code)',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Self-Hosted · Cloud from €20/mo',
+        costDetail: 'Community Edition is free to self-host via Docker/npm for internal use (pay only for your LLM/server). n8n Cloud starts at €20/mo Starter, €50/mo Pro.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Self-host via a single Docker command or npm on your laptop, Raspberry Pi, or VPS.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Downloadable Docker container with native Ollama, LocalAI, Postgres/Qdrant vector DB support.',
+        offlineCapable: true,
+        minHardware: '2GB RAM for n8n itself; add 16–32GB RAM/VRAM if running local Ollama alongside it',
+        privacyPosture: 'Complete data sovereignty when self-hosted with local databases and Ollama.',
+        tagline: 'Visual drag-and-drop workflow automation engine supercharged with AI Agent nodes and 400+ app integrations.',
+        pros: [
+          'Combines deterministic reliable workflows with flexible AI Agent tool-calling nodes',
+          '400+ ready-made connectors (Gmail, Slack, Notion, Postgres, Stripe, Telegram, Webhooks)',
+          '100% self-hostable on your own hardware with native Ollama local LLM support',
+          'Drop into real JavaScript or Python code nodes whenever visual blocks aren’t enough'
+        ],
+        cons: [
+          'Fair-code license restricts reselling n8n directly as a competing multi-tenant SaaS',
+          'Learning curve for webhooks, OAuth credentials, and error-handling branches',
+          'Not designed for interactive code-editor pair programming'
+        ],
+        canDo: [
+          'Trigger 24/7 autonomous agents from emails, webhooks, Slack, forms, or cron schedules',
+          'Connect AI agents to CRMs, SQL databases, vector stores, and custom HTTP APIs',
+          'Run completely locally & privately with Ollama + local Postgres/Qdrant'
+        ],
+        cannotDo: [
+          'Act as a native desktop GUI clicker without pairing with browser-use/Playwright',
+          'Resell hosted n8n workspaces commercially without an Enterprise license'
+        ],
+        builderPreset: { caps: ['workflows', 'comms', 'schedule'], hosting: 'self-host-api', skill: 'nocode' }
+      },
+      {
+        id: 'dify',
+        name: 'Dify',
+        vendor: 'LangGenius',
+        category: 'Visual Agent & RAG Platform',
+        categoryGroup: 'workflow',
+        license: 'Modified Apache 2.0',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Self-Hosted Docker · Cloud Free / $59/mo',
+        costDetail: 'Self-hosted Community Edition is free via Docker Compose/Helm. Dify Cloud offers a free Sandbox (200 credits), Professional ($59/mo), and Team ($159/mo).',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Deploys cleanly on your own server or workstation using Docker Compose.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Fully downloadable open-source stack with built-in RAG pipeline & Ollama/vLLM connectors.',
+        offlineCapable: true,
+        minHardware: '4GB–8GB RAM for Dify containers + GPU/RAM if hosting local LLMs',
+        privacyPosture: 'Full on-premises privacy when self-hosted with local models and local vector stores.',
+        tagline: 'Visual LLM app, RAG knowledge base, and AI agent studio that turns workflows into production APIs and chat UIs.',
+        pros: [
+          'Best-in-class built-in visual RAG pipeline (upload PDFs, Notion, web pages, chunk & index)',
+          'Publish any visual agent instantly as a web app, embeddable widget, or REST API',
+          'Supports dozens of cloud APIs AND local Ollama/vLLM/HuggingFace models',
+          'Includes prompt versioning, tracing, and annotation logs out of the box'
+        ],
+        cons: [
+          'Fewer general SaaS connectors (like Zapier/n8n) without adding custom HTTP tools',
+          'Docker Compose stack runs ~8 containers (Redis, Postgres, Weaviate/Qdrant, etc.)',
+          'Modified Apache 2.0 license includes multi-tenant commercial branding rules'
+        ],
+        canDo: [
+          'Build private document Q&A (RAG) agents over thousands of PDFs and internal wikis',
+          'Design multi-step visual agent workflows with conditional branches and sandboxed Python',
+          'Run 100% locally on your own hardware with Ollama + local embeddings'
+        ],
+        cannotDo: [
+          'Edit local Git repositories like Claude Code or Cline',
+          'Directly control native macOS/Windows desktop applications'
+        ],
+        builderPreset: { caps: ['rag', 'workflows'], hosting: 'local-offline', skill: 'nocode' }
+      },
+      {
+        id: 'crewai',
+        name: 'CrewAI',
+        vendor: 'CrewAI Inc.',
+        category: 'Multi-Agent Framework',
+        categoryGroup: 'framework',
+        license: 'MIT Open Source (SDK)',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Python SDK ($0) · Cloud AMP Free / Enterprise',
+        costDetail: 'Core Python framework is 100% free MIT open-source. Optional CrewAI AMP Cloud has a free tier (50 runs/mo) and custom enterprise plans.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs locally as a standard Python project via pip or uv.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Downloadable Python library with built-in LanceDB memory and full Ollama/vLLM support.',
+        offlineCapable: true,
+        minHardware: 'Any Python 3.10+ machine (add 24GB+ VRAM/RAM for local models)',
+        privacyPosture: '100% local & private when paired with local LLMs and local vector memory.',
+        tagline: 'Developer-friendly Python framework for orchestrating teams of role-based AI agents (Researcher, Analyst, Writer).',
+        pros: [
+          'Fastest code-first way to stand up collaborating multi-agent crews with distinct roles',
+          'MIT licensed with unified memory API and optional Docker code execution',
+          'Seamless LiteLLM integration works with Ollama, vLLM, Claude, GPT, and Gemini',
+          'Structured Flows feature adds deterministic control alongside autonomous crews'
+        ],
+        cons: [
+          'Requires Python coding knowledge (not a no-code visual tool in core OSS)',
+          'Role-playing multi-agent loops can waste tokens if tasks aren’t scoped carefully',
+          'You must handle your own hosting/deployment if not using CrewAI Cloud'
+        ],
+        canDo: [
+          'Coordinate specialized agent teams (e.g., Market Researcher -> Fact Checker -> Report Writer)',
+          'Equip agents with custom Python tools, web scrapers, SQL queries, and local file access',
+          'Run 100% offline on local hardware via Ollama'
+        ],
+        cannotDo: [
+          'Provide a ready-to-use consumer desktop/mobile chat app without building a UI',
+          'Guarantee low latency if chaining 4+ agents on a slow local CPU'
+        ],
+        builderPreset: { caps: ['multiagent', 'rag'], hosting: 'local-offline', skill: 'developer' }
+      },
+      {
+        id: 'langgraph',
+        name: 'LangGraph',
+        vendor: 'LangChain',
+        category: 'Agent Orchestration Framework',
+        categoryGroup: 'framework',
+        license: 'MIT Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Open-Source SDK ($0) · Optional LangSmith',
+        costDetail: 'MIT open-source Python & TypeScript library is free forever. Optional LangSmith cloud offers tracing/deployment tiers starting free for individuals.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Runs anywhere Python or Node.js runs (laptop, Docker, private server).',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Downloadable MIT SDK; works fully offline with Ollama, llama.cpp, or vLLM.',
+        offlineCapable: true,
+        minHardware: 'Any Python/Node machine (plus GPU/RAM if running local models)',
+        privacyPosture: 'Complete control — zero external calls when using local models and local Postgres/SQLite checkpointers.',
+        tagline: 'Production-grade framework for stateful, cyclic agent graphs with durable checkpointing and human-in-the-loop pauses.',
+        pros: [
+          'Fine-grained architectural control over every node, edge, retry, and state transition',
+          'Built-in durable persistence: pause an agent for human approval and resume hours later',
+          'Massive LangChain integration ecosystem (models, vector DBs, tools, MCP)',
+          'Available in both Python and TypeScript/JavaScript'
+        ],
+        cons: [
+          'Steeper developer learning curve than CrewAI or visual tools like n8n/Dify',
+          'Fast-moving ecosystem requires pinning package versions in production',
+          'Library only — you build or attach your own frontend UI and hosting runtime'
+        ],
+        canDo: [
+          'Build resilient enterprise-grade agents that never lose state mid-workflow',
+          'Implement time-travel debugging, human approval gates, and complex branching logic',
+          'Run 100% locally and offline on private infrastructure'
+        ],
+        cannotDo: [
+          'Be set up by non-coders without engineering help',
+          'Provide pre-built consumer messaging apps out of the box'
+        ],
+        builderPreset: { caps: ['multiagent', 'workflows', 'rag'], hosting: 'self-host-api', skill: 'developer' }
+      },
+      {
+        id: 'browser-use',
+        name: 'Browser Use',
+        vendor: 'Browser Use Open Source',
+        category: 'Browser Automation Agent',
+        categoryGroup: 'general',
+        license: 'MIT Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Open Source ($0) · Optional Cloud API',
+        costDetail: 'MIT Python/CLI package is completely free. Runs locally using Playwright on your own browser; pay only for your chosen LLM (or $0 with local vision/text models).',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Launches and controls a real Chromium browser directly on your local machine.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Downloadable Python/Playwright tool; supports local vision-capable LLMs via Ollama or cloud APIs.',
+        offlineCapable: true,
+        minHardware: '8GB+ RAM for Playwright browser; 24GB+ VRAM if using local vision LLMs (e.g., Qwen2.5-VL / Qwen3-VL)',
+        privacyPosture: 'Runs in your local browser; cookies and logins stay local (note: DOM/screenshots are sent to whichever LLM you configure).',
+        tagline: 'Open-source agent engine that connects any AI model to a real browser to click, type, scrape, and complete web tasks.',
+        pros: [
+          'Automates websites that have no API by interacting with the real DOM and screenshots',
+          'Can reuse your existing local browser profiles and authenticated sessions',
+          'MIT licensed and easy to embed inside Python, n8n, CrewAI, or LangGraph pipelines',
+          'Supports both frontier cloud models and local Ollama models'
+        ],
+        cons: [
+          'Anti-bot protections (Cloudflare, CAPTCHAs) can block automated browsers',
+          'Vision-based web loops can be slow and token-heavy on complex pages',
+          'Requires Python/CLI familiarity to configure reliably'
+        ],
+        canDo: [
+          'Navigate web apps, fill complex multi-page forms, download invoices, and book workflows',
+          'Extract structured data from dynamic JavaScript-heavy websites',
+          'Run locally on your own hardware or inside Docker'
+        ],
+        cannotDo: [
+          'Reliably bypass strict CAPTCHAs or 2FA without human intervention',
+          'Control native non-browser desktop software (like Excel or Photoshop)'
+        ],
+        builderPreset: { caps: ['browse'], hosting: 'self-host-api', skill: 'developer' }
+      },
+      {
+        id: 'goose',
+        name: 'Goose',
+        vendor: 'Block (Open Source)',
+        category: 'Desktop & CLI General Agent',
+        categoryGroup: 'personal',
+        license: 'Apache 2.0 Open Source',
+        pricingTier: 'free-oss',
+        costSummary: 'Free Open Source ($0) + Local Model or API',
+        costDetail: '100% free Apache 2.0 desktop app and Rust CLI built by Block. Bring your own Ollama local models ($0) or any cloud API key.',
+        deploymentType: 'downloadable-local',
+        cloudOnly: false,
+        runsLocally: true,
+        runsLocallyNote: 'Native fast Rust-based Desktop app & CLI running directly on macOS, Linux, and Windows.',
+        downloadOwnHardware: true,
+        downloadNote: 'YES — Native downloadable desktop app + CLI with first-class Ollama & MCP support.',
+        offlineCapable: true,
+        minHardware: '8GB RAM (API mode) or 24GB+ VRAM / 32GB+ Mac (Local models)',
+        privacyPosture: 'Local-first architecture with sandbox mode; zero cloud dependency when using Ollama.',
+        tagline: 'Fast, extensible open-source local desktop agent powered by the Model Context Protocol (MCP).',
+        pros: [
+          'Polished native Desktop GUI AND lightweight Rust CLI — approachable for non-coders too',
+          'Built around MCP extensions so you can toggle local files, browser, GitHub, and apps easily',
+          'True local-first design: connect to Ollama in two clicks for 100% offline use',
+          'Backed by Block with permissive Apache 2.0 licensing'
+        ],
+        cons: [
+          'Smaller community plugin registry than OpenClaw or n8n',
+          'Not built as an always-on multi-channel chat gateway (WhatsApp/Telegram) by default',
+          'Quality still varies dramatically based on which underlying LLM you plug in'
+        ],
+        canDo: [
+          'Organize local files, write and run scripts, automate desktop tasks via MCP',
+          'Run completely offline on your Mac or PC using Ollama models',
+          'Connect to developer tools, Google Drive, and databases via standard MCP servers'
+        ],
+        cannotDo: [
+          'Execute tasks in the cloud while your computer is asleep',
+          'Match specialized multi-agent enterprise workflow observability out of the box'
+        ],
+        builderPreset: { caps: ['desktop', 'coding'], hosting: 'local-offline', skill: 'nocode' }
+      },
+      {
+        id: 'm365-copilot',
+        name: 'Microsoft 365 Copilot & Studio',
+        vendor: 'Microsoft',
+        category: 'Enterprise SaaS Agent',
+        categoryGroup: 'workflow',
+        license: 'Proprietary Enterprise SaaS',
+        pricingTier: 'pro',
+        costSummary: '$30/user/mo (M365) · Studio from $200/mo or PAYG',
+        costDetail: 'M365 Copilot is $30/user/month (annual commitment) on top of M365 licenses. Copilot Studio offers pay-as-you-go message billing or $200/mo message packs.',
+        deploymentType: 'cloud-only',
+        cloudOnly: true,
+        runsLocally: false,
+        runsLocallyNote: 'Runs strictly inside Microsoft 365 / Azure Cloud tenants.',
+        downloadOwnHardware: false,
+        downloadNote: 'Cloud-only SaaS. (Note: Developers wanting open-source local Microsoft agents should use Microsoft Agent Framework SDK instead.)',
+        offlineCapable: false,
+        minHardware: 'Browser / M365 Apps + Internet',
+        privacyPosture: 'Respects existing Microsoft Entra ID, SharePoint permissions, and enterprise compliance boundaries.',
+        tagline: 'In-tenant enterprise AI agents grounded natively in SharePoint, Teams, Outlook, Dynamics, and Power Platform.',
+        pros: [
+          'Inherits corporate Microsoft Entra permissions, DLP policies, and compliance automatically',
+          'Zero shadow IT — IT admins control every connector, audit log, and agent deployment',
+          'Deep native embedding inside Outlook, Teams, Excel, Word, and Power Automate',
+          'Copilot Studio enables no-code autonomous business agents triggered by emails/tickets'
+        ],
+        cons: [
+          'Expensive per-seat licensing ($30/user/mo adds up fast across large teams)',
+          '100% cloud-only — cannot be downloaded or run on local hardware',
+          'Tightly coupled to the Microsoft 365 ecosystem'
+        ],
+        canDo: [
+          'Draft proposals from SharePoint, triage Outlook/Teams messages, and update CRM/ERP records',
+          'Trigger autonomous Power Automate business approvals across enterprise apps',
+          'Enforce strict role-based data access so employees only see authorized files'
+        ],
+        cannotDo: [
+          'Run locally, offline, or outside Microsoft’s cloud infrastructure',
+          'Give developers full open-source control over underlying models and code'
+        ],
+        builderPreset: { caps: ['workflows', 'comms', 'rag'], hosting: 'cloud-managed', skill: 'nocode' }
+      },
+      {
+        id: 'lindy-zapier',
+        name: 'Lindy & Zapier AI Agents',
+        vendor: 'Lindy / Zapier',
+        category: 'No-Code Business Agents',
+        categoryGroup: 'workflow',
+        license: 'Proprietary Cloud SaaS',
+        pricingTier: 'budget',
+        costSummary: 'Free Tier · Paid from $20–$49/mo+',
+        costDetail: 'Freemium starter tiers; paid plans scale from ~$20–$49/mo based on tasks, credits, and connected seats.',
+        deploymentType: 'cloud-only',
+        cloudOnly: true,
+        runsLocally: false,
+        runsLocallyNote: '100% cloud-hosted SaaS running 24/7 on vendor servers.',
+        downloadOwnHardware: false,
+        downloadNote: 'Closed cloud SaaS — cannot be self-hosted or downloaded onto your own hardware.',
+        offlineCapable: false,
+        minHardware: 'Web Browser Only',
+        privacyPosture: 'Cloud-hosted with SOC2 compliance; third-party SaaS OAuth tokens stored in vendor cloud.',
+        tagline: 'No-code cloud AI employees that monitor Slack, email, meetings, and 6,000+ SaaS apps around the clock.',
+        pros: [
+          'Fastest setup for non-technical teams — connect Gmail/Slack/HubSpot in 2 minutes',
+          'Runs 24/7 in the cloud with built-in human approval checkpoints',
+          'Huge pre-built OAuth library (6,000+ apps via Zapier)',
+          'No servers, Docker, or API keys to manage'
+        ],
+        cons: [
+          'Cloud-only with recurring per-task costs that scale steeply at high volume',
+          'Cannot run on local hardware or access local-only private files safely',
+          'Vendor lock-in and limited custom code flexibility compared to n8n/LangGraph'
+        ],
+        canDo: [
+          'Triage customer support inboxes, qualify CRM leads, and schedule meetings automatically',
+          'Summarize calls and sync action items into Notion, Linear, Slack, and Salesforce',
+          'Operate continuously in the cloud with zero DevOps maintenance'
+        ],
+        cannotDo: [
+          'Be downloaded or run offline on your own hardware',
+          'Execute local shell commands or edit private local software repositories'
+        ],
+        builderPreset: { caps: ['workflows', 'comms', 'schedule'], hosting: 'cloud-managed', skill: 'nocode' }
+      }
+    ];
+
+    /* =========================================================================
+       2. GLOBAL STATE
+       ========================================================================= */
+    const CATEGORIES = [
+      { id: 'all', label: 'All Agents' },
+      { id: 'coding', label: 'Coding & Dev' },
+      { id: 'general', label: 'General & Browser' },
+      { id: 'personal', label: 'Personal & Local' },
+      { id: 'workflow', label: 'Visual Workflows' },
+      { id: 'framework', label: 'Code Frameworks' }
+    ];
+
+    const BUILDER_CAPABILITIES = [
+      { id: 'coding', label: 'Write, Test & Fix Code', icon: '💻' },
+      { id: 'browse', label: 'Browse Web & Fill Forms', icon: '🌐' },
+      { id: 'comms', label: 'Email, Calendar & Chat', icon: '💬' },
+      { id: 'rag', label: 'Search Private Docs (RAG)', icon: '📚' },
+      { id: 'workflows', label: 'Automate SaaS & APIs', icon: '⚡' },
+      { id: 'desktop', label: 'Control Local Files & Apps', icon: '🖥️' },
+      { id: 'schedule', label: 'Run 24/7 Scheduled Jobs', icon: '⏰' },
+      { id: 'multiagent', label: 'Multi-Agent Team Roles', icon: '🤝' }
+    ];
+
+    let state = {
+      activeTab: 'directory',
+      selectedCategory: 'all',
+      compareIds: ['claude-code', 'openclaw', 'n8n'], // Preloaded with a balanced Cloud/Hybrid/Local comparison
+      builderSelectedCaps: ['workflows', 'rag'],
+      currentBlueprint: null,
+      checkedSteps: {}
+    };
+
+    /* =========================================================================
+       3. THEME & NAVIGATION HELPERS
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem('agentatlas-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('agentatlas-theme', isDark ? 'dark' : 'light');
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav styles
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.id === `nav-${tabId}`;
+        btn.className = isActive
+          ? 'nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm'
+          : 'nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      // Update Mobile Nav styles
+      document.querySelectorAll('.mnav-tab').forEach(btn => {
+        const isActive = btn.id === `mnav-${tabId}`;
+        btn.className = isActive
+          ? 'mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white shadow-sm flex items-center gap-1.5'
+          : 'mnav-tab shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 flex items-center gap-1.5';
+      });
+
+      updateFloatingCompareBar();
+
+      if (tabId === 'compare') renderCompareTab();
+      if (tabId === 'calculator') updateTCO();
+      if (tabId === 'builder' && !state.currentBlueprint) generateBlueprint();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       4. UTILITY FUNCTIONS (BADGES, CLIPBOARD, TOAST, ESCAPING)
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getDeploymentBadge(agent) {
+      if (agent.deploymentType === 'downloadable-local') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Local / Own Hardware
+        </span>`;
+      }
+      if (agent.deploymentType === 'hybrid') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Local App + Cloud AI
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Cloud Only
+      </span>`;
+    }
+
+    function yesNoPill(val, yesText = 'Yes', noText = 'No') {
+      return val
+        ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">✓ ${yesText}</span>`
+        : `<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 dark:text-slate-500">✕ ${noText}</span>`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // Reliable clipboard copy compatible with sandboxed iframes
+    function copyText(text, label = 'Copied to clipboard!') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(label);
+      } catch (err) {
+        showToast('Unable to copy automatically — please select and copy manually.');
+      }
+    }
+
+    /* =========================================================================
+       5. DIRECTORY RENDERING & FILTERING
+       ========================================================================= */
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `<button onclick="selectCategory('${cat.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+          active
+            ? 'bg-brand-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }">${cat.label}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryPills();
+      renderDirectory();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-deployment').value = 'all';
+      document.getElementById('filter-pricing').value = 'all';
+      state.selectedCategory = 'all';
+      renderCategoryPills();
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const deployment = document.getElementById('filter-deployment').value;
+      const pricing = document.getElementById('filter-pricing').value;
+
+      const filtered = AGENTS.filter(a => {
+        if (state.selectedCategory !== 'all' && a.categoryGroup !== state.selectedCategory) return false;
+        if (deployment !== 'all' && a.deploymentType !== deployment) return false;
+        if (pricing !== 'all' && a.pricingTier !== pricing) return false;
+        if (query) {
+          const blob = [
+            a.name, a.vendor, a.category, a.tagline, a.license, a.costSummary,
+            a.minHardware, ...a.pros, ...a.cons, ...a.canDo, ...a.cannotDo
+          ].join(' ').toLowerCase();
+          if (!blob.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('results-count').textContent = `Showing ${filtered.length} of ${AGENTS.length} agents`;
+      const grid = document.getElementById('agents-grid');
+      const empty = document.getElementById('directory-empty');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(agent => {
+        const isCompared = state.compareIds.includes(agent.id);
+        return `
+          <article class="group bg-white dark:bg-slate-900 rounded-2xl border ${
+            isCompared ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-600'
+          } p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
+              <!-- Card Top Header -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(agent.vendor)} · ${escapeHtml(agent.category)}</span>
+                  <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug mt-0.5">${escapeHtml(agent.name)}</h3>
+                </div>
+                ${getDeploymentBadge(agent)}
+              </div>
+
+              <!-- Tagline -->
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(agent.tagline)}</p>
+
+              <!-- Hosting / Hardware Truth Grid -->
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-100 dark:border-slate-800/80 text-center">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Cloud Only</div>
+                  <div class="mt-0.5">${agent.cloudOnly ? '<span class="text-xs font-bold text-rose-600 dark:text-rose-400">Yes</span>' : '<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">No</span>'}</div>
+                </div>
+                <div class="border-x border-slate-200/70 dark:border-slate-800">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Run Locally</div>
+                  <div class="mt-0.5">${yesNoPill(agent.runsLocally)}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Own Hardware</div>
+                  <div class="mt-0.5">${yesNoPill(agent.downloadOwnHardware, 'Download', 'Cloud AI')}</div>
+                </div>
+              </div>
+
+              <!-- Cost Strip -->
+              <div class="flex items-center justify-between gap-2 text-xs px-3 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
+                <span class="font-semibold text-indigo-900 dark:text-indigo-200 shrink-0">Cost:</span>
+                <span class="font-mono text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 text-right truncate" title="${escapeHtml(agent.costSummary)}">${escapeHtml(agent.costSummary)}</span>
+              </div>
+
+              <!-- Quick Pro & Con Preview -->
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-start gap-1.5 text-slate-700 dark:text-slate-300">
+                  <span class="text-emerald-500 font-bold shrink-0 mt-0.5">+</span>
+                  <span class="line-clamp-2">${escapeHtml(agent.pros[0])}</span>
+                </div>
+                <div class="flex items-start gap-1.5 text-slate-600 dark:text-slate-400">
+                  <span class="text-rose-500 font-bold shrink-0 mt-0.5">−</span>
+                  <span class="line-clamp-2">${escapeHtml(agent.cons[0])}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button onclick="openAgentModal('${agent.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors">
+                Full Specs &amp; Limits
+              </button>
+              <button onclick="toggleCompare('${agent.id}')" class="py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                isCompared
+                  ? 'bg-brand-600 text-white hover:bg-brand-700'
+                  : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-500 hover:text-brand-600'
+              }">
+                ${isCompared ? '✓ Comparing' : '+ Compare'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. AGENT DETAIL MODAL
+       ========================================================================= */
+    function openAgentModal(agentId) {
+      const agent = AGENTS.find(a => a.id === agentId);
+      if (!agent) return;
+
+      const isCompared = state.compareIds.includes(agent.id);
+
+      document.getElementById('modal-header').innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">${escapeHtml(agent.vendor)} · ${escapeHtml(agent.license)}</span>
+            ${getDeploymentBadge(agent)}
+          </div>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(agent.name)}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">${escapeHtml(agent.tagline)}</p>
+        </div>
+        <button onclick="closeAgentModal()" aria-label="Close modal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+        </button>
+      `;
+
+      document.getElementById('modal-body').innerHTML = `
+        <!-- Cloud vs Local vs Own Hardware Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Hosting &amp; Own Hardware</div>
+            <ul class="text-xs space-y-2">
+              <li class="flex justify-between gap-2"><span class="text-slate-500">Cloud Only?</span><strong>${agent.cloudOnly ? 'Yes (Cloud SaaS only)' : 'No'}</strong></li>
+              <li class="flex justify-between gap-2"><span class="text-slate-500">Can Run Locally?</span>${yesNoPill(agent.runsLocally)}</li>
+              <li class="flex justify-between gap-2"><span class="text-slate-500">Download on Own Hardware?</span>${yesNoPill(agent.downloadOwnHardware, 'Yes (Full Stack)', 'No (Cloud Models)')}</li>
+              <li class="flex justify-between gap-2"><span class="text-slate-500">Works 100% Offline?</span>${yesNoPill(agent.offlineCapable, 'Yes (w/ Local LLM)', 'Requires Internet')}</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <strong>Note:</strong> ${escapeHtml(agent.downloadNote)}
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Cost, Hardware &amp; Privacy</div>
+            <p class="text-xs"><strong class="text-slate-800 dark:text-slate-200">Pricing:</strong> ${escapeHtml(agent.costDetail)}</p>
+            <p class="text-xs"><strong class="text-slate-800 dark:text-slate-200">Hardware Specs:</strong> ${escapeHtml(agent.minHardware)}</p>
+            <p class="text-xs"><strong class="text-slate-800 dark:text-slate-200">Privacy:</strong> ${escapeHtml(agent.privacyPosture)}</p>
+          </div>
+        </div>
+
+        <!-- Pros & Cons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2.5">Pros</h4>
+            <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              ${agent.pros.map(p => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">✓</span><span>${escapeHtml(p)}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2.5">Cons</h4>
+            <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              ${agent.cons.map(c => `<li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span>${escapeHtml(c)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- What It CAN Do vs CANNOT Do -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-2.5">What It CAN Do</h4>
+            <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              ${agent.canDo.map(item => `<li class="flex items-start gap-2"><span class="text-brand-500 font-bold">•</span><span>${escapeHtml(item)}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2.5">What It CANNOT Do</h4>
+            <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              ${agent.cannotDo.map(item => `<li class="flex items-start gap-2"><span class="text-amber-500 font-bold">!</span><span>${escapeHtml(item)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modal-footer').innerHTML = `
+        <button onclick="launchBuilderForAgent('${agent.id}')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors">
+          Generate Setup Guide for Similar Stack →
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCompare('${agent.id}'); openAgentModal('${agent.id}');" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-brand-500 transition-colors">
+            ${isCompared ? 'Remove from Compare' : '+ Add to Compare'}
+          </button>
+          <button onclick="closeAgentModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+            Close
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('agent-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAgentModal() {
+      const modal = document.getElementById('agent-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'agent-modal') closeAgentModal();
+    }
+
+    function launchBuilderForAgent(agentId) {
+      const agent = AGENTS.find(a => a.id === agentId);
+      closeAgentModal();
+      if (agent && agent.builderPreset) {
+        state.builderSelectedCaps = [...agent.builderPreset.caps];
+        const radio = document.querySelector(`input[name="builder-hosting"][value="${agent.builderPreset.hosting}"]`);
+        if (radio) radio.checked = true;
+        document.getElementById('builder-skill').value = agent.builderPreset.skill;
+        document.getElementById('builder-goal').value = `Set up an agent workflow similar to ${agent.name} for my needs.`;
+        renderBuilderCapabilities();
+      }
+      switchTab('builder');
+      generateBlueprint(true);
+    }
+
+    /* =========================================================================
+       7. SIDE-BY-SIDE COMPARISON LOGIC
+       ========================================================================= */
+    function toggleCompare(agentId) {
+      const idx = state.compareIds.indexOf(agentId);
+      if (idx > -1) {
+        state.compareIds.splice(idx, 1);
+        showToast('Removed from comparison');
+      } else {
+        if (state.compareIds.length >= 4) {
+          showToast('Maximum 4 agents can be compared at once. Remove one first.');
+          return;
+        }
+        state.compareIds.push(agentId);
+        showToast('Added to comparison matrix');
+      }
+      updateCompareBadges();
+      renderDirectory();
+      if (state.activeTab === 'compare') renderCompareTab();
+    }
+
+    function applyComparePreset(ids) {
+      state.compareIds = [...ids];
+      updateCompareBadges();
+      renderCompareTab();
+      renderDirectory();
+      showToast('Comparison preset loaded!');
+    }
+
+    function addAgentFromDropdown() {
+      const select = document.getElementById('add-compare-select');
+      const id = select.value;
+      if (!id) return;
+      if (!state.compareIds.includes(id)) {
+        if (state.compareIds.length >= 4) {
+          showToast('Max 4 agents reached — remove one to add another.');
+        } else {
+          state.compareIds.push(id);
+          updateCompareBadges();
+          renderCompareTab();
+          renderDirectory();
+        }
+      }
+      select.value = '';
+    }
+
+    function updateCompareBadges() {
+      const count = state.compareIds.length;
+      document.getElementById('compare-count-badge').textContent = count;
+      document.getElementById('mcompare-count-badge').textContent = count;
+      updateFloatingCompareBar();
+    }
+
+    function updateFloatingCompareBar() {
+      const bar = document.getElementById('floating-compare-bar');
+      const text = document.getElementById('floating-compare-text');
+      if (state.activeTab === 'directory' && state.compareIds.length >= 2) {
+        text.textContent = `${state.compareIds.length} agents selected for comparison`;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function renderCompareTab() {
+      // Populate dropdown with unselected agents
+      const select = document.getElementById('add-compare-select');
+      select.innerHTML = `<option value="">+ Add an agent to compare...</option>` +
+        AGENTS.filter(a => !state.compareIds.includes(a.id))
+          .map(a => `<option value="${a.id}">${escapeHtml(a.name)} (${escapeHtml(a.vendor)})</option>`)
+          .join('');
+
+      const selectedAgents = state.compareIds.map(id => AGENTS.find(a => a.id === id)).filter(Boolean);
+
+      // Selected chips
+      document.getElementById('compare-selected-pills').innerHTML = selectedAgents.length
+        ? selectedAgents.map(a => `
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-xs font-bold text-brand-800 dark:text-brand-200">
+              ${escapeHtml(a.name)}
+              <button onclick="toggleCompare('${a.id}')" class="hover:text-rose-500 transition-colors" aria-label="Remove ${escapeHtml(a.name)}">✕</button>
+            </span>
+          `).join('')
+        : `<span class="text-xs text-slate-500">No agents selected. Pick a preset above or use the dropdown.</span>`;
+
+      const table = document.getElementById('compare-table');
+      if (selectedAgents.length === 0) {
+        table.innerHTML = `<tr><td class="p-10 text-center text-sm text-slate-500">Select at least one agent above to view the comparison matrix.</td></tr>`;
+        return;
+      }
+
+      const rows = [
+        {
+          label: 'Category & License',
+          render: a => `<div class="font-semibold text-xs">${escapeHtml(a.category)}</div><div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(a.license)}</div>`
+        },
+        {
+          label: 'Pricing & Costs',
+          render: a => `<div class="font-mono text-xs font-bold text-brand-700 dark:text-brand-300">${escapeHtml(a.costSummary)}</div><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(a.costDetail)}</p>`
+        },
+        {
+          label: 'Cloud Only?',
+          render: a => a.cloudOnly
+            ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">Yes — Cloud Only</span>`
+            : `<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">No</span>`
+        },
+        {
+          label: 'Can Run Locally?',
+          render: a => `<div>${yesNoPill(a.runsLocally, 'Yes', 'No')}</div><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(a.runsLocallyNote)}</p>`
+        },
+        {
+          label: 'Download on Own Hardware?',
+          render: a => `<div>${yesNoPill(a.downloadOwnHardware, 'Yes — Full Local Stack', 'No — Cloud Models Only')}</div><p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(a.downloadNote)}</p>`
+        },
+        {
+          label: 'Works 100% Offline?',
+          render: a => yesNoPill(a.offlineCapable, 'Yes (w/ Ollama / vLLM)', 'No (Needs Internet)')
+        },
+        {
+          label: 'Hardware Requirements',
+          render: a => `<span class="text-xs text-slate-700 dark:text-slate-300">${escapeHtml(a.minHardware)}</span>`
+        },
+        {
+          label: 'Privacy & Data Residency',
+          render: a => `<span class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(a.privacyPosture)}</span>`
+        },
+        {
+          label: 'Key Pros',
+          render: a => `<ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">${a.pros.map(p => `<li class="flex gap-1.5"><span class="text-emerald-500 font-bold">✓</span><span>${escapeHtml(p)}</span></li>`).join('')}</ul>`
+        },
+        {
+          label: 'Key Cons',
+          render: a => `<ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">${a.cons.map(c => `<li class="flex gap-1.5"><span class="text-rose-500 font-bold">✕</span><span>${escapeHtml(c)}</span></li>`).join('')}</ul>`
+        },
+        {
+          label: 'What It CAN Do',
+          render: a => `<ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">${a.canDo.map(i => `<li class="flex gap-1.5"><span class="text-brand-500 font-bold">•</span><span>${escapeHtml(i)}</span></li>`).join('')}</ul>`
+        },
+        {
+          label: 'What It CANNOT Do',
+          render: a => `<ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">${a.cannotDo.map(i => `<li class="flex gap-1.5"><span class="text-amber-500 font-bold">!</span><span>${escapeHtml(i)}</span></li>`).join('')}</ul>`
+        }
+      ];
+
+      table.innerHTML = `
+        <thead>
+          <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70">
+            <th class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 p-4 w-44 text-xs font-extrabold uppercase tracking-wider text-slate-500 border-r border-slate-200 dark:border-slate-800">
+              Criteria
+            </th>
+            ${selectedAgents.map(a => `
+              <th class="p-4 align-top min-w-[210px] border-r last:border-r-0 border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(a.vendor)}</div>
+                    <div class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHtml(a.name)}</div>
+                  </div>
+                  <button onclick="toggleCompare('${a.id}')" class="text-slate-400 hover:text-rose-500 text-xs p-1" title="Remove">✕</button>
+                </div>
+                <div class="mt-2">${getDeploymentBadge(a)}</div>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+          ${rows.map(row => `
+            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-colors">
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 p-4 align-top text-xs font-bold text-slate-700 dark:text-slate-200 border-r border-slate-200 dark:border-slate-800">
+                ${row.label}
+              </td>
+              ${selectedAgents.map(a => `
+                <td class="p-4 align-top border-r last:border-r-0 border-slate-100 dark:border-slate-800/70">
+                  ${row.render(a)}
+                </td>
+              `).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* =========================================================================
+       8. CLOUD VS LOCAL HARDWARE TCO CALCULATOR
+       ========================================================================= */
+    function updateTCO() {
+      const users = parseInt(document.getElementById('calc-users').value, 10);
+      const tokensM = parseInt(document.getElementById('calc-tokens').value, 10);
+      const cloudTier = document.getElementById('calc-cloud-tier').value;
+      const hwTier = document.getElementById('calc-hardware').value;
+
+      document.getElementById('val-users').textContent = users === 1 ? '1 user' : `${users} users`;
+      document.getElementById('val-tokens').textContent = `${tokensM}M tokens/mo`;
+
+      // Cloud Monthly Calculation
+      let cloudMo = 0;
+      if (cloudTier === 'sub20') cloudMo = users * 20;
+      else if (cloudTier === 'sub100') cloudMo = users * 100;
+      else cloudMo = tokensM * 8; // ~$8 per 1M blended frontier tokens
+
+      // Hardware upfront & monthly electricity
+      const hwSpecs = {
+        existing: { upfront: 0, powerMo: 10 },
+        gpu24: { upfront: 2400, powerMo: 22 },
+        mac64: { upfront: 2800, powerMo: 12 },
+        spark128: { upfront: 6950, powerMo: 45 }
+      };
+      const hw = hwSpecs[hwTier];
+      const localMoAmort = Math.round((hw.upfront / 36) + hw.powerMo);
+
+      const cloud36 = cloudMo * 36;
+      const local36 = hw.upfront + (hw.powerMo * 36);
+      const hybrid36 = Math.round(local36 + (cloud36 * 0.25)); // Own hardware + 25% cloud escalation for hard reasoning
+
+      // Payback months
+      const netMonthlySavings = cloudMo - hw.powerMo;
+      let paybackText = 'Immediate';
+      let verdictShort = 'Already own hardware';
+      if (hw.upfront > 0) {
+        if (netMonthlySavings <= 0) {
+          paybackText = 'Never';
+          verdictShort = 'Cloud is cheaper at this scale';
+        } else {
+          const months = Math.ceil(hw.upfront / netMonthlySavings);
+          paybackText = months > 60 ? '5+ yrs' : `${months} mo`;
+          verdictShort = months <= 18 ? 'Fast local ROI' : months <= 36 ? 'Pays back within 3 yrs' : 'Cloud cheaper unless privacy needed';
+        }
+      }
+
+      const fmt = n => '$' + Math.round(n).toLocaleString();
+
+      document.getElementById('res-cloud-mo').textContent = fmt(cloudMo);
+      document.getElementById('res-cloud-yr').textContent = `${fmt(cloudMo * 12)} / year`;
+      document.getElementById('res-local-mo').textContent = fmt(localMoAmort);
+      document.getElementById('res-local-yr').textContent = `Upfront ${fmt(hw.upfront)} + $${hw.powerMo}/mo power`;
+      document.getElementById('res-payback').textContent = paybackText;
+      document.getElementById('res-verdict-short').textContent = verdictShort;
+
+      const max36 = Math.max(cloud36, local36, hybrid36, 100);
+      document.getElementById('bar-cloud-label').textContent = fmt(cloud36);
+      document.getElementById('bar-local-label').textContent = fmt(local36);
+      document.getElementById('bar-hybrid-label').textContent = fmt(hybrid36);
+
+      document.getElementById('bar-cloud-fill').style.width = `${Math.max(4, Math.round((cloud36 / max36) * 100))}%`;
+      document.getElementById('bar-local-fill').style.width = `${Math.max(4, Math.round((local36 / max36) * 100))}%`;
+      document.getElementById('bar-hybrid-fill').style.width = `${Math.max(4, Math.round((hybrid36 / max36) * 100))}%`;
+
+      // Recommendation copy
+      const recBox = document.getElementById('tco-recommendation-box');
+      if (local36 < cloud36 * 0.75) {
+        recBox.innerHTML = `<strong>Recommendation: Own Hardware or Hybrid Wins.</strong> Over 3 years, running downloadable agents locally saves roughly <strong>${fmt(cloud36 - local36)}</strong> compared to cloud plans. For the best quality-to-cost ratio, route 80% of routine work to local models (Ollama/vLLM) and escalate only the hardest 20% to a frontier API.`;
+      } else if (cloud36 < local36) {
+        recBox.innerHTML = `<strong>Recommendation: Cloud Wins on Cost (Unless Privacy Is Mandatory).</strong> At ${users} user(s) and ${tokensM}M tokens/mo, cloud subscriptions cost <strong>${fmt(local36 - cloud36)} less</strong> over 3 years than buying dedicated hardware—while giving you faster frontier models and zero maintenance. Choose local only if strict privacy/offline ownership is your top priority.`;
+      } else {
+        recBox.innerHTML = `<strong>Recommendation: Close Break-Even — Go Hybrid.</strong> Both approaches cost nearly the same over 3 years. Start with a self-hosted agent framework (like <strong>n8n</strong>, <strong>Cline</strong>, or <strong>OpenClaw</strong>) paired with cloud APIs today so you can seamlessly switch to local hardware anytime with zero lock-in.`;
+      }
+    }
+
+    /* =========================================================================
+       9. CUSTOM AI AGENT BUILDER (BLUEPRINT ENGINE + OPTIONAL GEMINI ENHANCER)
+       ========================================================================= */
+    function renderBuilderCapabilities() {
+      const container = document.getElementById('builder-capabilities');
+      container.innerHTML = BUILDER_CAPABILITIES.map(cap => {
+        const active = state.builderSelectedCaps.includes(cap.id);
+        return `
+          <button type="button" onclick="toggleBuilderCap('${cap.id}')" class="flex items-center gap-2 p-2.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+            active
+              ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/60 text-brand-800 dark:text-brand-200 shadow-sm'
+              : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-brand-400'
+          }">
+            <span class="text-base leading-none">${cap.icon}</span>
+            <span class="leading-tight">${cap.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleBuilderCap(capId) {
+      const idx = state.builderSelectedCaps.indexOf(capId);
+      if (idx > -1) {
+        if (state.builderSelectedCaps.length === 1) {
+          showToast('Keep at least one capability selected.');
+          return;
+        }
+        state.builderSelectedCaps.splice(idx, 1);
+      } else {
+        state.builderSelectedCaps.push(capId);
+      }
+      renderBuilderCapabilities();
+      generateBlueprint();
+    }
+
+    // Core Deterministic Recommendation & Step-by-Step Generator
+    function buildDeterministicBlueprint() {
+      const caps = state.builderSelectedCaps;
+      const hosting = document.querySelector('input[name="builder-hosting"]:checked')?.value || 'self-host-api';
+      const skill = document.getElementById('builder-skill').value;
+      const hardware = document.getElementById('builder-hardware').value;
+      const customGoal = document.getElementById('builder-goal').value.trim();
+
+      const has = id => caps.includes(id);
+
+      // Determine Local Model suggestion based on hardware
+      const localModelMap = {
+        laptop: { model: 'qwen3:8b', vram: '8–16GB RAM (CPU/iGPU)', note: 'Fast lightweight model suitable for standard laptops.' },
+        mac: { model: 'qwen3:32b', vram: '32–64GB Unified Memory', note: 'Sweet-spot reasoning & tool-calling model on Apple Silicon.' },
+        gpu: { model: 'qwen3:32b', vram: '24GB+ VRAM (RTX 3090/4090/5090)', note: 'Full GPU offload for fast local tool calling.' },
+        vps: { model: 'llama3.3:70b-instruct-q4_K_M', vram: 'Server GPU / 48GB+ VRAM', note: 'High-accuracy server deployment via Ollama or vLLM.' }
+      };
+      const localModel = localModelMap[hardware] || localModelMap.mac;
+
+      let stackName = '';
+      let runnerUp = '';
+      let badge = '';
+      let estCost = '';
+      let summary = '';
+      let steps = [];
+      let configFilename = '';
+      let configCode = '';
+      let securityTips = [];
+
+      // Routing logic based on user needs
+      if (hosting === 'cloud-managed') {
+        if (has('coding') && !has('workflows') && !has('comms')) {
+          stackName = 'Claude Code (Pro/Max) + GitHub Copilot';
+          runnerUp = 'OpenAI Codex or Devin';
+          badge = 'Cloud-Managed Coding';
+          estCost = '$20/month (zero hardware needed)';
+          summary = 'Zero-infrastructure frontier coding agent setup that edits local repos via CLI/IDE while offloading all heavy compute to cloud models.';
+          steps = [
+            { title: 'Install Node.js (v20+) & Claude Code CLI', desc: 'Install the official terminal agent on your machine.', cmd: 'npm install -g @anthropic-ai/claude-code' },
+            { title: 'Authenticate Your Account', desc: 'Navigate to your project folder and launch Claude Code to sign in with your Claude Pro/Max or API account.', cmd: 'cd your-project-folder\nclaude' },
+            { title: 'Add Project Context (CLAUDE.md)', desc: 'Run /init inside Claude Code so the agent learns your tech stack, test commands, and coding conventions.', cmd: '/init' },
+            { title: 'Attach MCP Tools (Optional)', desc: 'Connect GitHub, Postgres, or browser tools using Model Context Protocol so the agent can inspect tickets and docs.', cmd: 'claude mcp add github -- npx -y @modelcontextprotocol/server-github' },
+            { title: 'Test Your First Autonomous Task', desc: 'Ask the agent to inspect a bug, write a failing test, implement the fix, and verify tests pass before committing.', cmd: '' }
+          ];
+          configFilename = 'CLAUDE.md';
+          configCode = `# Project Agent Instructions\n\n## Goal\n${customGoal || 'Assist with writing, testing, and refactoring application code safely.'}\n\n## Commands\n- Run tests: \`npm test\`\n- Lint code: \`npm run lint\`\n- Build project: \`npm run build\`\n\n## Guardrails\n1. Always run the test suite before proposing final changes.\n2. Never commit secrets, .env files, or destructive DB migrations without explicit approval.\n3. Keep diffs minimal and well-commented.`;
+          securityTips = ['Keep approval prompts enabled for bash commands that touch production or delete files.', 'Never paste production API keys directly into chat prompts; use local .env files.'];
+        } else if (has('browse') && !has('workflows')) {
+          stackName = 'Manus 2.0 or ChatGPT Work (Cloud Browser)';
+          runnerUp = 'Perplexity Computer';
+          badge = 'Zero-Setup Cloud Autonomous';
+          estCost = '$20/month subscription';
+          summary = 'Best zero-setup choice for web research, form filling, and finished deliverables running in an isolated cloud sandbox.';
+          steps = [
+            { title: 'Create Account & Enable Cloud Browser / Workspace', desc: 'Sign up for Manus Pro ($20/mo) or ChatGPT Plus ($20/mo) and select the Cloud Browser / Agent workspace mode.', cmd: '' },
+            { title: 'Define Reusable System Instructions & Output Format', desc: 'Specify exact deliverables (e.g., CSV schema, PDF report sections, citation requirements) so the agent avoids rambling.', cmd: '' },
+            { title: 'Configure Connected Apps & Approval Rules', desc: 'Authorize read-only connectors first (Google Drive, Notion, Gmail) and keep "Ask before irreversible actions" enabled.', cmd: '' },
+            { title: 'Run a Dry-Run Prompt & Review Replay Log', desc: 'Test on a non-sensitive task, inspect the cloud browser step replay, and save the winning prompt as a recurring automation.', cmd: '' }
+          ];
+          configFilename = 'agent-prompt-template.txt';
+          configCode = `ROLE: Autonomous Research & Operations Agent\n\nOBJECTIVE:\n${customGoal || 'Research target topics across the web, verify facts from primary sources, and produce a clean structured report.'}\n\nCONSTRAINTS:\n- Pause and ask for confirmation before submitting any web form, sending emails, or making purchases.\n- Cite every external URL used.\n- Output final results as both a summary table and downloadable CSV/Markdown.`;
+          securityTips = ['Never enter banking passwords or master SSO credentials into a cloud browser agent.', 'Use dedicated low-privilege service accounts for automated web logins.'];
+        } else {
+          stackName = 'n8n Cloud or Lindy / Zapier AI Agents';
+          runnerUp = 'Dify Cloud or Microsoft Copilot Studio';
+          badge = 'No-Code Cloud Automation';
+          estCost = '$20–$49/month (Scales by runs)';
+          summary = '24/7 cloud-hosted automation connecting your email, Slack, calendar, documents, and SaaS tools with zero server maintenance.';
+          steps = [
+            { title: 'Sign Up & Create Your First AI Agent Workflow', desc: 'Create an n8n Cloud (€20/mo) or Lindy workspace and start a new workflow with an AI Agent node.', cmd: '' },
+            { title: 'Add Your Trigger (Schedule, Email, Slack, or Webhook)', desc: 'Choose what wakes your agent up—for example, "On New Gmail Message" or "Every Friday at 9:00 AM".', cmd: '' },
+            { title: 'Connect Your LLM Provider & Tools', desc: 'Attach an OpenAI, Anthropic, or Gemini chat model, then wire tool nodes (Google Sheets, Slack, Notion, HTTP Request).', cmd: '' },
+            { title: 'Add Human-in-the-Loop Approval', desc: 'Insert a Slack/Email approval step before the agent sends external messages or modifies billing/CRM data.', cmd: '' },
+            { title: 'Activate & Monitor Execution Logs', desc: 'Toggle the workflow to Active and review the first 5 automated runs in the Execution History tab.', cmd: '' }
+          ];
+          configFilename = 'agent-system-prompt.md';
+          configCode = `You are a reliable operations AI agent.\n\nPrimary Mission:\n${customGoal || 'Automate incoming business workflows across connected SaaS tools accurately.'}\n\nTool Rules:\n1. Always search existing records before creating duplicates.\n2. If confidence is below 90% or information is missing, send a clarification message to the human operator instead of guessing.\n3. Log every completed action with a timestamp and summary.`;
+          securityTips = ['Scope OAuth app permissions to least-privilege (e.g., specific folders or calendars).', 'Set a hard monthly token/spend cap on your connected LLM API key.'];
+        }
+      } else if (has('comms') || has('desktop')) {
+        // Personal / Always-on Assistant (Local or Self-Hosted + API)
+        const isOffline = hosting === 'local-offline';
+        stackName = has('comms')
+          ? `OpenClaw + ${isOffline ? `Ollama (${localModel.model})` : 'Claude / OpenAI API'}`
+          : `Goose Desktop + ${isOffline ? `Ollama (${localModel.model})` : 'Cloud API + MCP'}`;
+        runnerUp = 'Hermes Agent (for self-improving cron workflows)';
+        badge = isOffline ? '100% Local & Offline Hardware' : 'Self-Hosted Local + Frontier API';
+        estCost = isOffline ? '$0/month (Uses your own hardware)' : '$10–$30/month API usage ($0 software)';
+        summary = `Runs directly on your ${hardware} machine with full control over files, schedules, and messaging channels while keeping your setup 100% open-source.`;
+        steps = [
+          ...(isOffline ? [
+            { title: 'Install Ollama & Download Your Local Model', desc: `Install Ollama from ollama.com, then pull ${localModel.model} (${localModel.vram}).`, cmd: `curl -fsSL https://ollama.com/install.sh | sh\nollama pull ${localModel.model}` }
+          ] : [
+            { title: 'Create a Scoped Cloud LLM API Key', desc: 'Generate an API key from Anthropic, OpenAI, or Google AI Studio and set a monthly spending cap (e.g., $25/mo).', cmd: 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' }
+          ]),
+          { title: has('comms') ? 'Install OpenClaw with Docker Sandboxing' : 'Install Goose Desktop / CLI', desc: has('comms') ? 'Install OpenClaw locally and enable container sandboxing so shell tools stay isolated.' : 'Download the native Goose desktop app or install the Rust CLI.', cmd: has('comms') ? 'npm install -g openclaw\nopenclaw onboard --sandbox docker' : 'curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh | bash' },
+          { title: 'Configure Your Model Endpoint', desc: isOffline ? 'Point the agent directly to your local Ollama server (http://localhost:11434) for 100% offline execution.' : 'Select your preferred frontier model provider in the configuration wizard.', cmd: isOffline ? 'openclaw config set provider ollama\nopenclaw config set model ' + localModel.model : 'openclaw config set provider anthropic' },
+          { title: 'Connect Messaging & Tool Integrations (MCP)', desc: 'Pair Telegram/Slack/WhatsApp or local file/calendar MCP servers using read-only scopes first.', cmd: has('comms') ? 'openclaw channels add telegram\nopenclaw skills install calendar-readonly' : 'goose configure' },
+          { title: 'Start Daemon & Verify Sandbox Limits', desc: 'Launch the agent, send a test request, and confirm it prompts before running destructive commands.', cmd: has('comms') ? 'openclaw start' : 'goose session' }
+        ];
+        configFilename = 'agent-config.yaml';
+        configCode = `# Self-Hosted Personal Agent Configuration\nagent:\n  name: "PersonalOpsAgent"\n  goal: "${(customGoal || 'Manage local files, daily schedules, and messaging workflows privately.').replace(/"/g, "'")}"\n  sandbox:\n    mode: "docker" # Isolates shell & file tools\n    allow_network: ${!isOffline}\nmodel:\n  provider: "${isOffline ? 'ollama' : 'anthropic'}"\n  base_url: "${isOffline ? 'http://localhost:11434/v1' : 'https://api.anthropic.com'}"\n  name: "${isOffline ? localModel.model : 'claude-sonnet-5-5'}"\npermissions:\n  require_human_approval:\n    - "send_external_email"\n    - "delete_file"\n    - "execute_sudo"`;
+        securityTips = [
+          'Always enable Docker sandboxing before connecting external chat channels (Telegram/WhatsApp) to guard against prompt injection.',
+          'Audit any third-party skills/plugins before granting access to your inbox or local home directory.'
+        ];
+      } else if (skill === 'nocode' || (has('workflows') && !has('coding'))) {
+        // Self-Hosted Visual Builder (n8n or Dify)
+        const useDify = has('rag') && !has('workflows');
+        const isOffline = hosting === 'local-offline';
+        stackName = `${useDify ? 'Dify (Self-Hosted Docker)' : 'n8n AI Agents (Self-Hosted Docker)'} + ${isOffline ? `Ollama (${localModel.model})` : 'Cloud LLM API'}`;
+        runnerUp = useDify ? 'n8n Self-Hosted or Open WebUI' : 'Dify Self-Hosted';
+        badge = isOffline ? '100% Local Visual Stack' : 'Self-Hosted Visual + Cloud API';
+        estCost = isOffline ? '$0/month (Own Hardware)' : '$5–$25/month API costs ($0 software)';
+        summary = `Visual drag-and-drop AI agent builder hosted on your own hardware via Docker, combining ${useDify ? 'private document RAG' : '400+ workflow integrations'} with total data ownership.`;
+        steps = [
+          { title: 'Install Docker Desktop (or Docker Engine on Linux)', desc: 'Docker lets you launch the entire self-hosted agent platform in one reproducible command.', cmd: 'docker --version && docker compose version' },
+          ...(isOffline ? [
+            { title: 'Start Local Ollama & Pull Model', desc: `Download ${localModel.model} locally so your visual workflows never send private data to the cloud.`, cmd: `ollama pull ${localModel.model}\nollama pull nomic-embed-text` }
+          ] : []),
+          { title: useDify ? 'Clone & Launch Dify Community Stack' : 'Launch Self-Hosted n8n via Docker Compose', desc: 'Save the starter docker-compose.yml below and boot the container stack.', cmd: useDify ? 'git clone https://github.com/langgenius/dify.git\ncd dify/docker && cp .env.example .env\ndocker compose up -d' : 'docker compose up -d' },
+          { title: 'Open Local Web Studio & Wire Your Agent', desc: `Visit http://localhost:${useDify ? '80' : '5678'}, create your local admin account, and add an AI Agent node connected to ${isOffline ? 'http://host.docker.internal:11434' : 'your Cloud API key'}.`, cmd: '' },
+          { title: 'Attach Knowledge Base / Tools & Test End-to-End', desc: 'Upload sample private documents or connect webhook/app nodes, then run a manual test execution to inspect every step.', cmd: '' }
+        ];
+        configFilename = 'docker-compose.yml';
+        configCode = `services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n:latest\n    container_name: local-ai-agent-n8n\n    restart: unless-stopped\n    ports:\n      - "5678:5678"\n    environment:\n      - N8N_HOST=localhost\n      - GENERIC_TIMEZONE=America/New_York\n      - OLLAMA_HOST=http://host.docker.internal:11434\n    extra_hosts:\n      - "host.docker.internal:host-gateway"\n    volumes:\n      - n8n_data:/home/node/.n8n\n\nvolumes:\n  n8n_data:\n# Custom Goal: ${customGoal || 'Self-hosted visual AI workflow & RAG agent'}`;
+        securityTips = [
+          'Bind self-hosted web dashboards to localhost (127.0.0.1) or protect them behind Tailscale/Cloudflare Tunnel—never expose port 5678 raw to the public internet.',
+          'Back up your Docker volumes (n8n_data / Postgres) weekly.'
+        ];
+      } else if (has('coding')) {
+        // Developer Coding Stack (Local or Self-Hosted + API)
+        const isOffline = hosting === 'local-offline';
+        const useOpenHands = has('browse') || has('multiagent');
+        stackName = useOpenHands
+          ? `OpenHands (Docker) + ${isOffline ? `Ollama (${localModel.model})` : 'Claude / GPT / Gemini API'}`
+          : `Cline (VS Code) or Aider + ${isOffline ? `Ollama (${localModel.model})` : 'OpenRouter / Frontier API'}`;
+        runnerUp = useOpenHands ? 'Cline + Browser Use' : 'OpenHands or Claude Code';
+        badge = isOffline ? '100% Local Coding Agent' : 'Local IDE Agent + Frontier API';
+        estCost = isOffline ? '$0/month (Own GPU/Mac)' : '$15–$50/month API usage ($0 software)';
+        summary = `Open-source coding agent running directly on your hardware with complete model freedom, Git safety, and zero vendor lock-in.`;
+        steps = [
+          ...(isOffline ? [
+            { title: 'Install Ollama & Pull Coding-Capable Model', desc: `Pull ${localModel.model} and raise context length to 32k+ for multi-file codebase awareness.`, cmd: `ollama pull ${localModel.model}` }
+          ] : [
+            { title: 'Configure Your Model API Key', desc: 'Use Anthropic, OpenAI, Gemini, or OpenRouter so you can switch models freely without changing tools.', cmd: 'export OPENROUTER_API_KEY="sk-or-your-key"' }
+          ]),
+          { title: useOpenHands ? 'Run OpenHands in Isolated Docker Sandbox' : 'Install Cline (VS Code) or Aider (Terminal)', desc: useOpenHands ? 'OpenHands gives the coding agent its own isolated bash shell and browser container.' : 'Install Cline from the VS Code Marketplace or install Aider via pip/uv.', cmd: useOpenHands ? 'docker run -it --rm --pull=always \\\n  -e SANDBOX_RUNTIME_CONTAINER_IMAGE=docker.all-hands.dev/all-hands-ai/runtime:latest \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -p 3000:3000 \\\n  docker.all-hands.dev/all-hands-ai/openhands:latest' : 'pip install aider-chat\n# Or search "Cline" in VS Code Extensions' },
+          { title: 'Point to Local Repo & Set Model Settings', desc: isOffline ? 'Select Ollama as provider (http://localhost:11434) and pick ' + localModel.model : 'Enter your API key and select your primary reasoning model.', cmd: useOpenHands ? '# Open http://localhost:3000 in your browser' : (isOffline ? `aider --model ollama_chat/${localModel.model}` : 'aider --model sonnet') },
+          { title: 'Enable Auto-Test Verification & Git Checkpoints', desc: 'Configure the agent to automatically run your test suite after edits and commit to a feature branch.', cmd: 'git checkout -b agent/feature-branch' }
+        ];
+        configFilename = '.aider.conf.yml';
+        configCode = `# Local Coding Agent Configuration\nmodel: ${isOffline ? `ollama_chat/${localModel.model}` : 'anthropic/claude-sonnet-5-5'}\nauto-commits: true\nauto-test: true\ntest-cmd: "npm test"\nmap-tokens: 2048\n# Custom Goal: ${customGoal || 'Autonomous local software engineering with Git diff safety'}`;
+        securityTips = [
+          'Always work on a dedicated Git branch so you can revert any agent edits cleanly with git reset.',
+          'Never auto-approve destructive shell commands like rm -rf, curl | bash, or database drops.'
+        ];
+      } else {
+        // Multi-Agent / RAG / Browser Developer Framework (CrewAI or LangGraph)
+        const isOffline = hosting === 'local-offline';
+        const useLangGraph = has('workflows') || has('schedule');
+        stackName = `${useLangGraph ? 'LangGraph (Python)' : 'CrewAI (Python)'}${has('browse') ? ' + Browser Use' : ''} + ${isOffline ? `Ollama (${localModel.model})` : 'Cloud LLM API'}`;
+        runnerUp = useLangGraph ? 'CrewAI or Pydantic AI' : 'LangGraph or OpenAI Agents SDK';
+        badge = isOffline ? '100% Local Code Framework' : 'Self-Hosted Framework + API';
+        estCost = isOffline ? '$0/month (Own Hardware)' : 'Pay-as-you-go API ($5–$40/mo)';
+        summary = `Fully customizable, MIT-licensed Python multi-agent stack you own end-to-end—ideal for custom tools, private RAG, and deterministic production reliability.`;
+        steps = [
+          { title: 'Set Up Python 3.11+ Virtual Environment', desc: 'Use uv or venv to keep your agent dependencies clean and reproducible.', cmd: 'mkdir my-ai-agent && cd my-ai-agent\npython3 -m venv .venv && source .venv/bin/activate' },
+          { title: 'Install Framework & Tool Packages', desc: `Install ${useLangGraph ? 'LangGraph + LangChain' : 'CrewAI'}${has('browse') ? ' and browser-use (Playwright)' : ''}.`, cmd: useLangGraph ? `pip install langgraph langchain-ollama langchain-anthropic${has('browse') ? ' browser-use playwright && playwright install chromium' : ''}` : `pip install crewai crewai-tools${has('browse') ? ' browser-use playwright && playwright install chromium' : ''}` },
+          ...(isOffline ? [
+            { title: 'Start Local Ollama Server & Pull Model', desc: `Pull ${localModel.model} so all agent turns stay 100% local and free.`, cmd: `ollama pull ${localModel.model}` }
+          ] : [
+            { title: 'Export Your LLM API Key', desc: 'Store your key in a .env file (never commit .env to Git).', cmd: 'echo "OPENAI_API_KEY=sk-your-key" > .env' }
+          ]),
+          { title: 'Save & Run the Starter Agent Script', desc: 'Copy the starter agent.py file below, customize the tools/prompts, and run it locally.', cmd: 'python agent.py' },
+          { title: 'Add Persistence, Evaluation & Scheduling', desc: 'Attach SQLite/Postgres checkpointing for durability and run via cron or Docker for 24/7 execution.', cmd: '' }
+        ];
+        configFilename = 'agent.py';
+        configCode = useLangGraph
+          ? `"""Starter LangGraph Agent (${isOffline ? '100% Local Ollama' : 'Cloud API'})"""\nfrom typing import Annotated, TypedDict\nfrom langgraph.graph import StateGraph, START, END\nfrom langgraph.graph.message import add_messages\n${isOffline ? 'from langchain_ollama import ChatOllama' : 'from langchain_anthropic import ChatAnthropic'}\n\nclass AgentState(TypedDict):\n    messages: Annotated[list, add_messages]\n\nllm = ${isOffline ? `ChatOllama(model="${localModel.model}", temperature=0)` : 'ChatAnthropic(model="claude-sonnet-5-5", temperature=0)'}\n\ndef reason_node(state: AgentState):\n    response = llm.invoke(state["messages"])\n    return {"messages": [response]}\n\nbuilder = StateGraph(AgentState)\nbuilder.add_node("agent", reason_node)\nbuilder.add_edge(START, "agent")\nbuilder.add_edge("agent", END)\ngraph = builder.compile()\n\nif __name__ == "__main__":\n    goal = """${(customGoal || 'Analyze our latest metrics and outline a 3-step action plan.').replace(/"/g, "'")}"""\n    result = graph.invoke({"messages": [("user", goal)]})\n    print(result["messages"][-1].content)\n`
+          : `"""Starter CrewAI Multi-Agent Team (${isOffline ? '100% Local Ollama' : 'Cloud API'})"""\nfrom crewai import Agent, Task, Crew, LLM\n\nllm = LLM(\n    model="${isOffline ? `ollama/${localModel.model}` : 'anthropic/claude-sonnet-5-5'}",\n    ${isOffline ? 'base_url="http://localhost:11434"' : '# Uses ANTHROPIC_API_KEY from environment'}\n)\n\nresearcher = Agent(\n    role="Senior Research Specialist",\n    goal="Gather accurate facts and structured insights for the mission",\n    backstory="Meticulous analyst who verifies every source.",\n    llm=llm,\n    verbose=True\n)\n\nexecutor = Agent(\n    role="Action & Deliverable Builder",\n    goal="Turn research into a crisp, ready-to-use final deliverable",\n    backstory="Pragmatic specialist focused on clarity and execution.",\n    llm=llm,\n    verbose=True\n)\n\ntask1 = Task(\n    description="""${(customGoal || 'Research the top options for our goal and summarize key trade-offs.').replace(/"/g, "'")}""",\n    expected_output="Structured bullet findings with concrete details.",\n    agent=researcher\n)\n\ntask2 = Task(\n    description="Draft the final polished deliverable based on the researcher findings.",\n    expected_output="Clear, actionable final report in Markdown.",\n    agent=executor\n)\n\ncrew = Crew(agents=[researcher, executor], tasks=[task1, task2], verbose=True)\n\nif __name__ == "__main__":\n    print(crew.kickoff())\n`;
+        securityTips = [
+          'Validate all tool inputs with Pydantic schemas and restrict file-system tools to a dedicated workspace directory.',
+          'Set max_iterations / recursion_limit on your agent loop to prevent runaway token spend.'
+        ];
+      }
+
+      return {
+        stackName,
+        runnerUp,
+        badge,
+        estCost,
+        summary,
+        hardwareNote: hosting === 'cloud-managed' ? 'Any device with a browser (Zero local compute needed)' : `${localModel.vram} · Recommended local model: ${localModel.model}`,
+        steps,
+        configFilename,
+        configCode,
+        securityTips,
+        aiTailored: false
+      };
+    }
+
+    function generateBlueprint(showNotification = false) {
+      state.checkedSteps = {};
+      state.currentBlueprint = buildDeterministicBlueprint();
+      renderBlueprint();
+      if (showNotification) showToast('Custom agent blueprint updated!');
+    }
+
+    function toggleStepCheck(idx) {
+      state.checkedSteps[idx] = !state.checkedSteps[idx];
+      renderBlueprint();
+    }
+
+    function renderBlueprint() {
+      const bp = state.currentBlueprint;
+      if (!bp) return;
+
+      const completedCount = Object.values(state.checkedSteps).filter(Boolean).length;
+      const totalSteps = bp.steps.length;
+      const pct = totalSteps ? Math.round((completedCount / totalSteps) * 100) : 0;
+
+      const container = document.getElementById('blueprint-output');
+      container.innerHTML = `
+        <!-- Stack Summary Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300">${escapeHtml(bp.badge)}</span>
+                ${bp.aiTailored ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">✨ AI-Tailored to Your Goal</span>` : ''}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(bp.stackName)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Runner-up alternative: <strong>${escapeHtml(bp.runnerUp)}</strong></p>
+            </div>
+            <button onclick="downloadBlueprintMarkdown()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-xs font-bold flex items-center gap-1.5 transition-colors shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+              Export .MD
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(bp.summary)}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimated Cost</div>
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(bp.estCost)}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hardware / Model Target</div>
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(bp.hardwareNote)}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Step-by-Step Setup Instructions -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-base font-extrabold">Step-by-Step Setup Instructions</h4>
+              <p class="text-xs text-slate-500">Check off each step as you set up your agent.</p>
+            </div>
+            <span class="text-xs font-mono font-bold text-brand-600 dark:text-brand-400">${completedCount}/${totalSteps} Done (${pct}%)</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <ol class="space-y-3">
+            ${bp.steps.map((step, i) => {
+              const checked = !!state.checkedSteps[i];
+              return `
+                <li class="p-4 rounded-xl border transition-all ${
+                  checked
+                    ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50'
+                }">
+                  <div class="flex items-start gap-3">
+                    <button type="button" onclick="toggleStepCheck(${i})" class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                      checked
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 hover:bg-brand-200'
+                    }">
+                      ${checked ? '✓' : i + 1}
+                    </button>
+                    <div class="flex-1 min-w-0 space-y-2">
+                      <div class="font-bold text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${escapeHtml(step.title)}</div>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(step.desc)}</p>
+                      ${step.cmd ? `
+                        <div class="relative group/cmd">
+                          <pre class="p-3 pr-16 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] overflow-x-auto leading-relaxed"><code>${escapeHtml(step.cmd)}</code></pre>
+                          <button type="button" onclick="copyStepCmd(${i})" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-semibold transition-colors">Copy</button>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                </li>
+              `;
+            }).join('')}
+          </ol>
+        </div>
+
+        <!-- Ready-to-Use Starter Config / Code File -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/70">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Starter File:</span>
+              <span class="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">${escapeHtml(bp.configFilename)}</span>
+            </div>
+            <button type="button" onclick="copyStarterConfig()" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition-colors">
+              Copy Code
+            </button>
+          </div>
+          <pre class="p-5 bg-slate-950 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed"><code>${escapeHtml(bp.configCode)}</code></pre>
+        </div>
+
+        <!-- Security & Guardrails Checklist -->
+        <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+            <span>🛡️</span> Essential Security &amp; Safety Checklist
+          </h4>
+          <ul class="space-y-1.5 text-xs text-amber-950/90 dark:text-amber-200/90">
+            ${bp.securityTips.map(tip => `<li class="flex items-start gap-2"><span>•</span><span>${escapeHtml(tip)}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function copyStepCmd(index) {
+      const cmd = state.currentBlueprint?.steps?.[index]?.cmd;
+      if (cmd) copyText(cmd, 'Command copied!');
+    }
+
+    function copyStarterConfig() {
+      const code = state.currentBlueprint?.configCode;
+      if (code) copyText(code, `${state.currentBlueprint.configFilename} copied!`);
+    }
+
+    function downloadBlueprintMarkdown() {
+      const bp = state.currentBlueprint;
+      if (!bp) return;
+      const md = [
+        `# AI Agent Setup Blueprint: ${bp.stackName}`,
+        ``,
+        `**Category:** ${bp.badge}  `,
+        `**Estimated Cost:** ${bp.estCost}  `,
+        `**Hardware / Model Target:** ${bp.hardwareNote}  `,
+        `**Runner-Up Alternative:** ${bp.runnerUp}`,
+        ``,
+        `## Summary`,
+        bp.summary,
+        ``,
+        `## Step-by-Step Setup Instructions`,
+        ...bp.steps.map((s, i) => `### Step ${i + 1}: ${s.title}\n${s.desc}${s.cmd ? `\n\`\`\`bash\n${s.cmd}\n\`\`\`` : ''}\n`),
+        `## Starter Configuration (\`${bp.configFilename}\`)`,
+        '```',
+        bp.configCode,
+        '```',
+        ``,
+        `## Security Checklist`,
+        ...bp.securityTips.map(t => `- ${t}`)
+      ].join('\n');
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai-agent-setup-blueprint.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Blueprint downloaded as Markdown!');
+    }
+
+    /* =========================================================================
+       10. OPTIONAL GEMINI AI BLUEPRINT TAILORING (WITH EXPONENTIAL BACKOFF)
+       ========================================================================= */
+    async function fetchWithBackoff(url, options, maxRetries = 4) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+          if (res.status === 429 || res.status >= 500) {
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+          }
+          throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    async function enhanceBlueprintWithGemini() {
+      const btn = document.getElementById('ai-customize-btn');
+      const originalHtml = btn.innerHTML;
+      const customGoal = document.getElementById('builder-goal').value.trim();
+      const caps = state.builderSelectedCaps.map(id => BUILDER_CAPABILITIES.find(c => c.id === id)?.label || id);
+      const hosting = document.querySelector('input[name="builder-hosting"]:checked')?.value || 'self-host-api';
+      const skill = document.getElementById('builder-skill').value;
+      const hardware = document.getElementById('builder-hardware').value;
+
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Tailoring...`;
+
+      const systemPrompt = `You are a pragmatic 2026 AI Systems Architect. Recommend the best real-world AI agent stack (choosing from modern 2026 tools like OpenClaw, n8n, Dify, Claude Code, OpenAI Codex, Gemini CLI, OpenHands, Cline, CrewAI, LangGraph, Goose, Browser Use, Manus 2.0, Lindy, Ollama, vLLM) and provide concrete, accurate step-by-step setup instructions plus a clean starter config or code file tailored directly to the user's stated goal.`;
+
+      const userPrompt = `Design a tailored AI agent setup blueprint for:
+- Capabilities: ${caps.join(', ')}
+- Specific User Goal: ${customGoal || 'General personal/business automation matching the selected capabilities'}
+- Hosting Preference: ${hosting}
+- Technical Comfort: ${skill}
+- Available Hardware: ${hardware}
+
+Return strict JSON matching the requested schema.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              stackName: { type: 'STRING' },
+              runnerUp: { type: 'STRING' },
+              badge: { type: 'STRING' },
+              estCost: { type: 'STRING' },
+              hardwareNote: { type: 'STRING' },
+              summary: { type: 'STRING' },
+              steps: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    title: { type: 'STRING' },
+                    desc: { type: 'STRING' },
+                    cmd: { type: 'STRING' }
+                  },
+                  required: ['title', 'desc', 'cmd']
+                }
+              },
+              configFilename: { type: 'STRING' },
+              configCode: { type: 'STRING' },
+              securityTips: { type: 'ARRAY', items: { type: 'STRING' } }
+            },
+            required: ['stackName', 'runnerUp', 'badge', 'estCost', 'hardwareNote', 'summary', 'steps', 'configFilename', 'configCode', 'securityTips']
+          }
+        }
+      };
+
+      const apiKey = "";
+      if (!apiKey) {
+        generateBlueprint(false);
+        showToast('Instant tailored blueprint generated locally (no external API call).');
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        return;
+      }
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      try {
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty AI response');
+
+        const parsed = JSON.parse(rawText);
+        parsed.aiTailored = true;
+        state.checkedSteps = {};
+        state.currentBlueprint = parsed;
+        renderBlueprint();
+        showToast('AI-tailored blueprint generated!');
+      } catch (err) {
+        // Graceful fallback to instant local blueprint engine
+        generateBlueprint(false);
+        showToast('Using instant built-in blueprint (AI service unavailable).');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    /* =========================================================================
+       11. APP INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderCategoryPills();
+      renderDirectory();
+      renderBuilderCapabilities();
+      updateCompareBadges();
+      updateTCO();
+      const hashTab = (window.location.hash || '').replace(/^#(?:tab-)?/i, '').toLowerCase();
+      const validTabs = ['directory', 'compare', 'calculator', 'builder'];
+      switchTab(validTabs.includes(hashTab) ? hashTab : 'directory');
+
+      // Keyboard Escape to close modal
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeAgentModal();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -58,6 +58,7 @@ MAX_W = W - 2 * PAD_X
 
 CATEGORY_BY_SEGMENT = {
     "about": "ABOUT",
+    "agent-atlas": "INTERACTIVE TOOL",
     "blog": "BLOG",
     "services": "SERVICES",
     "case-study": "CASE STUDY",

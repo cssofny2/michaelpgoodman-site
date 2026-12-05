@@ -1,9 +1,40 @@
 {
-  "version": "1.8.0",
-  "updated": "2026-11-30",
+  "version": "1.9.0",
+  "updated": "2026-12-04",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-04",
+      "title": "AgentAtlas interactive AI agent comparison & custom builder, plus companion guide",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Launched AgentAtlas at /agent-atlas/ — an interactive browser tool indexing 19 AI agents across 100% local offline hardware, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
+          "link": {
+            "href": "/agent-atlas/",
+            "label": "Launch AgentAtlas"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Published the companion guide explaining how to compare AI agents across hosting tiers, evaluate Cloud vs. Local hardware break-even math, and build a secure custom agent stack.",
+          "link": {
+            "href": "/blog/ai-agent-comparison-and-custom-agent-builder/",
+            "label": "Read the AgentAtlas guide"
+          }
+        },
+        {
+          "type": "Changed",
+          "text": "Compiled static CSP-compliant Tailwind CSS for AgentAtlas, generated branded Open Graph cards, added 301 URL aliases, and updated site-wide navigation, footer, Projects hub, sitemap, RSS feed, and llms.txt.",
+          "link": {
+            "href": "/projects/",
+            "label": "Browse Projects & Portfolio"
+          }
+        }
+      ]
+    },
     {
       "version": "1.8.0",
       "date": "2026-11-30",
