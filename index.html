@@ -508,51 +508,58 @@
 
 <section id="projects" class="section projects">
   <div class="section-inner">
-    <div class="section-label">02 / Selected work</div>
+    <div class="section-label">02 / Featured work</div>
     <div class="section-heading">
-      <h2>Selected projects, from concept to functioning prototype.</h2>
-      <p>Selected projects that show hands-on engineering, testing, and sound judgment. They range from private AI and system recovery to open research and local business websites.</p>
+      <h2>Featured projects, from concept to functioning system.</h2>
+      <p>Four case studies that show hands-on engineering, testing, and sound judgment — a live 3D metrology lab, a distributed multi-agent control plane, an accessible BCI/VR platform, and a commercial quote engine that generates revenue.</p>
     </div>
 
-    <article class="project project--text">
+<article class="project project--text">
       <div>
         <div class="project-num">01</div>
-        <div class="tags">SIMULATION · BROWSER APP · EDUCATION</div>
-        <h3>SPHERE Virtual Lab (SPHEREVL)</h3>
-        <p>A browser-based metrology lab simulator, the Control Room, where visitors operate, break, and troubleshoot simulated equipment such as a thermal-vacuum chamber, a rubidium frequency reference, a network analyzer, and a laser vibrometer. It is an educational simulation, not a source of real measurements. Release notes on its project page update automatically from GitHub.</p>
-        <div class="project-links"><a href="/projects/sphere-virtual-lab/">Explore the Virtual Lab project →</a> <a href="https://lab.spheredesci.org/" rel="me noopener">Launch the lab →</a> <a href="https://spheredesci.org/vl/" rel="me noopener">Project description →</a></div>
-      </div>
-    </article><article class="project">
-      <div class="project-media"><img src="assets/img/project-ai.webp" srcset="assets/img/project-ai-480.webp 480w, assets/img/project-ai-720.webp 720w, assets/img/project-ai.webp 1000w" sizes="(min-width: 768px) 50vw, calc(100vw - 48px)" alt="Illustration of a local AI server with a glowing neural network, for self-hosted AI architecture" loading="lazy" width="1000" height="750"></div>
-      <div>
-        <div class="project-num">02</div>
-        <div class="tags">LOCAL AI · RAG · PYTHON · OLLAMA</div>
-        <h3>Sovereign local AI systems</h3>
-        <p>A self-hosted AI system that runs models locally and keeps long-term memory. It runs tools under strict control, watches its own processes, and has clear safety limits.</p>
-        <a href="/case-study/">Read the AI infrastructure case study →</a>
-        <a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO? How to choose →</a>
-        <a href="/contact/#topic-sovereign-ai">Discuss the architecture →</a>
-      </div>
-    </article><article class="project">
-      <div class="project-media"><img src="assets/img/project-map.webp" srcset="assets/img/project-map-480.webp 480w, assets/img/project-map-720.webp 720w, assets/img/project-map.webp 1000w" sizes="(min-width: 768px) 50vw, calc(100vw - 48px)" alt="Illustration of a topographic map with location markers, for a property geocoding and quote engine" loading="lazy" width="1000" height="750"></div>
-      <div>
-        <div class="project-num">03</div>
-        <div class="tags">FASTAPI · JAVASCRIPT · GEO DATA · SQLITE</div>
-        <h3>Property Quote Engine</h3>
-        <p>A web app for property service firms. It finds the address on a map, adds verified property details, and lets the customer confirm features. Then it works out the price on the server and saves the quote.</p>
-        <a href="/contact/#topic-other">Request project details →</a>
-      </div>
-    </article><article class="project">
-      <div class="project-media"><img src="assets/img/project-resilience.webp" srcset="assets/img/project-resilience-480.webp 480w, assets/img/project-resilience-720.webp 720w, assets/img/project-resilience.webp 1000w" sizes="(min-width: 768px) 50vw, calc(100vw - 48px)" alt="Illustration of a server rack with a shield, for infrastructure resilience and disaster recovery" loading="lazy" width="1000" height="750"></div>
-      <div>
-        <div class="project-num">04</div>
-        <div class="tags">NETWORKING · WINDOWS · VIRTUALIZATION · RECOVERY</div>
-        <h3>Infrastructure diagnosis and recovery</h3>
-        <p>Hands-on work with Windows networks, Active Directory, virtualization, hard-to-find faults, backups, and full system recovery.</p>
-        <a href="/contact/#topic-infrastructure">Discuss an infrastructure problem →</a>
+        <div class="tags">REACT · TYPESCRIPT · THREE.JS · VITE</div>
+        <h3>S.P.H.E.R.E. Control Room <span class="project-status">Live · v2.1.0</span></h3>
+        <p>Interactive 3D metrology lab modeling &gt;230 kHz acoustic resonance on a 150 mm OFHC copper sphere inside a thermal-vacuum chamber, with 3D SLDV and Keysight E5080B VNA instrumentation, Protocol LOC-1 controls, and telemetry overlays.</p>
+        <div class="project-links"><a href="/projects/sphere-virtual-lab/">Explore the Virtual Lab project →</a> <a href="https://lab.spheredesci.org" rel="me noopener">Launch the lab →</a> <a href="https://github.com/cssofny2/sphere-control-room-v2" rel="me noopener">View the code on GitHub →</a></div>
       </div>
     </article>
-    <p class="project-links"><a href="/projects/">Browse the full Michael P. Goodman Projects &amp; Portfolio →</a></p>
+<article class="project">
+      <div class="project-media"><img src="assets/img/project-ai.webp" alt="Illustration of a local AI server with a glowing neural network, for a multi-agent control plane" loading="lazy" width="1000" height="750"></div><div>
+        <div class="project-num">02</div>
+        <div class="tags">LANGGRAPH · POSTGRESQL PGVECTOR · NATS JETSTREAM · LIVEKIT · RUNPOD NVIDIA B200</div>
+        <h3>4-Workstation LAN Agent Board of Directors <span class="project-status">Active Infrastructure · ubuntu-agent1</span></h3>
+        <p>Distributed multi-agent control plane across a 4-workstation LAN: Manager service on Ubuntu with LangGraph, PostgreSQL with pgvector, NATS JetStream messaging, LiveKit real-time voice/media, and a RunPod NVIDIA B200 burst gate, with tiered hybrid compute routing (local nodes, subscription cloud, burst GPU).</p>
+        <div class="project-links"><a href="/case-study/">Read the SPHERE case study →</a> <a href="/contact/#topic-sovereign-ai">Discuss the architecture →</a></div>
+      </div>
+    </article>
+<article class="project project--text">
+      <div>
+        <div class="project-num">03</div>
+        <div class="tags">OPENBCI · BRAINFLOW · LSL · UNITY VR/AR · WCAG 2.2 AAA</div>
+        <h3>NeuroBridge for PURA (PURAVR) <span class="project-status">Live · v1.1.0</span></h3>
+        <p>Public education, clinical hub, and capital-raising platform for an OpenBCI, VR/AR, and AI assistive system for PURA syndrome and allied neurological conditions. WCAG 2.2 AA/AAA seizure-safe controls, 5 WebXR prototypes, hero video self-hosted under 25 MB.</p>
+        <div class="project-links"><a href="/pura/">Explore PURAVR →</a> <a href="/pura/#get-involved">Join the crowdfunding effort →</a></div>
+      </div>
+    </article>
+<article class="project">
+      <div class="project-media"><img src="assets/img/project-map.webp" alt="Illustration of a topographic map with location markers, for a property geocoding and quote engine" loading="lazy" width="1000" height="750"></div><div>
+        <div class="project-num">04</div>
+        <div class="tags">FASTAPI · JAVASCRIPT · GEOCODING · LOCAL SEO</div>
+        <h3>Fields of Green &amp; AI Property Quote Engine <span class="project-status">Live · v1.0.0</span></h3>
+        <p>Commercial landscaping platform for Rochester, NY with an instant AI-powered property quote calculator: verified address geocoding, parcel data lookup, server-side pricing, and local SEO for regional lead generation.</p>
+        <div class="project-links"><a href="https://fieldsofgreenrochester.com" rel="me noopener">Visit Fields of Green →</a> <a href="/projects/fieldsofgreenrochester/">Property Quote Engine project →</a></div>
+      </div>
+    </article>
+    <div class="engagement">
+      <h3>Available for</h3>
+      <ul>
+        <li><strong>W-2 Senior / Principal Architecture roles</strong> — infrastructure, AI systems, and multi-agent engineering, Rochester, NY, remote / hybrid.</li>
+        <li><strong>1099 / Corp-to-Corp subcontracting</strong> — multi-agent AI workflow architecture, hybrid local/cloud GPU compute design, and technical SEO / Schema.org engineering.</li>
+        <li><strong>Fixed-scope rapid prototyping (1–2 week MVPs)</strong> — interactive prototypes and working systems, delivered end-to-end.</li>
+      </ul>
+      <p>End-to-end delivery: DNS / Microsoft 365 / Cloudflare, backend / AI / GPU, React / Three.js frontend, and technical SEO / JSON-LD — without a large handoff chain.</p>
+    </div>
+    <p class="project-links"><a href="/portfolio/">Browse the full portfolio — 26 projects →</a> <a href="/projects/">Browse the projects hub →</a></p>
   </div>
 </section>
 
@@ -668,6 +675,7 @@
         <p>Download a one-page summary of capabilities, selected work, and credentials as a PDF.</p>
       </div>
       <a class="button secondary" href="assets/michael-p-goodman-resume.pdf" download>Download résumé (PDF) ↓</a>
+      <a class="button secondary" href="/resume/">View résumé online →</a>
     </div>
   </div>
 </section>
