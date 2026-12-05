@@ -200,4 +200,9 @@
     <loc>https://michaelpgoodman.com/resume/</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
+  <url>
+    <loc>https://michaelpgoodman.com/solutions/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/og/og-services.webp</image:loc></image:image>
+  </url>
 </urlset>
