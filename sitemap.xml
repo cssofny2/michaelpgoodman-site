@@ -192,4 +192,12 @@
     <lastmod>2026-12-04</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/og/og-agent-atlas.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://michaelpgoodman.com/portfolio/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/resume/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
 </urlset>
