@@ -5,7 +5,7 @@ Generates:
     /projects/                          hub
     /projects/sphere/                   Project S.P.H.E.R.E. overview
     /projects/fieldsofgreenrochester/   Fields Of Green + Property Quote Engine
-    /projects/enterprise-m365/          Microsoft 365 / identity capability profile (noindex until filled)
+    /projects/enterprise-m365/          Microsoft 365 / identity capability profile (indexed)
     /projects/openbci/                  OpenBCI brain-computer interface data pipeline (R&D)
     /projects/ai-migration/             Public-API to private local AI migration pattern
 
@@ -234,7 +234,7 @@ def page_shell(p: dict, main_html: str) -> str:
             "datePublished": STAMP,
             "dateModified": STAMP,
             "breadcrumb": {"@id": f"{url}#breadcrumb"},
-            "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/assets/img/og-image.jpg"},
+            "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/assets/img/og-image.jpg", "creditText": "Michael P. Goodman", "copyrightNotice": "© 2026 Michael P. Goodman", "license": f"{SITE}/", "acquireLicensePage": f"{SITE}/contact/"},
             **p.get("webpage_extra", {}),
         },
         {
@@ -565,7 +565,6 @@ PROJECTS = [
     dict(
         slug="enterprise-m365",
         path="/projects/enterprise-m365/",
-        noindex=True,
         title="Enterprise Microsoft 365 & Identity | Michael P. Goodman",
         og_title="Enterprise Microsoft 365 and Identity Modernization",
         meta="Enterprise Microsoft 365 and identity modernization by Michael P. Goodman: Active Directory cleanup, Entra ID, Exchange Online and Intune, with rollback.",
@@ -834,7 +833,7 @@ def hub_page() -> str:
                 "itemListElement": [
                     {"@type": "ListItem", "position": i + 1, "name": re.sub(r"&amp;", "&", n), "url": f"{SITE}{h}"}
                     for i, (n, h, *_rest) in enumerate(
-                        item for item in HUB_ITEMS if item[1] != "/projects/enterprise-m365/"
+                        item for item in HUB_ITEMS
                     )
                 ],
             }
