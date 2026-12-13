@@ -1,7 +1,7 @@
 {
   "version": "2.2.0",
-  "pushed_at": "2026-12-06",
-  "commit_count": "136",
+  "pushed_at": "2026-12-13",
+  "commit_count": "",
   "releases": [
     {
       "version": "2.2.0",
@@ -200,6 +200,36 @@
   ],
   "commits": [
     {
+      "sha": "a21b4d1",
+      "date": "2026-12-13",
+      "msg": "commit"
+    },
+    {
+      "sha": "b9afff8",
+      "date": "2026-12-12",
+      "msg": "here"
+    },
+    {
+      "sha": "1e2ab8a",
+      "date": "2026-12-12",
+      "msg": "c"
+    },
+    {
+      "sha": "6967cdb",
+      "date": "2026-12-12",
+      "msg": "c"
+    },
+    {
+      "sha": "9964c08",
+      "date": "2026-12-12",
+      "msg": "sphere update"
+    },
+    {
+      "sha": "608ea90",
+      "date": "2026-12-12",
+      "msg": "chore(deps): bump the minor-and-patch group with 5 updates (#71)"
+    },
+    {
       "sha": "053a0fd",
       "date": "2026-12-04",
       "msg": "re"
@@ -228,37 +258,7 @@
       "sha": "3cb4bae",
       "date": "2026-11-30",
       "msg": "perf(build): split oversized entry and three.js bundles below 500 kB (#68)"
-    },
-    {
-      "sha": "2598614",
-      "date": "2026-11-24",
-      "msg": "commit"
-    },
-    {
-      "sha": "845da7c",
-      "date": "2026-11-24",
-      "msg": "fix: update simulator live links and add workspace redirects in vercel.json"
-    },
-    {
-      "sha": "8b0de03",
-      "date": "2026-11-23",
-      "msg": "fix(security): remediate code scanning alerts #6-#12 and sanitizer regressions (#66)"
-    },
-    {
-      "sha": "b903a6d",
-      "date": "2026-11-23",
-      "msg": "Fix CodeQL sanitization alerts"
-    },
-    {
-      "sha": "ad8ebd2",
-      "date": "2026-11-23",
-      "msg": "Initial plan"
-    },
-    {
-      "sha": "bde8fe9",
-      "date": "2026-11-22",
-      "msg": "chore(deps): bump the minor-and-patch group across 1 directory with 8 updates"
     }
   ],
-  "generated": "2026-12-06"
+  "generated": "2026-12-13"
 }
