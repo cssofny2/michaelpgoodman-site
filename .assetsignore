@@ -9,3 +9,4 @@ wrangler.jsonc
 node_modules
 .wrangler
 .gitignore
+docs
