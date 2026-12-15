@@ -1,8 +1,57 @@
 {
-  "version": "2.2.0",
-  "pushed_at": "2026-12-13",
-  "commit_count": "",
+  "version": "2.4.1",
+  "pushed_at": "2026-12-14",
+  "commit_count": "149",
   "releases": [
+    {
+      "version": "2.4.1",
+      "date": "2026-12-14",
+      "groups": [
+        {
+          "title": "Notes",
+          "items": [
+            "**2026-12-14** — Fix LDV scanner collapse: Phase 2 tools below the scanner squeezed the zero-scroll LDV workstation (`flex: 1 1 0%`, `min-height: 0`, workspace `overflow: hidden`) to ~0 height, hiding all scanner features and visualizations.",
+            "**2026-12-14** — LDV scanner restored at fixed workstation height (`clamp(640px, 100dvh - 190px, 980px)`) with all controls, scan visualizations, macros and exports; Phase 2 LDV tools remain below it as an addition, not a replacement.",
+            "**2026-12-14** — Workspace now scrolls on the LDV page instead of trapping content with `overflow: hidden`.",
+            "**2026-12-14** — Regression test `scripts/ldv-layout.test.mjs` guards the scanner layout and Phase 2 section wiring (LDV, Chamber/Realistic, Runs, Protocol, Overdrive).",
+            "**2026-12-14** — Service-worker cache bumped to `sphere-lab-v2` so stale clients pick up the fix; PWA cache test updated."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "date": "2026-12-14",
+      "groups": [
+        {
+          "title": "Notes",
+          "items": [
+            "**2026-12-14** — Phase 2 lab upgrade (SPHERE Research, LLC, simulator/readiness only, no RunPod): Phase 2 section tools on LDV, Protocol, Overdrive, Experiment Runs and Chamber/Realistic Lab — presets and sessions in localStorage, annotations, checklists, uncertainty and drift/noise calculators, A/B compare, parameter sweeps, CSV/JSON/Markdown export, replay timer, keyboard shortcuts, plus section-specific LDV calibration, seeded blind/randomised protocol order and sample-size planner, overdrive power/ramp estimator, run-log statistics with outlier flags, and seeded Monte-Carlo with sensitivity tornado.",
+            "**2026-12-14** — Engineering model panel: parameter sweep, sensitivity ranking, uncertainty budget (RSS k=1/k=2), scenario A/B compare, presets, validation warnings, unit converter, CSV/JSON export, assumption register and Markdown report — every coefficient labelled an assumption.",
+            "**2026-12-14** — Performance/UI/deep-link polish: Phase 2 panels lazy-loaded, 50 ms tick paused in hidden tabs, initial page from hash before first paint, Back/Forward page history, per-page document title, nav aria-current, sized loading fallbacks, and immutable caching headers for hashed assets on Vercel.",
+            "**2026-12-14** — LDV calibration calculator, seeded blind/randomised protocol order with sample-size planner, overdrive power and ramp estimator, run-log statistics with outlier flags, and seeded Monte-Carlo with sensitivity tornado in the Phase 2 section tools.",
+            "**2026-12-14** — Digital-twin/realistic-lab stylized SVG visual with camera views, labels toggle and working instrument hotspots; explicitly not photorealistic and not measurement data.",
+            "**2026-12-14** — Nav aria-current, per-page document titles, sized loading fallbacks and Back/Forward page history for hash deep links."
+          ]
+        }
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-14",
+      "groups": [
+        {
+          "title": "Notes",
+          "items": [
+            "**2026-12-14** — Phase 1 lab upgrade (SPHERE Research, LLC): restored legacy training chamber controls (roughing/turbo/vent with turbo interlock, Faraday cage, vibration isolation, stage clamp and XYZ sliders with move/home) alongside pump-lifecycle and stage-motion panels; LOC-1 remains the atmospheric static A/B rail model.",
+            "**2026-12-14** — Fixed Spacebar power bypass: opening the main breaker by keyboard now requires the same confirmation as the breaker button, so records cannot be wiped by an accidental keypress.",
+            "**2026-12-14** — Challenge Mode now has start/restart/reset with a solved latch and per-challenge fault setup; the 60 Hz EMI challenge is no longer pre-solved and Blind Repeat Validation now requires at least 5 plan points plus randomized order and blind ground truth.",
+            "**2026-12-14** — VNA sweep points, source power (wired into the simulated noise model) and trace averaging controls, a fireable external TTL trigger, guarded commit-on-blur numeric inputs with NaN/clamp protection, and calibration invalidation only on a real frequency change.",
+            "**2026-12-14** — Clock distribution-amplifier and simulated cable-fault toggles wired into reference status and the noise model, instrument presets in localStorage (VNA, scope, clock, chamber/stage), route-change heading focus, label-readability and stylized material CSS, digital-twin part labels and parts-list CSV export, and production sourcemaps disabled."
+          ]
+        }
+      ]
+    },
     {
       "version": "2.2.0",
       "date": "2026-11-24",
@@ -130,75 +179,39 @@
           ]
         }
       ]
-    },
-    {
-      "version": "1.5.0",
-      "date": "2026-10-17",
-      "groups": [
-        {
-          "title": "Added",
-          "items": [
-            "Ask Dr. Wire for any lab action on the phone, by voice or typing.",
-            "Wall clock that shows Eastern time (America/New_York, EST or EDT as it applies) whatever the visitor's own time zone, and a wall calendar that shows the current Eastern date and redraws when the date changes.",
-            "Realistic lab audio: layered footsteps (heel thud, contact click, sole scuff, occasional rubber squeak, alternating feet, per-step variation) with room reverb and stereo position and loudness that follow the camera; an ambient bed with HVAC, light hum, rack fans, a roughing pump and a turbo whine that follow the real instrument state; a quiet wall-clock tick; better latch and relay sounds."
-          ]
-        },
-        {
-          "title": "Changed",
-          "items": [
-            "The call panel is much smaller (about 264 px wide, 11 px text), translucent, shows the last three lines, and keeps the audio and microphone controls behind an Options button.",
-            "The two computer monitors are larger again (0.96 m by 0.56 m, up from 0.74 m by 0.43 m)."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.4.0",
-      "date": "2026-10-17",
-      "groups": [
-        {
-          "title": "Added",
-          "items": [
-            "Natural \"studio\" voice for Dr. Wire: a neural text-to-speech service (`/api/tts`, ElevenLabs or OpenAI) plays instead of the browser voice when a key is set on the server (`ELEVENLABS_API_KEY` or `OPENAI_API_KEY`).",
-            "The studio endpoint has the same guards as the other endpoints: same-origin only, a per-client rate limit, a daily spend cap (`TECHNICIAN_TTS_DAILY_CAP_USD`, default 2 USD), short bodies, and text and audio are never logged.",
-            "Performance test (`tests/e2e/perf.e2e.py`) that checks the draw-call saving and that the merged scene looks identical, including the moving parts."
-          ]
-        },
-        {
-          "title": "Changed",
-          "items": [
-            "Much smoother 3D lab: the static parts of the room are fused into a few meshes per material (about 830 down to about 290 draw calls per frame, half the triangles), the shadow map refreshes every second or third frame instead of every frame, the bloom runs at half resolution, SMAA is skipped on high-DPI screens, and phones and tablets skip 4x MSAA.",
-            "The speech bubble no longer forces a page layout on every frame."
-          ]
-        }
-      ]
-    },
-    {
-      "version": "1.3.0",
-      "date": "2026-10-17",
-      "groups": [
-        {
-          "title": "Added",
-          "items": [
-            "Dr. Wire asks who he is speaking with when he picks up the phone and uses the first name now and then (not in every sentence).",
-            "Many different ways of not knowing: ten \"I don't know\" phrasings, eight \"let me look it up\" lead-ins, \"I'm not sure, but...\" hedges for weak matches, and the language model is told to vary its wording too.",
-            "Search almost any topic: Brave Search (if `BRAVE_SEARCH_API_KEY` is set) or Claude web search, then Claude's general knowledge when search is unavailable (clearly labelled \"not a live search\"), then Wikipedia straight from the browser when the service is not set up.",
-            "A more natural voice: lab abbreviations and units are pronounced properly (V N A, kilohertz, 1e-3), speech is cut into phrases with their own pace, pitch and pauses (questions rise, \"Hmm,\" is slower), the best male English voice the browser offers is chosen automatically, and a voice picker appears in the call bar.",
-            "A realistic Dr. Wire: a solid, shaded figure with proportioned head, face, glasses, hair, a blue shirt, trousers, shoes and an open white lab coat.",
-            "Screensaver on his left monitor after 90 seconds of no use (a turning copper sphere and a 230 kHz trace).",
-            "Three security cameras mounted in the lab (blinking red lights) and a Cameras control: Cam 1 (overview), Cam 2 (workstation), Cam 3 (chamber and rack) as fixed views with a time stamp and REC light, plus an All cams grid."
-          ]
-        },
-        {
-          "title": "Changed",
-          "items": [
-            "The greeting is \"Lab, Dr. Wire speaking."
-          ]
-        }
-      ]
     }
   ],
   "commits": [
+    {
+      "sha": "049cb11",
+      "date": "2026-12-14",
+      "msg": "Fix LDV scanner flex collapse (v2.4.1) (#76)"
+    },
+    {
+      "sha": "64510c8",
+      "date": "2026-12-14",
+      "msg": "Phase 2 lab upgrade v2.4.0 (#75)"
+    },
+    {
+      "sha": "1336437",
+      "date": "2026-12-14",
+      "msg": "Phase 1 lab upgrade: chamber controls, challenge latch, VNA/clock wiring, presets (v2.3.0) (#74)"
+    },
+    {
+      "sha": "aa9221d",
+      "date": "2026-12-14",
+      "msg": "fix: remove analyticsReport.ts (renamed to analytics-report.ts)"
+    },
+    {
+      "sha": "f725cfd",
+      "date": "2026-12-14",
+      "msg": "feat: integrate Resonance Overdrive and Locational State Lab (Protocol LOC-1)"
+    },
+    {
+      "sha": "79ebe01",
+      "date": "2026-12-13",
+      "msg": "chore(deps): bump the minor-and-patch group with 3 updates (#72)"
+    },
     {
       "sha": "a21b4d1",
       "date": "2026-12-13",
@@ -228,37 +241,7 @@
       "sha": "608ea90",
       "date": "2026-12-12",
       "msg": "chore(deps): bump the minor-and-patch group with 5 updates (#71)"
-    },
-    {
-      "sha": "053a0fd",
-      "date": "2026-12-04",
-      "msg": "re"
-    },
-    {
-      "sha": "cd11fcd",
-      "date": "2026-12-04",
-      "msg": "chore(deps): bump jsdom from 30.1.3 to 31.0.1 in /tests/mounted (#70)"
-    },
-    {
-      "sha": "2b11629",
-      "date": "2026-12-04",
-      "msg": "chore(deps): bump actions/setup-node from 4.4.0 to 7.1.0 (#69)"
-    },
-    {
-      "sha": "90e4cff",
-      "date": "2026-11-30",
-      "msg": "yo"
-    },
-    {
-      "sha": "98c0175",
-      "date": "2026-11-30",
-      "msg": "chore(deps): bump the minor-and-patch group with 5 updates (#67)"
-    },
-    {
-      "sha": "3cb4bae",
-      "date": "2026-11-30",
-      "msg": "perf(build): split oversized entry and three.js bundles below 500 kB (#68)"
     }
   ],
-  "generated": "2026-12-13"
+  "generated": "2026-12-15"
 }
