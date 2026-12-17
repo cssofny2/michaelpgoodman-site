@@ -804,7 +804,7 @@ def render_article(chrome: Chrome, a: dict, hubs: dict, hub_emitted: set[str]) -
             "width": hero["width"],
             "height": hero["height"],
             "caption": hero["alt"],
-            "creator": {"@id": PERSON_ID},
+            "creator": {"@type": "Person", "@id": PERSON_ID, "name": "Michael P. Goodman"},
             "creditText": "Michael P. Goodman",
             "copyrightNotice": f"© {pub.year} Michael P. Goodman",
             "license": f"{SITE}/",

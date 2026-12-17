@@ -234,7 +234,7 @@ def page_shell(p: dict, main_html: str) -> str:
             "datePublished": STAMP,
             "dateModified": STAMP,
             "breadcrumb": {"@id": f"{url}#breadcrumb"},
-            "primaryImageOfPage": {"@type": "ImageObject", "url": f"{SITE}/assets/img/og-image.jpg", "creditText": "Michael P. Goodman", "copyrightNotice": "© 2026 Michael P. Goodman", "license": f"{SITE}/", "acquireLicensePage": f"{SITE}/contact/"},
+            "primaryImageOfPage": {"@type": "ImageObject", "creator": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Michael P. Goodman"}, "url": f"{SITE}/assets/img/og-image.jpg", "creditText": "Michael P. Goodman", "copyrightNotice": "© 2026 Michael P. Goodman", "license": f"{SITE}/", "acquireLicensePage": f"{SITE}/contact/"},
             **p.get("webpage_extra", {}),
         },
         {
