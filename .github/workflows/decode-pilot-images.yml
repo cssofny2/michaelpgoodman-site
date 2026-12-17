@@ -1,0 +1,26 @@
+name: Cleanup pilot image scaffolding (temporary)
+on:
+  workflow_dispatch:
+  push:
+    branches: [seo/insights-pilot-2026-12-17]
+    paths: [".github/workflows/decode-pilot-images.yml"]
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/insights-pilot-2026-12-17
+      - name: Verify images then remove scaffolding
+        run: |
+          set -euo pipefail
+          count=$(find assets/img/insights -name '*.webp' | wc -l)
+          echo "webp count: $count"
+          test "$count" -eq 20
+          git rm -r --quiet .github/pilot-img-b64 .github/workflows/decode-pilot-images.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove pilot image base64 scaffolding and decode workflow"
+          git push origin HEAD:seo/insights-pilot-2026-12-17
