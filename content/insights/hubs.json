@@ -1,0 +1,93 @@
+{
+  "index": {
+    "title": "Insights: Infrastructure, Private AI & Automation Guide",
+    "meta": "Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.",
+    "h1": "Insights: IT Infrastructure, Private AI and Automation",
+    "keyword": "IT infrastructure and private AI insights",
+    "dateModified": "2026-12-17T09:00:00-05:00",
+    "body_markdown": "## What this section is\n\nInsights is the editorial layer of this site: field notes from architecture, infrastructure automation, private AI and multi-agent work, written by [Michael P. Goodman](/about/), a Fractional CTO & AI Systems Architect and President of Computer Service Specialists of New York, LLC in Rochester, NY.\n\nEach article takes one decision a growing firm actually faces, states the trade-offs plainly, and links to the service page that owns the offer. Nothing here promises rankings, savings or compliance outcomes. Where a claim depends on a vendor or standards body, the article cites that primary source directly.\n\n## How to use it\n\nStart with the cluster hub that matches your problem, then read the article that matches your decision. If you already know the work you need, go straight to [services](/services/) or [contact](/contact/). Older technical writing remains on the [blog](/blog/), and Insights articles link to those posts instead of restating them.\n\nNew articles publish in small batches after line-by-line review. Every article carries a byline, honest published and updated dates, and an AI-assistance disclosure line, because scaled content without first-hand value helps nobody.\n\n## What you will not find here\n\nNo invented clients, metrics or testimonials. No rates that were never published. No claim that local AI, by itself, makes an organization compliant. Architecture is a set of explicit controls and explicit limits, and these articles try to name both.",
+    "cta": {
+      "heading": "Have an architecture decision to make?",
+      "text": "Bring the environment you have, not the one the brochure assumes. Scoped reviews and fractional engagements start with a direct conversation.",
+      "label": "Contact Michael P. Goodman",
+      "href": "/contact/#topic-fractional-cto",
+      "secondary_label": "Explore services",
+      "secondary_href": "/services/"
+    }
+  },
+  "cluster_labels": {
+    "fractional": "Fractional Leadership",
+    "private-ai": "Private AI",
+    "multi-agent-automation": "Multi-Agent Automation",
+    "microsoft-365": "Microsoft 365",
+    "infrastructure": "Infrastructure",
+    "resilience": "Resilience & Recovery",
+    "rochester-it": "Rochester IT",
+    "technical-seo": "Technical SEO"
+  },
+  "clusters": {
+    "private-ai": {
+      "label": "Private AI",
+      "title": "Private AI Systems: Local LLMs, RAG & Data Boundaries",
+      "meta": "Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.",
+      "h1": "Private AI Systems: Local LLMs, RAG and Data Boundaries",
+      "keyword": "private AI systems",
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "money_page": {
+        "label": "private AI systems and automation services",
+        "href": "/services/private-ai-systems-automation/"
+      },
+      "body_markdown": "## Private means a boundary, not a vibe\n\nA private AI system keeps prompts, documents, embeddings and logs inside a boundary you control. That boundary is made of network zones, identity, retrieval permissions and logging choices, not of the word private in a proposal.\n\nThe articles in this cluster cover the decisions underneath that boundary: when to hire help building retrieval over your own documents, what sensitive data should never leave the building, and how to put hard cost caps on burst GPU work before agents run.\n\n## Start with the data, not the model\n\nModel choice is the visible decision and usually the least important one. The work that determines whether a deployment survives contact with a real organization is document permissions, evaluation sets, citation requirements and an honest statement of what local hosting does not fix.\n\nFor depth on host hardening and regulated-industry retrieval, read the companion blog posts on [secure local LLM deployment](/blog/secure-local-llm-deployment/) and [private RAG for regulated industries](/blog/private-rag-regulated-industries/). Insights articles link there rather than repeating those procedures.\n\n## Honest limits\n\nLocal inference removes third-party cloud API exposure. It does not remove prompt injection, insider access, unpatched runtimes or bad retrieval. Compliance determinations belong to your counsel and auditors; architecture can support them, never substitute for them.",
+      "cta": {
+        "heading": "Map your AI data boundary first",
+        "text": "Before models and vendors, decide what never leaves your building and who may retrieve what. That map drives every later choice.",
+        "label": "Scope a private AI assessment",
+        "href": "/contact/#topic-sovereign-ai",
+        "secondary_label": "Private AI services",
+        "secondary_href": "/services/private-ai-systems-automation/"
+      }
+    },
+    "fractional": {
+      "label": "Fractional Leadership",
+      "title": "Fractional Architect: Senior IT Leadership, Part-Time",
+      "meta": "Fractional architecture leadership for growing firms: infrastructure design, architecture reviews, roadmaps and risk ownership without a full-time hire.",
+      "h1": "Fractional Technology Architect: Senior IT Leadership, Part-Time",
+      "keyword": "fractional technology architect",
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "money_page": {
+        "label": "fractional technology architect services",
+        "href": "/services/fractional-technology-architect/"
+      },
+      "body_markdown": "## Senior judgment without a full-time hire\n\nA fractional technology architect owns design, risk and roadmap decisions on a part-time cadence. The value is not extra hands for tickets. It is a named senior person accountable for whether the systems fit together, what they cost to run, and what breaks first as the firm grows.\n\nThis cluster defines the role precisely, separates it from a managed service provider and from a full-time chief technology officer, and publishes the review sequence used to turn an inherited environment into a sequenced, budgeted roadmap.\n\n## When the model fits\n\nIt fits when decisions have outgrown ad-hoc vendor advice but do not yet justify a full-time executive: a migration, a security baseline, an AI deployment, a second location, or an acquisition. It does not fit when what you actually need is a help desk, and these articles say so plainly.\n\nBackground and credentials are on the [about page](/about/) and [resume](/resume/). Engagements are scoped after an initial conversation; there is no published rate card to hide behind.",
+      "cta": {
+        "heading": "Book a fractional architecture scoping call",
+        "text": "One conversation about your environment, your constraints and whether fractional ownership is the right shape at all.",
+        "label": "Start the conversation",
+        "href": "/contact/#topic-fractional-cto",
+        "secondary_label": "Fractional services",
+        "secondary_href": "/services/fractional-technology-architect/"
+      }
+    },
+    "multi-agent-automation": {
+      "label": "Multi-Agent Automation",
+      "title": "Multi-Agent Automation: Orchestration & Control Planes",
+      "meta": "Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.",
+      "h1": "Multi-Agent Automation: Orchestration and Control Planes",
+      "keyword": "multi-agent automation",
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "money_page": {
+        "label": "automation solutions",
+        "href": "/solutions/"
+      },
+      "body_markdown": "## Agents need a control plane, not a demo\n\nMulti-agent automation holds up when work is queued durably, state survives a crashed worker, retries are bounded, and a human approval gate sits in front of anything irreversible. Without those controls, a multi-agent system is a faster way to make the same mistake in parallel.\n\nThese articles come from a working agent board: a manager, worker nodes, durable messaging, approval gates and a capped burst-GPU escape hatch for heavy jobs. Patterns are described at architecture level, with failure modes named rather than marketed away.\n\n## Patterns before frameworks\n\nSupervisor, router and queue patterns outlive any single framework release. Choose the pattern from the shape of the work and the cost of a wrong action, then pick tools that implement it with the least operational debt.\n\nIf you are evaluating automation for a small operation, start with the orchestration guide below, then read the control-plane build story for what the patterns cost to run honestly.",
+      "cta": {
+        "heading": "Design a multi-agent workflow that holds up",
+        "text": "Queues, state, retries, approval gates and spend caps, designed before the first agent touches production work.",
+        "label": "Discuss your workflow",
+        "href": "/contact/#topic-automation",
+        "secondary_label": "Automation solutions",
+        "secondary_href": "/solutions/"
+      }
+    }
+  }
+}

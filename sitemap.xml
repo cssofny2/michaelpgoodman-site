@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://michaelpgoodman.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-video-poster.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-roller-coaster.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-ocean-reef.webp</image:loc></image:image>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/about/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/logos/css-new-york-emblem-logo.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/biography/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-installing-wall-mount-network-rack-800.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/blog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/secure-local-llm-deployment/secure-local-llm-deployment-hero-1600.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/blog/ai-transformation-advisor-vs-fractional-cto/ai-transformation-advisor-vs-fractional-cto-hero-1600.jpg</image:loc></image:image>
   </url>
@@ -169,7 +169,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/contact/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/ai-masterclass/</loc>

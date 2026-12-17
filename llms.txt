@@ -1,10 +1,10 @@
 # Michael P. Goodman
 
-> Michael P. Goodman is an IT infrastructure, sovereign AI systems, and automation architect based in Rochester, NY, serving clients nationwide. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation, virtualization, and Fractional CTO / AI Transformation Advisory. 28+ years of hands-on IT experience and 20+ years of technology business ownership.
+> Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, serving clients nationwide. His specialties are IT infrastructure and automation. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation and virtualization. 28+ years of hands-on IT experience and 20+ years of technology business ownership. He is President of Computer Service Specialists of New York, LLC (2014–present) and founder of SPHERE Research, LLC (Project S.P.H.E.R.E.). ORCID: 0009-0008-3796-5857.
 
 ## Core pages
 - [Home](https://michaelpgoodman.com/): Overview of services and projects.
-- [About Michael P. Goodman](https://michaelpgoodman.com/about/): Biography, experience, and credentials.
+- [About Michael P. Goodman](https://michaelpgoodman.com/about/): Author/entity home for Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY; biography, experience, and credentials.
 - [Biography of Michael P. Goodman](https://michaelpgoodman.com/biography/): Canonical long-form biography with career history, companies, projects, research work, and certifications.
 - [Early entrepreneurial lessons](https://michaelpgoodman.com/about/early-entrepreneurial-lessons/): Michael P. Goodman on his first businesses: a Unix shell-account venture at 15 and Infco Systems, Inc. in March 2000.
 - [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
@@ -16,7 +16,7 @@
 - [Technical SEO and GEO](https://michaelpgoodman.com/services/technical-seo-geo/): Structured data, entity clarity, crawl hygiene, local SEO, AI-answer citation readiness.
 - [FAQ](https://michaelpgoodman.com/faq/): Hiring and fractional engagement, private local AI, and infrastructure and recovery answers.
 - [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
-- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green Property Quote Engine, OpenBCI EEG pipeline, and private AI migrations.
+- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green website and Property Quote Engine (website created by Michael P. Goodman; portfolio credit only), OpenBCI EEG pipeline, and private AI migrations.
 - [PURAVR Initiative (PURA Syndrome VR, OpenBCI & AI)](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort by Michael P. Goodman combining Virtual Reality (VR), non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI so people with PURA syndrome and severe disabilities can ride roller coasters, explore ocean reefs, sculpt clay, and share virtual worlds with parents and loved ones.
 - [AgentAtlas — AI Agent Comparison & Custom Agent Builder](https://michaelpgoodman.com/agent-atlas/): Free interactive tool comparing 19 leading AI agents across 100% local offline hardware, self-hosted Docker stacks, hybrid local/cloud tools, and cloud SaaS, complete with a side-by-side matrix, Cloud vs. Local GPU TCO break-even calculator, and custom agent setup blueprint builder.
 - [Contact](https://michaelpgoodman.com/contact/)
@@ -34,10 +34,18 @@
 - [AI Transformation Advisor vs Fractional CTO](https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/)
 - [Blog RSS feed](https://michaelpgoodman.com/blog/feed.xml): All articles, newest first.
 
-## Other official profiles
+## Official profiles
+- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny/)
 - [GitHub](https://github.com/cssofny2)
-- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny)
-- [Project S.P.H.E.R.E.](https://spheredesci.org/)
+- [ORCID](https://orcid.org/0009-0008-3796-5857)
+- [X](https://x.com/MichaelPGoodma1)
+- [Facebook](https://www.facebook.com/profile.php?id=61594396594917)
+
+## Organizations
+- [SPHERE Research, LLC (Project S.P.H.E.R.E.)](https://spheredesci.org/): Founded by Michael P. Goodman.
+- [SPHERE Virtual Lab](https://lab.spheredesci.org/)
+- [Computer Service Specialists of New York, LLC](https://www.linkedin.com/company/cssofny): Active Rochester, NY technology services company; Michael P. Goodman is President (2014–present).
 
 ## Notes
 - Local AI architecture removes third-party cloud API exposure. It is not legal advice or a compliance certification.
+- Michael P. Goodman created the Fields Of Green website and its Property Quote Engine as a website-creator portfolio credit only.
