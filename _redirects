@@ -44,3 +44,7 @@
 /ai-agent-comparison/   /agent-atlas/  301
 /agent-builder          /agent-atlas/  301
 /agent-builder/         /agent-atlas/  301
+
+# Legacy /init (2023) -> homepage (301)
+/init   /  301
+/init/  /  301
