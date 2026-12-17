@@ -165,7 +165,7 @@ def jsonld() -> str:
             "width": 2048,
             "height": 2048,
             "caption": HEADSHOT_ALT,
-            "creator": {"@id": PERSON},
+            "creator": {"@type": "Person", "@id": PERSON, "name": "Michael P. Goodman"},
             "creditText": "Michael P. Goodman",
             "copyrightNotice": "© 2026 Michael P. Goodman",
             "license": f"{SITE}/",
