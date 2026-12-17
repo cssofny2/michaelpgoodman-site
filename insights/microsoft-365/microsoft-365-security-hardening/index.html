@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microsoft 365 Security Hardening: A Practical Baseline</title>
+  <meta name="description" content="Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Microsoft 365 Security Hardening: The Baseline, in the Right Order">
+  <meta property="og:description" content="Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Layered shield illustration representing Microsoft 365 security hardening baseline controls">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Microsoft 365 Security Hardening: The Baseline, in the Right Order">
+  <meta name="twitter:description" content="Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp">
+  <meta name="twitter:image:alt" content="Layered shield illustration representing Microsoft 365 security hardening baseline controls">
+  <meta property="article:published_time" content="2026-12-17T03:00:00-05:00">
+  <meta property="article:modified_time" content="2026-12-17T03:00:00-05:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Microsoft 365">
+  <meta property="article:tag" content="Microsoft 365 security hardening">
+  <link rel="preload" as="image" href="/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "alternateName": "Michael Goodman",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-800.webp",
+      "url": "https://michaelpgoodman.com/about/",
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
+      "description": "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, specializing in IT infrastructure architecture, infrastructure automation, private AI systems and multi-agent automation.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "IT infrastructure architecture",
+        "Infrastructure automation",
+        "Private AI systems",
+        "Multi-agent automation",
+        "Fractional CTO leadership",
+        "Microsoft 365 administration",
+        "Windows Server and Active Directory",
+        "Linux and Ubuntu Server administration",
+        "Virtualization",
+        "Network engineering",
+        "Local large language models",
+        "Retrieval-augmented generation",
+        "Python and PowerShell automation",
+        "Disaster recovery",
+        "Technical SEO"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.youtube.com/@michaelpgoodman",
+        "https://medium.com/@michael-p-goodman",
+        "https://orcid.org/0009-0008-3796-5857",
+        "https://www.crunchbase.com/person/michael-p-goodman",
+        "https://www.facebook.com/profile.php?id=61594396594917"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#css-ny",
+      "name": "Computer Service Specialists of New York, LLC",
+      "description": "Active technology services company in Rochester, NY. Michael P. Goodman is President (2014-present).",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/cssofny",
+        "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"
+      ],
+      "employee": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#sphere",
+      "name": "SPHERE Research, LLC",
+      "url": "https://spheredesci.org/",
+      "description": "Open research organization founded by Michael P. Goodman.",
+      "sameAs": [
+        "https://spheredesci.org/",
+        "https://www.crunchbase.com/organization/sphere-research-llc",
+        "https://www.facebook.com/SPHEREDesci",
+        "https://x.com/spheredesci"
+      ],
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#article",
+      "headline": "Microsoft 365 Security Hardening: The Baseline, in the Right Order",
+      "description": "Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-17T03:00:00-05:00",
+      "dateModified": "2026-12-17T03:00:00-05:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#webpage"
+      },
+      "image": [
+        "https://michaelpgoodman.com/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp",
+        "https://michaelpgoodman.com/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-baseline-steps.webp"
+      ],
+      "articleSection": "Microsoft 365",
+      "keywords": "Microsoft 365 security hardening",
+      "wordCount": 1944,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "implementing conditional access policies",
+          "url": "https://learn.microsoft.com/en-us/training/modules/manage-secure-access-microsoft-365/4-implement-conditional-access-policies"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Defender preset security policies",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies"
+        },
+        {
+          "@type": "WebPage",
+          "name": "CISA SCuBA baselines",
+          "url": "https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#primaryimage",
+      "url": "https://michaelpgoodman.com/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp",
+      "width": 1200,
+      "height": 630,
+      "caption": "Layered shield illustration representing Microsoft 365 security hardening baseline controls",
+      "creator": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "creditText": "Michael P. Goodman",
+      "copyrightNotice": "© 2026 Michael P. Goodman",
+      "license": "https://michaelpgoodman.com/",
+      "acquireLicensePage": "https://michaelpgoodman.com/contact/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#webpage",
+      "url": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/",
+      "name": "Microsoft 365 Security Hardening: The Baseline, in the Right Order",
+      "description": "Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "datePublished": "2026-12-17T03:00:00-05:00",
+      "dateModified": "2026-12-17T03:00:00-05:00",
+      "primaryImageOfPage": {
+        "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://michaelpgoodman.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Microsoft 365 Security Hardening",
+          "item": "https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Fractional CTO & AI Systems Architect",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Fractional CTO and AI systems architecture: IT infrastructure, infrastructure automation, private AI and multi-agent systems, from Rochester, NY, serving clients remotely.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/">AgentAtlas</a><a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/insights/">Insights</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Microsoft 365 Security Hardening</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent"><a class="hover:text-accent" href="/insights/#microsoft-365">Microsoft 365</a></p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Microsoft 365 Security Hardening: The Baseline, in the Right Order</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO & AI Systems Architect · President, Computer Service Specialists of New York, LLC · Published <time datetime="2026-12-17">December 17, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time> · 10 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
+  </header>
+  <figure class="my-8"><img src="/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-shield-layers.webp" alt="Layered shield illustration representing Microsoft 365 security hardening baseline controls" width="1200" height="630" decoding="async" fetchpriority="high" class="w-full rounded-2xl border border-line"></figure>
+  <div data-insights-body class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p>Microsoft 365 security hardening is a critical process that ensures your organization’s data and communications are protected against threats. While many businesses recognize the importance of security, implementing a robust strategy can be daunting. This guide provides a practical baseline for securing your Microsoft 365 tenant, focusing on essential steps in the right order: identity, email, sharing, and logging. We&#x27;ll also discuss the necessary licenses for each step and how to cross-check with CISA SCuBA baselines for added assurance.</p>
+<h2 id="identity-and-access-management">Identity and Access Management</h2>
+<h3 id="multi-factor-authentication-mfa">Multi-Factor Authentication (MFA)</h3>
+<p>The foundation of any security strategy is strong identity and access management. <strong>Multi-Factor Authentication (MFA)</strong> is a crucial first step. MFA adds an extra layer of security by requiring users to provide two or more verification methods to gain access to their accounts. This significantly reduces the risk of unauthorized access, even if passwords are compromised.</p>
+<p>To enable MFA in Microsoft 365, navigate to the Azure Active Directory (Azure AD) portal and select &quot;Properties.&quot; Ensure that the &quot;MFA registration&quot; setting is set to &quot;Enabled.&quot; You can then configure MFA for specific user groups or enforce it across the entire organization. For detailed implementation, refer to Microsoft’s documentation on <a href="https://learn.microsoft.com/en-us/training/modules/manage-secure-access-microsoft-365/4-implement-conditional-access-policies" target="_blank" rel="noopener">implementing conditional access policies</a>.</p>
+<h3 id="conditional-access-policies">Conditional Access Policies</h3>
+<p>Conditional Access policies allow you to define rules that control access based on various conditions such as user location, device compliance, and sign-in risk. These policies help ensure that only trusted devices and users can access sensitive resources.</p>
+<p>To create a Conditional Access policy, go to the Azure AD portal, select &quot;Conditional Access,&quot; and click &quot;New policy.&quot; Define the conditions and access controls, such as requiring MFA for high-risk sign-ins or blocking access from untrusted locations. Implementing these policies effectively requires the <strong>Entra ID P1</strong> license, which provides advanced features like named locations and application constraints.</p>
+<h2 id="email-security">Email Security</h2>
+<h3 id="defender-for-office-365-preset-security-policies">Defender for Office 365 Preset Security Policies</h3>
+<p>Email is a common attack vector, making it essential to implement robust email security measures. <strong>Defender for Office 365</strong> offers preset security policies that can help protect your organization from phishing, malware, and other threats.</p>
+<p>To apply these policies, go to the Microsoft 365 Defender portal and select &quot;Preset policies.&quot; Choose a policy that aligns with your security needs, such as the &quot;Standard&quot; or &quot;Strict&quot; preset. These policies automatically configure settings to block malicious emails and attachments. For more information, see Microsoft’s documentation on <a href="https://learn.microsoft.com/en-us/defender-office-365/preset-security-policies" target="_blank" rel="noopener">Defender preset security policies</a>.</p>
+<h3 id="custom-email-protection-rules">Custom Email Protection Rules</h3>
+<p>While preset policies provide a good starting point, custom rules can further enhance your email security. You can create custom rules to block specific types of emails, such as those containing certain keywords or file types. To create a custom rule, go to the Exchange admin center, select &quot;Mail flow,&quot; and click &quot;Rules.&quot;</p>
+<h2 id="data-sharing-controls">Data Sharing Controls</h2>
+<h3 id="external-sharing-settings">External Sharing Settings</h3>
+<p>Controlling how data is shared outside your organization is crucial for maintaining security. <strong>External sharing settings</strong> in Microsoft 365 allow you to manage who can share files and folders and under what conditions.</p>
+<p>To configure external sharing, go to the SharePoint admin center and select &quot;Sharing.&quot; You can choose to allow or restrict external sharing, set expiration dates for shared links, and require users to sign in to access shared content. These settings help prevent unauthorized access and ensure that sensitive data remains secure.</p>
+<h3 id="information-rights-management-irm">Information Rights Management (IRM)</h3>
+<p>Information Rights Management (IRM) enables you to apply usage rights to documents and emails, ensuring that only authorized users can access them. IRM can help protect sensitive information from being copied, printed, or forwarded without permission.</p>
+<p>To enable IRM, go to the Exchange admin center, select &quot;Data loss prevention,&quot; and click &quot;Information rights management.&quot; Configure the settings to specify the usage rights and apply them to the appropriate mailboxes and sites.</p>
+<h2 id="audit-logging-and-monitoring">Audit Logging and Monitoring</h2>
+<h3 id="audit-logs">Audit Logs</h3>
+<p>Audit logs provide a record of activities performed within your Microsoft 365 tenant, helping you track and investigate security incidents. Enabling and reviewing audit logs is essential for detecting and responding to potential threats.</p>
+<p>To enable audit logging, go to the Microsoft 365 compliance center and select &quot;Audit log search.&quot; Choose the activities you want to track and set up alerts for critical events. Regularly reviewing audit logs can help you identify suspicious activities and take appropriate action.</p>
+<h3 id="advanced-audit-features">Advanced Audit Features</h3>
+<p>Advanced audit features, such as <strong>Advanced Audit</strong> in Exchange Online, provide more detailed and granular logging. These features require the <strong>Exchange Online Plan 2</strong> or <strong>Exchange Online Protection</strong> license.</p>
+<h2 id="cross-checking-with-cisa-scuba-baselines">Cross-Checking with CISA SCuBA Baselines</h2>
+<p>The Cybersecurity and Infrastructure Security Agency (CISA) provides <strong>Secure Cloud Business Applications (SCuBA) baselines</strong> to help organizations secure their cloud applications. Cross-checking your Microsoft 365 configuration with SCuBA baselines can provide additional assurance that your security measures are effective.</p>
+<p>To perform a SCuBA assessment, visit the <a href="https://www.cisa.gov/resources-tools/services/secure-cloud-business-applications-scuba" target="_blank" rel="noopener">CISA SCuBA baselines</a> page and follow the guidelines. The baselines cover various aspects of security, including identity, access management, email, and data protection.</p>
+<figure class="my-8"><img src="/assets/img/insights/microsoft-365-security-hardening/microsoft-365-security-hardening-baseline-steps.webp" alt="Four step diagram of Microsoft 365 hardening sequence from identity logging" width="1200" height="800" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line"></figure>
+<h2 id="practical-implementation-tips">Practical Implementation Tips</h2>
+<h3 id="read-only-first-approach">Read-Only First Approach</h3>
+<p>When implementing security measures, I start with a read-only approach to understand the current state of your environment. This helps identify potential issues and areas for improvement without making immediate changes. Once the initial assessment is complete, I move to a controlled change process, ensuring that each step is thoroughly tested and approved before going into production.</p>
+<h3 id="least-privilege-and-segmentation">Least Privilege and Segmentation</h3>
+<p>Implementing the principle of least privilege is crucial for minimizing the attack surface. Ensure that users and applications have only the permissions they need to perform their tasks. Segmenting your network and data can further enhance security by isolating sensitive information and reducing the impact of potential breaches.</p>
+<h3 id="regular-backups-and-restores">Regular Backups and Restores</h3>
+<p>Regularly backing up your data and testing restore processes is essential for disaster recovery. Ensure that backups are stored securely and that you can quickly restore data in the event of a security incident or system failure.</p>
+<h3 id="compliance-and-legal-considerations">Compliance and Legal Considerations</h3>
+<p>While local/private AI solutions can enhance security, they do not guarantee compliance with regulations like HIPAA or GLBA. Compliance determinations should be made by legal counsel or auditors. It’s important to consult with experts to ensure that your security measures meet the necessary regulatory requirements.</p>
+<h2 id="summary-checklist">Summary Checklist</h2>
+<p>Here’s a summary checklist to ensure you’ve covered all the essential steps for Microsoft 365 security hardening:</p>
+<ol><li><strong>Identity and Access Management</strong></li><li>Enable Multi-Factor Authentication (MFA)</li><li>Implement Conditional Access policies</li></ol>
+<ol><li><strong>Email Security</strong></li><li>Apply Defender for Office 365 preset security policies</li><li>Create custom email protection rules</li></ol>
+<ol><li><strong>Data Sharing Controls</strong></li><li>Configure external sharing settings</li><li>Enable Information Rights Management (IRM)</li></ol>
+<ol><li><strong>Audit Logging and Monitoring</strong></li><li>Enable and review audit logs</li><li>Consider advanced audit features</li></ol>
+<ol><li><strong>Cross-Checking with CISA SCuBA Baselines</strong></li><li>Perform a SCuBA assessment</li></ol>
+<h2 id="implementation-notes-and-related-reading">Implementation notes and related reading</h2>
+<p>Implementing a robust Microsoft 365 security hardening strategy is a complex process that requires careful planning and execution. Below are some practical implementation notes and related reading to help you navigate the various aspects of this task effectively.</p>
+<h3 id="planning-and-prioritization">Planning and Prioritization</h3>
+<ol><li><strong>Assess Your Current State</strong>: Before you begin, conduct a thorough assessment of your current security posture. Identify any existing vulnerabilities and compliance gaps. Tools like Microsoft’s Secure Score can provide valuable insights into areas that need improvement.</li></ol>
+<ol><li><strong>Define Your Security Objectives</strong>: Clearly define what you aim to achieve with your security hardening efforts. This could include protecting sensitive data, ensuring regulatory compliance, or enhancing user productivity without compromising security.</li></ol>
+<ol><li><strong>Prioritize Based on Risk</strong>: Not all security measures are equally important. Prioritize based on the risk level and potential impact of each vulnerability. For example, securing identity and access management (IAM) should be a top priority as it forms the foundation of your security framework.</li></ol>
+<h3 id="practical-steps-and-trade-offs">Practical Steps and Trade-offs</h3>
+<ol><li><strong>Identity and Access Management (IAM)</strong>:</li><li><strong>Multi-Factor Authentication (MFA)</strong>: Enable MFA for all users to add an extra layer of security. However, be aware that MFA can introduce user friction. Consider implementing adaptive MFA to balance security and usability.</li><li><strong>Conditional Access Policies</strong>: Use conditional access policies to enforce security controls based on user location, device health, and other factors. This can help mitigate risks associated with remote work and bring-your-own-device (BYOD) scenarios.</li></ol>
+<ol><li><strong>Email Security</strong>:</li><li><strong>Advanced Threat Protection (ATP)</strong>: Enable ATP to protect against phishing, malware, and other email-based threats. Be cautious of false positives, which can disrupt business operations. Regularly review and fine-tune your ATP settings to minimize these issues.</li><li><strong>Data Loss Prevention (DLP)</strong>: Implement DLP policies to prevent sensitive data from being shared inadvertently. Ensure that your DLP policies are granular enough to cover different types of sensitive data without being overly restrictive.</li></ol>
+<ol><li><strong>Data Sharing Controls</strong>:</li><li><strong>Information Rights Management (IRM)</strong>: Use IRM to control who can access and share sensitive documents. Be mindful of the complexity involved in setting up and managing IRM policies, as it can require significant administrative effort.</li><li><strong>SharePoint and OneDrive Security Settings</strong>: Configure SharePoint and OneDrive to restrict access to sensitive files and folders. Use site collections and permission levels to manage access effectively.</li></ol>
+<ol><li><strong>Audit Logging and Monitoring</strong>:</li><li><strong>Unified Audit Log</strong>: Enable the unified audit log to track user activities and system events. Regularly review audit logs to detect and respond to suspicious activities. Automate the process using tools like Azure Sentinel for real-time monitoring and alerting.</li><li><strong>Alerts and Notifications</strong>: Set up alerts for critical security events, such as failed login attempts or changes to user permissions. Ensure that these alerts are sent to the appropriate stakeholders for timely action.</li></ol>
+<h3 id="failure-modes-and-decision-criteria">Failure Modes and Decision Criteria</h3>
+<ol><li><strong>User Resistance</strong>: Users may resist new security measures, especially if they perceive them as cumbersome. Address this by providing training and support, and clearly communicating the benefits of these measures.</li><li><strong>Over-Complexity</strong>: Overly complex security policies can lead to configuration errors and user frustration. Strive for simplicity and clarity in your security policies.</li><li><strong>Compliance Gaps</strong>: Ensure that your security measures align with relevant regulations and standards. Regularly review and update your policies to stay compliant.</li><li><strong>Resource Constraints</strong>: Implementing security hardening can be resource-intensive. Prioritize high-impact measures and consider phased implementation to manage resource constraints effectively.</li></ol>
+<h3 id="related-reading-and-resources">Related Reading and Resources</h3>
+<p>For more detailed information on Microsoft 365 security hardening, consider the following resources:</p>
+<ul><li><strong>Microsoft 365 Security Documentation</strong>: Microsoft provides comprehensive documentation and best practices for securing your Microsoft 365 environment. This is a valuable starting point for understanding the various security features and how to configure them.</li><li><strong>CISA SCuBA Baselines</strong>: The Cybersecurity and Infrastructure Security Agency (CISA) offers Security Configuration Baselines for Unified Business Applications (SCuBA), which can serve as a reference for configuring Microsoft 365 securely.</li><li><strong>Professional Services</strong>: If you need expert assistance, consider engaging with professional services providers who specialize in Microsoft 365 security. Our <a href="/services/microsoft-365-cloud/">Microsoft 365 Cloud Services</a> can help you implement and manage a robust security framework tailored to your organization&#x27;s needs.</li></ul>
+<p>By following these implementation notes and leveraging the provided resources, you can effectively harden your Microsoft 365 environment and enhance your overall security posture. For more information or to get started, visit our <a href="/faq/">FAQ</a> page.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Securing your Microsoft 365 tenant is a continuous process that requires ongoing attention and effort. By following the steps outlined in this guide, you can establish a strong security baseline and protect your organization from common threats. If you need assistance with Microsoft 365 security hardening, consider reaching out for a Microsoft 365 tenant hardening review.</p>
+<p>For more insights on Microsoft 365 and other IT topics, explore our <a href="/insights/">insights</a> page. If you’re looking for comprehensive IT infrastructure and architecture services, visit our <a href="/services/it-infrastructure-architecture/">IT infrastructure architecture</a> page. For local IT consulting in Rochester, NY, check out our <a href="/insights/rochester-it/it-consultant-rochester-ny/">Rochester IT consultant</a> services. If you have any questions, feel free to contact us.</p>
+  </div>
+  <aside aria-label="About the author" data-author-box class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://orcid.org/0009-0008-3796-5857">ORCID</a></p>
+      </div>
+    </div>
+  </aside>
+</article>
+<section data-insights-cta class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Get a Microsoft 365 tenant hardening review</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Start with a direct conversation about your environment, constraints and the decision in front of you. No obligation, no generic pitch.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact/#topic-infrastructure" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Get a Microsoft 365 tenant hardening review</a>
+      <a href="/services/microsoft-365-cloud/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Microsoft 365 services</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

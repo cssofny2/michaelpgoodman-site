@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Control Plane: Lessons From a LAN Agent Board</title>
+  <meta name="description" content="Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board">
+  <meta property="og:description" content="Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four workstation nodes connected to manager in agent control plane">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board">
+  <meta name="twitter:description" content="Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp">
+  <meta name="twitter:image:alt" content="Four workstation nodes connected to manager in agent control plane">
+  <meta property="article:published_time" content="2026-12-17T03:00:00-05:00">
+  <meta property="article:modified_time" content="2026-12-17T03:00:00-05:00">
+  <meta property="article:author" content="https://michaelpgoodman.com/about/">
+  <meta property="article:section" content="Multi-Agent Automation">
+  <meta property="article:tag" content="multi-agent control plane">
+  <link rel="preload" as="image" href="/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "alternateName": "Michael Goodman",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-800.webp",
+      "url": "https://michaelpgoodman.com/about/",
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
+      "description": "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, specializing in IT infrastructure architecture, infrastructure automation, private AI systems and multi-agent automation.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "IT infrastructure architecture",
+        "Infrastructure automation",
+        "Private AI systems",
+        "Multi-agent automation",
+        "Fractional CTO leadership",
+        "Microsoft 365 administration",
+        "Windows Server and Active Directory",
+        "Linux and Ubuntu Server administration",
+        "Virtualization",
+        "Network engineering",
+        "Local large language models",
+        "Retrieval-augmented generation",
+        "Python and PowerShell automation",
+        "Disaster recovery",
+        "Technical SEO"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.youtube.com/@michaelpgoodman",
+        "https://medium.com/@michael-p-goodman",
+        "https://orcid.org/0009-0008-3796-5857",
+        "https://www.crunchbase.com/person/michael-p-goodman",
+        "https://www.facebook.com/profile.php?id=61594396594917"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#css-ny",
+      "name": "Computer Service Specialists of New York, LLC",
+      "description": "Active technology services company in Rochester, NY. Michael P. Goodman is President (2014-present).",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/cssofny",
+        "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"
+      ],
+      "employee": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#sphere",
+      "name": "SPHERE Research, LLC",
+      "url": "https://spheredesci.org/",
+      "description": "Open research organization founded by Michael P. Goodman.",
+      "sameAs": [
+        "https://spheredesci.org/",
+        "https://www.crunchbase.com/organization/sphere-research-llc",
+        "https://www.facebook.com/SPHEREDesci",
+        "https://x.com/spheredesci"
+      ],
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#article",
+      "headline": "Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board",
+      "description": "Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-17T03:00:00-05:00",
+      "dateModified": "2026-12-17T03:00:00-05:00",
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#webpage"
+      },
+      "image": [
+        "https://michaelpgoodman.com/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp",
+        "https://michaelpgoodman.com/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-architecture-diagram.webp"
+      ],
+      "articleSection": "Multi-Agent Automation",
+      "keywords": "multi-agent control plane",
+      "wordCount": 1918,
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "NATS JetStream",
+          "url": "https://docs.nats.io/concepts/jetstream"
+        },
+        {
+          "@type": "WebPage",
+          "name": "LangChain supervisor/subagents",
+          "url": "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents"
+        },
+        {
+          "@type": "WebPage",
+          "name": "RunPod endpoint configurations",
+          "url": "https://docs.runpod.io/serverless/endpoints/endpoint-configurations"
+        },
+        {
+          "@type": "WebPage",
+          "name": "MCP specification",
+          "url": "https://modelcontextprotocol.io/specification/2025-03-26"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#primaryimage",
+      "url": "https://michaelpgoodman.com/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp",
+      "width": 1200,
+      "height": 630,
+      "caption": "Four workstation nodes connected to manager in agent control plane",
+      "creator": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "creditText": "Michael P. Goodman",
+      "copyrightNotice": "© 2026 Michael P. Goodman",
+      "license": "https://michaelpgoodman.com/",
+      "acquireLicensePage": "https://michaelpgoodman.com/contact/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#webpage",
+      "url": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/",
+      "name": "Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board",
+      "description": "Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "datePublished": "2026-12-17T03:00:00-05:00",
+      "dateModified": "2026-12-17T03:00:00-05:00",
+      "primaryImageOfPage": {
+        "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#primaryimage"
+      },
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://michaelpgoodman.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-Agent Automation",
+          "item": "https://michaelpgoodman.com/insights/multi-agent-automation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Multi-Agent Control Plane",
+          "item": "https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Fractional CTO & AI Systems Architect",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Fractional CTO and AI systems architecture: IT infrastructure, infrastructure automation, private AI and multi-agent systems, from Rochester, NY, serving clients remotely.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/">AgentAtlas</a><a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/insights/">Insights</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/insights/multi-agent-automation/">Multi-Agent Automation</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Multi-Agent Control Plane</li></ol></nav>
+<main id="main">
+<article class="mx-auto max-w-4xl px-6 pb-16 pt-10">
+  <header>
+    <p class="font-mono text-sm uppercase tracking-widest text-accent"><a class="hover:text-accent" href="/insights/multi-agent-automation/">Multi-Agent Automation</a></p>
+    <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board</h1>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO & AI Systems Architect · President, Computer Service Specialists of New York, LLC · Published <time datetime="2026-12-17">December 17, 2026</time> · Updated <time datetime="2026-12-17">December 17, 2026</time> · 10 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
+  </header>
+  <figure class="my-8"><img src="/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-agent-board.webp" alt="Four workstation nodes connected to manager in agent control plane" width="1200" height="630" decoding="async" fetchpriority="high" class="w-full rounded-2xl border border-line"></figure>
+  <div data-insights-body class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<h2 id="introduction">Introduction</h2>
+<p>In the realm of <strong>multi-agent control planes</strong>, a robust architecture is essential for managing complex workflows efficiently. A control plane orchestrates multiple agents, ensuring they work together seamlessly while maintaining reliability and scalability. This article explores the inner workings of a multi-agent control plane built on a local area network (LAN) with four workstations. We&#x27;ll delve into how this setup includes a manager node, worker nodes, durable messaging with NATS JetStream, LangGraph-style orchestration, and a burst-GPU overflow mechanism for handling heavy computational tasks.</p>
+<h2 id="the-four-workstation-lan-setup">The Four-Workstation LAN Setup</h2>
+<p>The foundation of our multi-agent control plane is a four-workstation LAN. Each workstation plays a specific role in the system:</p>
+<h3 id="manager-node">Manager Node</h3>
+<p>The manager node acts as the central coordinator. It oversees the entire workflow, assigning tasks to worker nodes, monitoring their progress, and ensuring that all operations adhere to predefined rules. The manager node also handles critical functions such as approval gates and state management.</p>
+<h3 id="worker-nodes">Worker Nodes</h3>
+<p>Worker nodes are responsible for executing the tasks assigned by the manager. They can handle a variety of tasks, from simple data processing to more complex computations. The worker nodes communicate with the manager through a durable messaging system to ensure reliable task execution and status updates.</p>
+<h3 id="durable-messaging-with-nats-jetstream">Durable Messaging with NATS JetStream</h3>
+<p>To ensure reliable communication between the manager and worker nodes, we use <strong>NATS JetStream</strong>. NATS JetStream provides a powerful, scalable, and fault-tolerant message streaming service. It supports durable queues, which are essential for maintaining the integrity of the workflow even in the event of node failures.</p>
+<blockquote><p>For more information on NATS JetStream, refer to the official documentation: <a href="https://docs.nats.io/concepts/jetstream" target="_blank" rel="noopener">NATS JetStream</a>.</p></blockquote>
+<h3 id="state-management-with-pgvector">State Management with pgvector</h3>
+<p>State management is a crucial aspect of any multi-agent system. We use <strong>pgvector</strong> to store and manage the state of the agents. pgvector is a PostgreSQL extension that allows for efficient vector storage and retrieval, making it ideal for maintaining the state of the agents in a structured and scalable manner.</p>
+<h2 id="langgraph-style-orchestration">LangGraph-Style Orchestration</h2>
+<p>Orchestrating multiple agents effectively requires a well-defined framework. We adopt a <strong>LangGraph-style</strong> approach, which involves a supervisor-subagent model. The supervisor (manager node) delegates tasks to subagents (worker nodes) and coordinates their activities to achieve the desired outcomes.</p>
+<blockquote><p>For a deeper understanding of LangGraph supervisor-subagent models, see the LangChain documentation: <a href="https://docs.langchain.com/oss/python/langchain/multi-agent/subagents" target="_blank" rel="noopener">LangChain supervisor/subagents</a>.</p></blockquote>
+<h3 id="approval-gates">Approval Gates</h3>
+<p>Approval gates are a key feature of our control plane. Before any significant changes or actions are executed, they must pass through an approval gate. This ensures that all operations are reviewed and approved by a human operator, adding an extra layer of security and control.</p>
+<h3 id="spend-caps-and-cost-control">Spend Caps and Cost Control</h3>
+<p>To manage costs effectively, we implement spend caps on the burst-GPU overflow mechanism. This ensures that computational resources are used efficiently without exceeding budget constraints. We leverage <strong>RunPod</strong> for burst-GPU capabilities, which allows us to scale up computational power as needed.</p>
+<blockquote><p>For detailed information on RunPod endpoint configurations, refer to the RunPod documentation: <a href="https://docs.runpod.io/serverless/endpoints/endpoint-configurations" target="_blank" rel="noopener">RunPod endpoint configurations</a>.</p></blockquote>
+<h2 id="burst-gpu-overflow-mechanism">Burst-GPU Overflow Mechanism</h2>
+<p>Handling heavy computational tasks efficiently is a common challenge in multi-agent systems. To address this, we incorporate a <strong>burst-GPU overflow mechanism</strong>. When a worker node encounters a task that requires significant computational resources, it can offload the task to a burst-GPU instance. This ensures that the system can handle heavy loads without compromising performance.</p>
+<h3 id="example-workflow">Example Workflow</h3>
+<p>Here&#x27;s a simplified example of how the burst-GPU overflow mechanism works:</p>
+<ol><li><strong>Task Assignment</strong>: The manager node assigns a heavy computational task to a worker node.</li><li><strong>Resource Check</strong>: The worker node checks if it has sufficient computational resources to execute the task.</li><li><strong>Overflow Trigger</strong>: If the worker node lacks the necessary resources, it triggers the burst-GPU overflow mechanism.</li><li><strong>Task Offloading</strong>: The task is offloaded to a burst-GPU instance, which processes the task and returns the results.</li><li><strong>Result Integration</strong>: The worker node integrates the results back into the workflow.</li></ol>
+<h3 id="cost-control">Cost Control</h3>
+<p>To control costs, we set a spend cap for the burst-GPU instances. This cap ensures that the system does not exceed the allocated budget for computational resources. The spend cap is managed through the RunPod configuration, providing a flexible and cost-effective solution.</p>
+<h2 id="security-and-compliance">Security and Compliance</h2>
+<p>Security and compliance are paramount in any multi-agent control plane. Our system adheres to best practices to ensure data integrity, confidentiality, and availability.</p>
+<h3 id="least-privilege-and-mfa">Least Privilege and MFA</h3>
+<p>We follow the principle of least privilege, ensuring that each component of the system has only the permissions necessary to perform its tasks. Additionally, we implement multi-factor authentication (MFA) to enhance security.</p>
+<h3 id="segmented-networks">Segmented Networks</h3>
+<p>To further enhance security, we segment the network, isolating different components of the system from each other. This reduces the risk of unauthorized access and ensures that sensitive data remains protected.</p>
+<h3 id="tested-backups-and-restores">Tested Backups and Restores</h3>
+<p>Regular backups and restores are essential for maintaining data integrity. We perform regular tests to ensure that our backup and restore processes are effective and reliable.</p>
+<h3 id="audit-logging">Audit Logging</h3>
+<p>Audit logging is another critical aspect of our security strategy. We maintain detailed logs of all activities within the system, which can be reviewed to identify and address any security issues.</p>
+<h2 id="performance-and-scalability">Performance and Scalability</h2>
+<p>Performance and scalability are crucial for any multi-agent control plane. Our system is designed to handle a wide range of tasks efficiently and can scale to accommodate increasing workloads.</p>
+<h3 id="retrieval-quality">Retrieval Quality</h3>
+<p>In our multi-agent system, retrieval quality is prioritized over model size. We ensure that the data and models used by the agents are of high quality, which leads to better performance and more accurate results.</p>
+<h3 id="model-context-protocol">Model Context Protocol</h3>
+<p>To maintain context across different agents, we use the <strong>Model Context Protocol (MCP)</strong>. MCP ensures that each agent has access to the necessary context to perform its tasks effectively.</p>
+<blockquote><p>For more information on the MCP specification, see: <a href="https://modelcontextprotocol.io/specification/2025-03-26" target="_blank" rel="noopener">MCP specification</a>.</p></blockquote>
+<figure class="my-8"><img src="/assets/img/insights/agent-board-control-plane/multi-agent-control-plane-architecture-diagram.webp" alt="Architecture diagram of manager queue workers approval gate control plane" width="1200" height="800" decoding="async" loading="lazy" class="w-full rounded-2xl border border-line"></figure>
+<h2 id="case-studies-and-examples">Case Studies and Examples</h2>
+<p>To illustrate the practical applications of our multi-agent control plane, let&#x27;s look at a few examples.</p>
+<h3 id="private-rag-reference-builds">Private RAG Reference Builds</h3>
+<p>We have developed private RAG (Retrieval-Augmented Generation) reference builds that include permission-aware retrieval and citations. These builds ensure that the data used by the agents is both relevant and accurate, enhancing the overall performance of the system.</p>
+<h3 id="agentatlas-tool">AgentAtlas Tool</h3>
+<p>The <strong>AgentAtlas</strong> tool is a valuable resource for managing and visualizing the activities of the agents. It provides a clear overview of the workflow, making it easier to monitor and optimize the system.</p>
+<blockquote><p>Learn more about the AgentAtlas tool: <a href="/agent-atlas/">AgentAtlas</a>.</p></blockquote>
+<h3 id="sphere-virtual-lab">SPHERE Virtual Lab</h3>
+<p>While still in the exploratory research phase, the <strong>SPHERE Virtual Lab</strong> is a 3D browser-based simulator that models various aspects of the multi-agent control plane. Although no scientific results have been claimed yet, the virtual lab offers a valuable tool for testing and refining the system.</p>
+<blockquote><p>Explore the SPHERE Virtual Lab: <a href="/projects/">SPHERE Virtual Lab</a>.</p></blockquote>
+<h2 id="best-practices">Best Practices</h2>
+<p>Implementing a multi-agent control plane requires careful planning and adherence to best practices. Here are some key principles to keep in mind:</p>
+<h3 id="start-read-only">Start Read-Only</h3>
+<p>I always start with read-only operations to ensure that the system is functioning correctly before making any production changes. This approach helps to minimize the risk of errors and ensures that the system is stable.</p>
+<h3 id="human-approval-before-production-changes">Human Approval Before Production Changes</h3>
+<p>Before any significant changes are made to the system, they must be reviewed and approved by a human operator. This adds an extra layer of control and ensures that all changes are carefully considered.</p>
+<h3 id="regular-audits-and-testing">Regular Audits and Testing</h3>
+<p>Regular audits and testing are essential for maintaining the health and security of the system. We perform regular audits to identify and address any issues, and we conduct thorough testing to ensure that the system is functioning as expected.</p>
+<h3 id="documentation-and-training">Documentation and Training</h3>
+<p>Clear documentation and training are crucial for ensuring that all team members understand how the system works. We provide comprehensive documentation and training materials to help team members use the system effectively.</p>
+<h2 id="implementation-notes-and-related-reading">Implementation notes and related reading</h2>
+<h3 id="1-network-topology-and-configuration">1. <strong>Network Topology and Configuration</strong></h3>
+<ul><li><strong>Star Topology</strong>: A star topology is often the best choice for a four-workstation LAN. Each workstation connects directly to a central switch, which simplifies management and reduces the risk of network bottlenecks. - <strong>Switch Selection</strong>: Choose a managed switch that supports Quality of Service (QoS) and VLANs. This will help prioritize traffic and segment the network for better performance and security. - <strong>Cable Management</strong>: Use high-quality Cat6 or Cat6a cables to ensure reliable data transfer rates. Proper cable management can also reduce signal interference and improve overall network stability. ### 2. <strong>Agent Deployment and Configuration</strong></li><li><strong>Agent Software</strong>: Select agent software that is compatible with your workstations&#x27; operating systems. Ensure it supports the necessary protocols for communication and orchestration. - <strong>Configuration Files</strong>: Create detailed configuration files for each agent. These should include network settings, security parameters, and task definitions. Use version control to manage changes and maintain consistency. - <strong>Initial Testing</strong>: Before deploying agents on all workstations, conduct thorough testing on a single workstation. This helps identify any configuration issues or compatibility problems early on. ### 3. <strong>Orchestration and Coordination</strong></li><li><strong>LangGraph-Style Orchestration</strong>: Utilize a LangGraph-style approach to define and manage complex workflows. This method allows you to represent tasks and their dependencies graphically, making it easier to understand and optimize the control plane. - <strong>Centralized Management</strong>: Implement a centralized management system to oversee the agents. This system should provide real-time monitoring, logging, and alerting capabilities to ensure smooth operation. - <strong>Scalability Considerations</strong>: Design your control plane to be scalable from the outset. Use modular components and microservices architecture to facilitate future expansion and integration with other systems. ### 4. <strong>Security and Compliance</strong></li><li><strong>Encryption</strong>: Ensure all data transmitted between agents and the central management system is encrypted using strong protocols such as TLS. This protects sensitive information from interception and tampering. - <strong>Access Control</strong>: Implement strict access control policies to limit who can interact with the control plane. Use role-based access control (RBAC) to assign permissions based on user roles. - <strong>Regular Audits</strong>: Conduct regular security audits to identify and address vulnerabilities. Keep your systems and software up to date with the latest security patches and updates. ### 5. <strong>Performance Optimization</strong></li><li><strong>Resource Allocation</strong>: Optimize resource allocation to balance workload across workstations. Use load balancing techniques to distribute tasks evenly and prevent any single workstation from becoming a bottleneck. - <strong>Burst-GPU Overflow Mechanism</strong>: For compute-intensive tasks, consider implementing a burst-GPU overflow mechanism. This allows you to offload tasks to more powerful GPUs when needed, improving performance without overloading the primary workstations. For more details on cost-effective GPU management, see our <a href="/insights/private-ai/burst-gpu-cost-control/">insights on burst-GPU cost control</a>. - <strong>Monitoring and Tuning</strong>: Continuously monitor the performance of your control plane and make adjustments as needed. Use performance metrics to identify areas for improvement and optimize your setup accordingly. ### 6. <strong>Failure Modes and Recovery</strong></li><li><strong>Redundancy</strong>: Implement redundancy in critical components such as the central management system and key agents. This ensures that the control plane remains operational even if a single component fails. Regularly test this plan to ensure its effectiveness. ### 7. <strong>Further Reading and Resources</strong></li><li>For a deeper dive into multi-agent automation and its applications, refer to our <a href="/insights/multi-agent-automation/">insights on multi-agent automation</a>. - If you need assistance with specific solutions or have questions about integrating multi-agent control planes into your existing infrastructure, explore our <a href="/solutions/">solutions page</a>. ## Conclusion</li></ul>
+<p>Building a multi-agent control plane on a four-workstation LAN offers a robust and efficient solution for managing complex workflows. For more insights into multi-agent automation, explore our <a href="/insights/multi-agent-automation/multi-agent-orchestration-guide/">multi-agent automation guide</a>.</p>
+  </div>
+  <aside aria-label="About the author" data-author-box class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://orcid.org/0009-0008-3796-5857">ORCID</a></p>
+      </div>
+    </div>
+  </aside>
+</article>
+<section data-insights-cta class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Build an agent control plane for your workflows</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Start with a direct conversation about your environment, constraints and the decision in front of you. No obligation, no generic pitch.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact/#topic-automation" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Build an agent control plane for your workflows</a>
+      <a href="/solutions/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Automation solutions</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

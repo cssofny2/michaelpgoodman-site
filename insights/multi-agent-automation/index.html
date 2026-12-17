@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Automation: Orchestration &amp; Control Planes</title>
+  <meta name="description" content="Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/insights/multi-agent-automation/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Multi-Agent Automation: Orchestration and Control Planes">
+  <meta property="og:description" content="Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/insights/multi-agent-automation/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-insights-multi-agent-automation.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Multi-Agent Automation: Orchestration and Control Planes — Michael P. Goodman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Agent Automation: Orchestration and Control Planes">
+  <meta name="twitter:description" content="Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-insights-multi-agent-automation.webp">
+  <meta name="twitter:image:alt" content="Multi-Agent Automation: Orchestration and Control Planes — Michael P. Goodman">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "alternateName": "Michael Goodman",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-800.webp",
+      "url": "https://michaelpgoodman.com/about/",
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
+      "description": "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, specializing in IT infrastructure architecture, infrastructure automation, private AI systems and multi-agent automation.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "IT infrastructure architecture",
+        "Infrastructure automation",
+        "Private AI systems",
+        "Multi-agent automation",
+        "Fractional CTO leadership",
+        "Microsoft 365 administration",
+        "Windows Server and Active Directory",
+        "Linux and Ubuntu Server administration",
+        "Virtualization",
+        "Network engineering",
+        "Local large language models",
+        "Retrieval-augmented generation",
+        "Python and PowerShell automation",
+        "Disaster recovery",
+        "Technical SEO"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.youtube.com/@michaelpgoodman",
+        "https://medium.com/@michael-p-goodman",
+        "https://orcid.org/0009-0008-3796-5857",
+        "https://www.crunchbase.com/person/michael-p-goodman",
+        "https://www.facebook.com/profile.php?id=61594396594917"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#css-ny",
+      "name": "Computer Service Specialists of New York, LLC",
+      "description": "Active technology services company in Rochester, NY. Michael P. Goodman is President (2014-present).",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/cssofny",
+        "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"
+      ],
+      "employee": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#sphere",
+      "name": "SPHERE Research, LLC",
+      "url": "https://spheredesci.org/",
+      "description": "Open research organization founded by Michael P. Goodman.",
+      "sameAs": [
+        "https://spheredesci.org/",
+        "https://www.crunchbase.com/organization/sphere-research-llc",
+        "https://www.facebook.com/SPHEREDesci",
+        "https://x.com/spheredesci"
+      ],
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/#webpage",
+      "url": "https://michaelpgoodman.com/insights/multi-agent-automation/",
+      "name": "Multi-Agent Automation: Orchestration and Control Planes",
+      "description": "Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.",
+      "keywords": "multi-agent automation",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "about": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/insights/multi-agent-automation/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://michaelpgoodman.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-Agent Automation",
+          "item": "https://michaelpgoodman.com/insights/multi-agent-automation/"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Fractional CTO & AI Systems Architect",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Fractional CTO and AI systems architecture: IT infrastructure, infrastructure automation, private AI and multi-agent systems, from Rochester, NY, serving clients remotely.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/">AgentAtlas</a><a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/insights/">Insights</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Multi-Agent Automation</li></ol></nav>
+<main id="main">
+<section class="mx-auto max-w-6xl px-6 pb-16 pt-10">
+  <p class="font-mono text-sm uppercase tracking-widest text-accent">Insights</p>
+  <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Multi-Agent Automation: Orchestration and Control Planes</h1>
+  <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO & AI Systems Architect · President, Computer Service Specialists of New York, LLC</p>
+  
+  <div data-insights-body class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<pre><code>Multi-agent automation is a powerful approach to orchestrating complex systems, enabling efficient and scalable management of tasks across multiple agents. By leveraging orchestration patterns, durable queues, approval gates, and spend caps, we can create robust control planes that enhance system reliability and performance. This article explores the practical aspects of multi-agent automation, drawing on real-world examples and best practices.
+
+## Introduction to Multi-Agent Automation
+
+Multi-agent automation involves coordinating multiple software agents to perform tasks in a distributed environment. These agents can be physical devices, virtual machines, or software processes. The key to successful multi-agent automation lies in the design of the control plane, which manages the interactions between agents, ensures task completion, and handles failures. This control plane is crucial for maintaining system integrity and efficiency.
+
+### Key Components of Multi-Agent Automation
+
+To understand multi-agent automation, let’s break down its key components:
+
+#### Orchestration Patterns
+Orchestration patterns define how tasks are assigned and managed among agents. Common patterns include:
+
+- **Fan-out**: Distributing a single task to multiple agents simultaneously.
+- **Pipeline**: Chaining tasks in a sequence, where each agent performs a specific step.
+- **Load Balancing**: Distributing tasks evenly across agents to optimize resource utilization.
+
+#### Durable Queues
+Durable queues ensure that tasks persist even if the system experiences a failure. They are essential for maintaining task integrity and preventing data loss. Tools like [NATS JetStream](https://docs.nats.io/concepts/jetstream) provide reliable message queuing and streaming capabilities.
+
+#### Approval Gates
+Approval gates introduce human oversight into automated processes. They ensure that critical decisions are reviewed and approved before being executed, reducing the risk of errors and unauthorized actions.
+
+#### Spend Caps
+Spend caps limit the resources consumed by agents, particularly when using burstable GPU services. This helps manage costs and prevent runaway expenses.
+
+## Orchestration Patterns in Multi-Agent Automation
+
+Effective orchestration is the backbone of multi-agent automation. It ensures that tasks are executed efficiently and reliably. Here are some common orchestration patterns and their applications:
+
+### Fan-out Pattern
+The fan-out pattern distributes a single task to multiple agents simultaneously. This is useful for parallel processing, such as image recognition or data analysis. Each agent can work on a portion of the task, and the results are aggregated later.
+
+### Pipeline Pattern
+The pipeline pattern chains tasks in a sequence, where each agent performs a specific step. This is ideal for workflows that require sequential processing, such as data ingestion, transformation, and storage. Each agent focuses on a particular stage, ensuring a smooth flow of data.
+
+### Load Balancing Pattern
+Load balancing distributes tasks evenly across agents to optimize resource utilization. This pattern is crucial for maintaining system performance and preventing overloading of any single agent. Load balancing can be achieved using tools like Kubernetes or custom scripts.
+
+## Durable Queues for Task Persistence
+
+Durable queues are essential for ensuring that tasks persist even if the system experiences a failure. They store tasks in a queue until they are successfully processed, providing a reliable mechanism for task management.
+
+### NATS JetStream
+[NATS JetStream](https://docs.nats.io/concepts/jetstream) is a popular tool for implementing durable queues. It provides reliable message queuing and streaming capabilities, making it suitable for multi-agent automation. With JetStream, you can create streams of messages that are stored and delivered to agents, ensuring task persistence and reliability.
+
+## Approval Gates for Human Oversight
+
+Approval gates introduce human oversight into automated processes. They ensure that critical decisions are reviewed and approved before being executed, reducing the risk of errors and unauthorized actions.
+
+### Implementation of Approval Gates
+Approval gates can be implemented using a combination of tools and processes. For example, you can set up a notification system that alerts a human operator when a critical decision needs to be made. The operator can then review the decision and approve or reject it. This process can be integrated into the control plane using APIs and webhooks.
+
+## Spend Caps for Resource Management
+
+Spend caps limit the resources consumed by agents, particularly when using burstable GPU services. This helps manage costs and prevent runaway expenses. By setting spend caps, you can ensure that your system operates within budget constraints.
+
+### Example Spend Cap Calculation
+Let’s consider an example where you use a burstable GPU service. Suppose the cost per hour is $0.50, and you want to limit your daily spend to $10. To calculate the maximum number of hours you can use the GPU, you would divide the daily spend by the hourly rate:
+
+\[
+\text{Maximum Hours} = \frac{\text{Daily Spend}}{\text{Hourly Rate}} = \frac{10}{0.50} = 20 \text{ hours}
+\]
+
+By setting a spend cap, you can ensure that your system does not exceed your budget.
+
+## Failure Modes and Resilience
+
+Understanding failure modes is crucial for building resilient multi-agent systems. By identifying potential failure points and implementing strategies to mitigate them, you can ensure that your system remains operational even in the face of unexpected issues.
+
+### Common Failure Modes
+Some common failure modes in multi-agent systems include:
+
+- **Agent Failure**: An agent may fail due to hardware issues, software bugs, or network connectivity problems.
+- **Communication Failure**: Communication between agents may be interrupted, leading to task delays or data loss.
+- **Resource Exhaustion**: Agents may exhaust available resources, such as CPU, memory, or disk space, leading to performance degradation.
+
+### Mitigation Strategies
+To mitigate these failure modes, you can implement the following strategies:
+
+- **Redundancy**: Deploy redundant agents to ensure that tasks can be completed even if one agent fails.
+- **Monitoring**: Implement monitoring tools to detect and alert on potential issues, allowing for timely intervention.
+- **Failover Mechanisms**: Design failover mechanisms to automatically transfer tasks to healthy agents in the event of a failure.
+
+## Case Study: Multi-Agent Automation in Action
+
+To illustrate the concepts discussed, let’s consider a real-world example of a multi-agent automation system. The AgentAtlas tool, developed by SPHERE Research, is a multi-agent system designed for managing and coordinating tasks in a distributed environment.
+
+### AgentAtlas Overview
+AgentAtlas is a tool that facilitates the creation and management of multi-agent systems. It provides a user-friendly interface for defining agents, tasks, and control planes. The tool supports various orchestration patterns, including fan-out, pipeline, and load balancing.
+
+### Key Features
+- **Orchestration**: AgentAtlas supports multiple orchestration patterns, allowing users to define and manage complex workflows.
+- **Durable Queues**: The tool uses [NATS JetStream](https://docs.nats.io/concepts/jetstream) for reliable message queuing and task persistence.
+- **Approval Gates**: Users can set up approval gates to ensure human oversight of critical decisions.
+- **Spend Caps**: AgentAtlas allows users to set spend caps to manage resource consumption and control costs.
+
+### Use Cases
+AgentAtlas has been used in various applications, including:
+
+- **Data Processing**: Automating data ingestion, transformation, and storage workflows.
+- **Machine Learning**: Coordinating tasks for training and deploying machine learning models.
+- **Network Management**: Managing and monitoring network devices and services.
+
+## Best Practices for Multi-Agent Automation
+
+To ensure the success of your multi-agent automation projects, follow these best practices:
+
+### Start Read-Only
+I start read-only, ensuring that no changes are made to the system until I have a thorough understanding of its current state. This approach minimizes the risk of unintended consequences and helps identify potential issues early.
+
+### Least Privilege
+Implement the principle of least privilege, granting agents only the permissions necessary to perform their tasks. This reduces the attack surface and enhances security.
+
+### Segmented Networks
+Use segmented networks to isolate different parts of your system. This prevents unauthorized access and reduces the impact of a security breach.
+
+### Tested Backups and Restores
+Regularly test your backup and restore procedures to ensure that you can recover from failures quickly and efficiently.
+
+### Audit Logging
+Enable audit logging to track changes and activities in your system. This provides valuable insights into system behavior and helps identify issues.
+
+### Retrieval Quality Over Model Size
+Prioritize retrieval quality over model size. A well-architected system with high-quality data retrieval is more effective than a large but poorly designed model.
+
+### Compliance Determinations
+Compliance determinations should be made by legal counsel or auditors. Local/private AI does not guarantee compliance.
+
+
+## Implementation notes and related reading
+
+Implementing multi-agent automation requires a thoughtful approach to ensure that the system is both effective and scalable. Below are some practical steps, trade-offs, and decision criteria to consider when setting up your multi-agent automation framework.
+
+### Practical Steps for Implementation
+
+1. **Define Your Agents and Their Roles:**
+   - Start by clearly defining the roles and responsibilities of each agent. This includes specifying the tasks they will perform, the data they will process, and the interactions they will have with other agents.
+   - Use a role-based design to ensure that each agent has a well-defined scope, which helps in maintaining system clarity and reducing conflicts.
+
+2. **Choose the Right Orchestration Pattern:**
+   - Select an orchestration pattern that best fits your use case. For example, the [Agent Board Control Plane](/insights/multi-agent-automation/agent-board-control-plane/) is suitable for scenarios where multiple agents need to coordinate their actions based on a shared state.
+   - Consider the [Multi-Agent Orchestration Guide](/insights/multi-agent-automation/multi-agent-orchestration-guide/) for detailed insights into different patterns and their applications.
+
+3. **Set Up Durable Queues:**
+   - Implement durable queues to ensure task persistence. This is crucial for maintaining the integrity of your automation processes, especially in environments where failures can occur.
+   - Use message brokers like RabbitMQ or Kafka to manage your queues efficiently. These tools provide robust mechanisms for handling message delivery and storage.
+
+4. **Implement Approval Gates:**
+   - Integrate approval gates to allow human oversight at critical points in the automation workflow. This ensures that high-risk decisions are reviewed and approved before being executed.
+   - Define clear criteria for when an approval gate should be triggered and who has the authority to approve actions.
+
+5. **Enforce Spend Caps:**
+   - Set spend caps to manage resource usage and prevent runaway costs. This is particularly important in cloud environments where resources can scale dynamically.
+   - Monitor resource consumption in real-time and set alerts to notify you when spending approaches the cap.
+
+6. **Design for Failure Modes:**
+   - Anticipate potential failure modes and design your system to handle them gracefully. This includes implementing retries, fallbacks, and error handling mechanisms.
+   - Use chaos engineering techniques to test the resilience of your system. Tools like Chaos Monkey can help you simulate failures and assess the system&#x27;s response.
+
+### Trade-offs and Decision Criteria
+
+1. **Centralized vs. Decentralized Control:**
+   - Centralized control provides a single point of management but can become a bottleneck as the system scales. Decentralized control distributes the load but can lead to complexity in coordination.
+   - Evaluate the trade-offs based on your specific requirements. For large-scale systems, a hybrid approach that combines elements of both centralized and decentralized control may be optimal.
+
+2. **Synchronous vs. Asynchronous Communication:**
+   - Synchronous communication ensures immediate responses but can lead to blocking and performance issues. Asynchronous communication allows for better scalability but introduces complexity in managing state and ensuring consistency.
+   - Choose the communication model that aligns with your performance and reliability needs. For real-time applications, synchronous communication may be necessary, while batch processing can benefit from asynchronous models.
+
+3. **State Management:**
+   - Decide how you will manage state across agents. Options include in-memory stores, distributed databases, and message queues.
+   - Consider the trade-offs between performance, consistency, and fault tolerance. For example, in-memory stores offer fast access but are less resilient to failures compared to distributed databases.
+
+4. **Security and Compliance:**
+   - Ensure that your multi-agent system complies with relevant security standards and regulations. This includes implementing secure communication channels, encrypting sensitive data, and managing access controls.
+   - Regularly audit your system for security vulnerabilities and compliance issues. Use tools and frameworks that support secure development practices.
+
+### Related Reading and Resources
+
+- **Insights and Best Practices:**
+  - Explore our [Insights](/insights/) section for in-depth articles and case studies on multi-agent automation. These resources provide valuable context and practical advice.
+  - The [Multi-Agent Orchestration Guide](/insights/multi-agent-automation/multi-agent-orchestration-guide/) offers a comprehensive overview of different orchestration patterns and their applications.
+
+- **Solution Architectures:**
+  - Check out our [Solutions](/solutions/) page for pre-built architectures and templates that can accelerate your implementation. These solutions are designed to address common challenges and provide a solid foundation for your multi-agent system.
+
+- **Agent Atlas:**
+  - Refer to the [Agent Atlas](/agent-atlas/) for a catalog of different types of agents and their capabilities. This resource can help you identify the right agents for your specific use cases.
+
+- **Projects and Case Studies:**
+  - Browse our [Projects](/projects/) section for real-world examples of multi-agent automation in action. These case studies provide insights into the challenges and successes of various implementations.
+
+- **Model Context Protocol:**
+  - For advanced users, the [Model Context Protocol](https://modelcontextprotocol.io/specification/2025-03-26) offers a standardized way to define and manage the context in which agents operate. This protocol can enhance interoperability and consistency across different components of your system.
+
+By following these guidelines and leveraging the available resources, you can build a robust and efficient multi-agent automation system that meets your business needs.
+
+## Conclusion
+
+Multi-agent automation is a powerful tool for managing complex systems. By leveraging orchestration patterns, durable queues, approval gates, and spend caps, you can create robust control planes that enhance system reliability and performance. Whether you are building a new system or optimizing an existing one, the principles discussed in this article will help you achieve your goals.
+
+If you have questions or would like to discuss how multi-agent automation can benefit your organization, feel free to [start a conversation](/contact/).</code></pre>
+
+  </div>
+  <p class="mt-6 text-lg text-slate-300">Working on this now? See <a class="text-accent underline underline-offset-4" href="/solutions/">automation solutions</a>.</p>
+  <h2 id="articles" class="mt-14 font-display text-3xl font-bold text-white">Articles: Multi-Agent Automation</h2>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/multi-agent-automation/multi-agent-orchestration-guide/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Multi-Agent Automation</p><h3 class="mt-2 font-display text-xl font-bold text-white">Multi-Agent Orchestration: Supervisor, Router and Queue Patterns That Hold Up</h3><p class="mt-2 text-slate-300">A multi-agent orchestration guide covering supervisor, router and queue patterns, state, retries, approval gates and failure modes from a working agent board.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/multi-agent-automation/agent-board-control-plane/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Multi-Agent Automation</p><h3 class="mt-2 font-display text-xl font-bold text-white">Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board</h3><p class="mt-2 text-slate-300">Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  <aside aria-label="About the author" data-author-box class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://orcid.org/0009-0008-3796-5857">ORCID</a></p>
+      </div>
+    </div>
+  </aside>
+</section>
+<section data-insights-cta class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Design a multi-agent workflow that holds up</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Queues, state, retries, approval gates and spend caps, designed before the first agent touches production work.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact/#topic-automation" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Discuss your workflow</a>
+      <a href="/solutions/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Automation solutions</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

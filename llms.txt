@@ -1,10 +1,10 @@
 # Michael P. Goodman
 
-> Michael P. Goodman is an IT infrastructure, sovereign AI systems, and automation architect based in Rochester, NY, serving clients nationwide. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation, virtualization, and Fractional CTO / AI Transformation Advisory. 28+ years of hands-on IT experience and 20+ years of technology business ownership.
+> Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, serving clients nationwide. His specialties are IT infrastructure and automation. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation and virtualization. 28+ years of hands-on IT experience and 20+ years of technology business ownership. He is President of Computer Service Specialists of New York, LLC (2014–present) and founder of SPHERE Research, LLC (Project S.P.H.E.R.E.). ORCID: 0009-0008-3796-5857.
 
 ## Core pages
 - [Home](https://michaelpgoodman.com/): Overview of services and projects.
-- [About Michael P. Goodman](https://michaelpgoodman.com/about/): Biography, experience, and credentials.
+- [About Michael P. Goodman](https://michaelpgoodman.com/about/): Author/entity home for Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY; biography, experience, and credentials.
 - [Biography of Michael P. Goodman](https://michaelpgoodman.com/biography/): Canonical long-form biography with career history, companies, projects, research work, and certifications.
 - [Early entrepreneurial lessons](https://michaelpgoodman.com/about/early-entrepreneurial-lessons/): Michael P. Goodman on his first businesses: a Unix shell-account venture at 15 and Infco Systems, Inc. in March 2000.
 - [Services](https://michaelpgoodman.com/services/): Sovereign IT and AI architecture, secure local LLM deployment, private enterprise RAG.
@@ -16,7 +16,7 @@
 - [Technical SEO and GEO](https://michaelpgoodman.com/services/technical-seo-geo/): Structured data, entity clarity, crawl hygiene, local SEO, AI-answer citation readiness.
 - [FAQ](https://michaelpgoodman.com/faq/): Hiring and fractional engagement, private local AI, and infrastructure and recovery answers.
 - [Case study](https://michaelpgoodman.com/case-study/): Project S.P.H.E.R.E. reference architecture and open research case study.
-- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green Property Quote Engine, OpenBCI EEG pipeline, and private AI migrations.
+- [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green website and Property Quote Engine (website created by Michael P. Goodman; portfolio credit only), OpenBCI EEG pipeline, and private AI migrations.
 - [PURAVR Initiative (PURA Syndrome VR, OpenBCI & AI)](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort by Michael P. Goodman combining Virtual Reality (VR), non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI so people with PURA syndrome and severe disabilities can ride roller coasters, explore ocean reefs, sculpt clay, and share virtual worlds with parents and loved ones.
 - [AgentAtlas — AI Agent Comparison & Custom Agent Builder](https://michaelpgoodman.com/agent-atlas/): Free interactive tool comparing 19 leading AI agents across 100% local offline hardware, self-hosted Docker stacks, hybrid local/cloud tools, and cloud SaaS, complete with a side-by-side matrix, Cloud vs. Local GPU TCO break-even calculator, and custom agent setup blueprint builder.
 - [Contact](https://michaelpgoodman.com/contact/)
@@ -34,10 +34,37 @@
 - [AI Transformation Advisor vs Fractional CTO](https://michaelpgoodman.com/blog/ai-transformation-advisor-vs-fractional-cto/)
 - [Blog RSS feed](https://michaelpgoodman.com/blog/feed.xml): All articles, newest first.
 
-## Other official profiles
+## Official profiles
+- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny/)
 - [GitHub](https://github.com/cssofny2)
-- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny)
-- [Project S.P.H.E.R.E.](https://spheredesci.org/)
+- [X](https://x.com/MichaelPGoodma1)
+- [YouTube](https://www.youtube.com/@michaelpgoodman)
+- [Medium](https://medium.com/@michael-p-goodman)
+- [ORCID](https://orcid.org/0009-0008-3796-5857)
+- [Crunchbase](https://www.crunchbase.com/person/michael-p-goodman)
+- [Facebook](https://www.facebook.com/profile.php?id=61594396594917)
+
+## Organizations
+- [SPHERE Research, LLC (Project S.P.H.E.R.E.)](https://spheredesci.org/): Founded by Michael P. Goodman. Also on [Crunchbase](https://www.crunchbase.com/organization/sphere-research-llc).
+- [SPHERE Virtual Lab](https://lab.spheredesci.org/)
+- [Computer Service Specialists of New York, LLC](https://www.linkedin.com/company/cssofny): Active Rochester, NY B2B technology practice; Michael P. Goodman is President (2014–present). Also on [Crunchbase](https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc).
 
 ## Notes
 - Local AI architecture removes third-party cloud API exposure. It is not legal advice or a compliance certification.
+- Michael P. Goodman created the Fields Of Green website and its Property Quote Engine as a website-creator portfolio credit only.
+
+## Insights
+- [Insights](https://michaelpgoodman.com/insights/): Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.
+- [Private AI Systems: Local LLMs, RAG and Data Boundaries](https://michaelpgoodman.com/insights/private-ai/): Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.
+- [Fractional Technology Architect: Senior IT Leadership, Part-Time](https://michaelpgoodman.com/insights/fractional/): Fractional architecture leadership for growing firms: infrastructure design, architecture reviews, roadmaps and risk ownership without a full-time hire.
+- [Multi-Agent Automation: Orchestration and Control Planes](https://michaelpgoodman.com/insights/multi-agent-automation/): Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.
+- [RAG Implementation Consultant: Private Document AI That Cites Its Sources](https://michaelpgoodman.com/insights/private-ai/rag-implementation-consultant/): Hire a RAG implementation consultant to build private document AI with permission-aware retrieval, citations, evaluation sets and no third-party data exposure.
+- [Programmatic SEO Without Spam: First-Hand Value on Every Page](https://michaelpgoodman.com/insights/technical-seo/programmatic-seo-without-spam/): Programmatic SEO without spam: how to publish many expert pages with first-hand value, internal linking, QA gates and Google scaled-content policy in view.
+- [Multi-Agent Orchestration: Supervisor, Router and Queue Patterns That Hold Up](https://michaelpgoodman.com/insights/multi-agent-automation/multi-agent-orchestration-guide/): A multi-agent orchestration guide covering supervisor, router and queue patterns, state, retries, approval gates and failure modes from a working agent board.
+- [Microsoft 365 Security Hardening: The Baseline, in the Right Order](https://michaelpgoodman.com/insights/microsoft-365/microsoft-365-security-hardening/): Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.
+- [Local AI for Sensitive Data: What Never Leaves the Building](https://michaelpgoodman.com/insights/private-ai/local-ai-sensitive-data/): Local AI for sensitive data keeps prompts, documents and logs inside your boundary. Threat model, controls and honest limits for regulated small firms.
+- [IT Consultant in Rochester, NY: Architecture, Private AI and Microsoft 365](https://michaelpgoodman.com/insights/rochester-it/it-consultant-rochester-ny/): Rochester, NY IT consultant and architect for small firms: private AI, Microsoft 365, networks and automation, remote-first with local accountability.
+- [Fractional Infrastructure Architect: Senior Architecture Without a Full-Time Hire](https://michaelpgoodman.com/insights/fractional/fractional-infrastructure-architect/): A fractional infrastructure architect gives growing firms senior design, risk and roadmap ownership without a full-time hire. Scope, cadence and fit explained.
+- [Burst GPU Cost Control: Caps, Idle Timeouts and Cold-Start Math](https://michaelpgoodman.com/insights/private-ai/burst-gpu-cost-control/): Burst GPU cost control means caps, idle timeouts, batching and cold-start math before agents run. Practical FinOps from capped serverless GPU workloads.
+- [IT Architecture Review Checklist: Discover, Diagnose, Then Architect](https://michaelpgoodman.com/insights/fractional/architecture-review-checklist/): Use this IT architecture review checklist to inventory systems, find failure modes, rank risk and turn findings into a sequenced, budgeted remediation roadmap.
+- [Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board](https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/): Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.

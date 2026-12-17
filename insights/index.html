@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights: Infrastructure, Private AI &amp; Automation Guide</title>
+  <meta name="description" content="Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/insights/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Insights: IT Infrastructure, Private AI and Automation">
+  <meta property="og:description" content="Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/insights/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-insights.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Insights: IT Infrastructure, Private AI and Automation — Michael P. Goodman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Insights: IT Infrastructure, Private AI and Automation">
+  <meta name="twitter:description" content="Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-insights.webp">
+  <meta name="twitter:image:alt" content="Insights: IT Infrastructure, Private AI and Automation — Michael P. Goodman">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "alternateName": "Michael Goodman",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-800.webp",
+      "url": "https://michaelpgoodman.com/about/",
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
+      "description": "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, specializing in IT infrastructure architecture, infrastructure automation, private AI systems and multi-agent automation.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "IT infrastructure architecture",
+        "Infrastructure automation",
+        "Private AI systems",
+        "Multi-agent automation",
+        "Fractional CTO leadership",
+        "Microsoft 365 administration",
+        "Windows Server and Active Directory",
+        "Linux and Ubuntu Server administration",
+        "Virtualization",
+        "Network engineering",
+        "Local large language models",
+        "Retrieval-augmented generation",
+        "Python and PowerShell automation",
+        "Disaster recovery",
+        "Technical SEO"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.youtube.com/@michaelpgoodman",
+        "https://medium.com/@michael-p-goodman",
+        "https://orcid.org/0009-0008-3796-5857",
+        "https://www.crunchbase.com/person/michael-p-goodman",
+        "https://www.facebook.com/profile.php?id=61594396594917"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#css-ny",
+      "name": "Computer Service Specialists of New York, LLC",
+      "description": "Active technology services company in Rochester, NY. Michael P. Goodman is President (2014-present).",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/cssofny",
+        "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"
+      ],
+      "employee": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#sphere",
+      "name": "SPHERE Research, LLC",
+      "url": "https://spheredesci.org/",
+      "description": "Open research organization founded by Michael P. Goodman.",
+      "sameAs": [
+        "https://spheredesci.org/",
+        "https://www.crunchbase.com/organization/sphere-research-llc",
+        "https://www.facebook.com/SPHEREDesci",
+        "https://x.com/spheredesci"
+      ],
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://michaelpgoodman.com/insights/#webpage",
+      "url": "https://michaelpgoodman.com/insights/",
+      "name": "Insights: IT Infrastructure, Private AI and Automation",
+      "description": "Field notes on infrastructure architecture, private AI, multi-agent automation, Microsoft 365 and technical SEO from a Rochester, NY technology architect.",
+      "keywords": "IT infrastructure and private AI insights",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "about": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/insights/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/insights/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://michaelpgoodman.com/insights/"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Fractional CTO & AI Systems Architect",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Fractional CTO and AI systems architecture: IT infrastructure, infrastructure automation, private AI and multi-agent systems, from Rochester, NY, serving clients remotely.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/">AgentAtlas</a><a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Insights</li></ol></nav>
+<main id="main">
+<section class="mx-auto max-w-6xl px-6 pb-16 pt-10">
+  <p class="font-mono text-sm uppercase tracking-widest text-accent">Insights</p>
+  <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Insights: IT Infrastructure, Private AI and Automation</h1>
+  <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO & AI Systems Architect · President, Computer Service Specialists of New York, LLC</p>
+  
+  <div data-insights-body class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<p>Welcome to the <strong>Insights</strong> section, where I share field notes on IT infrastructure, private AI, multi-agent automation, Microsoft 365, and technical SEO. As a Fractional CTO &amp; AI Systems Architect based in Rochester, NY, I have over 28 years of experience in IT, and I&#x27;ve seen firsthand how these technologies can transform businesses. This section is designed to provide actionable insights and practical advice to help you navigate the complex world of technology.</p>
+<h2 id="navigating-the-insights-section">Navigating the Insights Section</h2>
+<p>The <strong>Insights</strong> section is organized into six clusters, each focusing on a specific area of expertise:</p>
+<h3 id="private-ai-topics">Private AI topics</h3>
+<p>Explore the latest developments in private AI, including local and on-premises solutions that keep your data secure. From building RAG pipelines to deploying multi-agent systems, this cluster covers the tools and techniques you need to harness the power of AI without compromising on privacy. <a href="/insights/private-ai/">Learn more about private AI</a>.</p>
+<h3 id="fractional-cto-services">Fractional CTO Services</h3>
+<p>As a Fractional CTO, I offer strategic guidance and hands-on implementation to help businesses scale their technology operations efficiently. Whether you need a long-term retainer or a short-term project, this cluster provides insights into how fractional CTO services can benefit your organization. <a href="/insights/fractional/">Discover fractional CTO services</a>.</p>
+<h3 id="multi-agent-automation-topics">Multi-Agent Automation topics</h3>
+<p>Automation is key to streamlining processes and improving efficiency. In this cluster, you&#x27;ll find detailed guides on building and managing multi-agent systems, from setting up durable queues to implementing approval gates and burst-GPU overflow. <a href="/insights/multi-agent-automation/">Read about multi-agent automation</a>.</p>
+<h3 id="microsoft-365-topics">Microsoft 365 topics</h3>
+<p>Microsoft 365 is a powerful suite of tools, but it requires careful configuration and management to ensure security and performance. This cluster delves into best practices for securing and optimizing your Microsoft 365 environment, including MX, SPF, DKIM, and DMARC configurations. <a href="/insights/microsoft-365/microsoft-365-security-hardening/">Explore Microsoft 365 security hardening</a>.</p>
+<h3 id="rochester-it-topics">Rochester IT topics</h3>
+<p>Based in Rochester, NY, I understand the unique challenges and opportunities faced by local businesses. This cluster offers tailored advice for IT consultants and businesses in the Rochester area, covering everything from network infrastructure to cloud migration. <a href="/insights/rochester-it/it-consultant-rochester-ny/">Find IT consultant insights for Rochester, NY</a>.</p>
+<h3 id="technical-seo-topics">Technical SEO topics</h3>
+<p>Technical SEO is crucial for improving your website&#x27;s visibility and performance. This cluster provides practical tips on optimizing your site&#x27;s architecture, JSON-LD schema, and programmatic SEO techniques without resorting to spam. <a href="/insights/technical-seo/programmatic-seo-without-spam/">Get started with programmatic SEO</a>.</p>
+<h2 id="author-credibility">Author Credibility</h2>
+<p>With over 28 years in IT, 20 years of technology business ownership, and 10 years of web and SEO experience, I bring a wealth of knowledge and practical expertise to the table. My hands-on experience with a wide range of technologies, from Windows Server and Ubuntu to Docker, FastAPI, and LiveKit, allows me to provide comprehensive and actionable insights.</p>
+<h3 id="practice-principles">Practice Principles</h3>
+<ul><li><strong>Data and Models Stay Inside the Client Boundary</strong>: I prioritize data security and privacy, ensuring that all data, models, and logs remain within the client&#x27;s control.</li><li><strong>Read-Only First</strong>: I start with read-only operations to understand the system before making any changes.</li><li><strong>Human Approval Before Production Change</strong>: Any changes to production environments require human approval to minimize risk.</li><li><strong>Least Privilege, MFA, Segmented Networks, Tested Backups/Restores, Audit Logging</strong>: Security is a top priority, and I implement best practices to protect your systems.</li><li><strong>Retrieval Quality Matters More Than Model Size</strong>: The quality of retrieved information is more important than the size of the model used.</li></ul>
+<h2 id="how-to-use-this-section">How to Use This Section</h2>
+<p>This section is designed to be a resource for both beginners and experienced professionals. Whether you&#x27;re looking for a high-level overview or detailed technical guidance, you&#x27;ll find valuable insights here. Each cluster is structured to provide clear and concise information, with practical examples and actionable advice.</p>
+<h3 id="key-takeaways">Key Takeaways</h3>
+<ul><li><strong>Stay Informed</strong>: Keep up-to-date with the latest trends and best practices in IT infrastructure, private AI, and automation.</li><li><strong>Apply Best Practices</strong>: Implement the strategies and techniques discussed to improve your technology operations.</li><li><strong>Engage in Discussion</strong>: Share your thoughts and experiences in the comments or reach out for personalized advice.</li></ul>
+<h3 id="checklist-for-effective-technology-management">Checklist for Effective Technology Management</h3>
+<ul><li><strong>Assess Your Current Infrastructure</strong>: Evaluate your existing systems and identify areas for improvement.</li><li><strong>Implement Security Best Practices</strong>: Secure your data and systems using the latest security protocols.</li><li><strong>Optimize Performance</strong>: Enhance the performance of your IT systems through efficient automation and optimization.</li><li><strong>Stay Compliant</strong>: Ensure that your technology operations comply with relevant regulations and standards.</li><li><strong>Monitor and Maintain</strong>: Regularly monitor your systems and perform maintenance to prevent issues.</li></ul>
+<h3 id="detailed-insights-and-practical-examples">Detailed Insights and Practical Examples</h3>
+<h4 id="private-ai-examples">Private AI examples</h4>
+<ul><li><strong>RAG Pipelines</strong>: Building robust RAG pipelines with permission-aware retrieval and citations to ensure data integrity and compliance.</li><li><strong>Multi-Agent Systems</strong>: Developing multi-agent systems for complex tasks, such as the AgentAtlas tool, which helps manage and coordinate multiple agents in a network.</li></ul>
+<h4 id="fractional-cto-services-2">Fractional CTO Services</h4>
+<ul><li><strong>Strategic Guidance</strong>: Providing long-term strategic planning and short-term project execution to help businesses scale their technology operations.</li><li><strong>Hands-On Implementation</strong>: Direct involvement in implementing solutions, from initial setup to ongoing support and maintenance.</li></ul>
+<h4 id="multi-agent-automation-examples">Multi-Agent Automation examples</h4>
+<ul><li><strong>Durable Queues</strong>: Setting up durable queues to ensure reliable message processing and task management.</li><li><strong>Approval Gates</strong>: Implementing approval gates to control and manage workflow processes, ensuring that tasks are completed accurately and efficiently.</li><li><strong>Burst-GPU Overflow</strong>: Configuring burst-GPU overflow to handle sudden spikes in computational demand without overloading the system.</li></ul>
+<h4 id="microsoft-365-examples">Microsoft 365 examples</h4>
+<ul><li><strong>Security Hardening</strong>: Configuring MX, SPF, DKIM, and DMARC to enhance email security and prevent spoofing and phishing attacks.</li><li><strong>Performance Optimization</strong>: Optimizing Microsoft 365 settings to improve user experience and system performance.</li></ul>
+<h4 id="rochester-it-examples">Rochester IT examples</h4>
+<ul><li><strong>Local Challenges</strong>: Addressing the unique IT challenges faced by businesses in Rochester, NY, such as network infrastructure and cloud migration.</li><li><strong>Tailored Advice</strong>: Offering customized solutions and advice to meet the specific needs of local businesses.</li></ul>
+<h4 id="technical-seo-examples">Technical SEO examples</h4>
+<ul><li><strong>Programmatic SEO</strong>: Implementing programmatic SEO techniques to improve website visibility and performance without resorting to spam.</li><li><strong>JSON-LD Schema</strong>: Using JSON-LD schema to enhance search engine understanding of your website content.</li></ul>
+<h2 id="next-steps">Next Steps</h2>
+<p>If you have specific questions or need personalized advice, feel free to <a href="/contact/">start a conversation</a>. I&#x27;m here to help you navigate the complexities of IT infrastructure, private AI, and automation.</p>
+
+  </div>
+  <h2 id="latest" class="mt-14 font-display text-3xl font-bold text-white">Latest insights</h2>
+  <ul class="mt-6 space-y-3 text-lg text-slate-300"><li><a class="text-accent underline underline-offset-4" href="/insights/private-ai/rag-implementation-consultant/">RAG Implementation Consultant: Private Document AI That Cites Its Sources</a> <span class="text-muted">(Private AI)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/technical-seo/programmatic-seo-without-spam/">Programmatic SEO Without Spam: First-Hand Value on Every Page</a> <span class="text-muted">(Technical SEO)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/multi-agent-automation/multi-agent-orchestration-guide/">Multi-Agent Orchestration: Supervisor, Router and Queue Patterns That Hold Up</a> <span class="text-muted">(Multi-Agent Automation)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/microsoft-365/microsoft-365-security-hardening/">Microsoft 365 Security Hardening: The Baseline, in the Right Order</a> <span class="text-muted">(Microsoft 365)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/private-ai/local-ai-sensitive-data/">Local AI for Sensitive Data: What Never Leaves the Building</a> <span class="text-muted">(Private AI)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/rochester-it/it-consultant-rochester-ny/">IT Consultant in Rochester, NY: Architecture, Private AI and Microsoft 365</a> <span class="text-muted">(Rochester IT)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/fractional/fractional-infrastructure-architect/">Fractional Infrastructure Architect: Senior Architecture Without a Full-Time Hire</a> <span class="text-muted">(Fractional Leadership)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/private-ai/burst-gpu-cost-control/">Burst GPU Cost Control: Caps, Idle Timeouts and Cold-Start Math</a> <span class="text-muted">(Private AI)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/fractional/architecture-review-checklist/">IT Architecture Review Checklist: Discover, Diagnose, Then Architect</a> <span class="text-muted">(Fractional Leadership)</span></li><li><a class="text-accent underline underline-offset-4" href="/insights/multi-agent-automation/agent-board-control-plane/">Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board</a> <span class="text-muted">(Multi-Agent Automation)</span></li></ul>
+  
+  <section aria-labelledby="private-ai">
+    <h2 id="private-ai" class="mt-14 font-display text-3xl font-bold text-white">Private AI</h2>
+    <p class="mt-3 text-lg text-slate-300">Start with the <a class="text-accent underline underline-offset-4" href="/insights/private-ai/">Private AI hub</a>.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/rag-implementation-consultant/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">RAG Implementation Consultant: Private Document AI That Cites Its Sources</h3><p class="mt-2 text-slate-300">Hire a RAG implementation consultant to build private document AI with permission-aware retrieval, citations, evaluation sets and no third-party data exposure.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/local-ai-sensitive-data/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">Local AI for Sensitive Data: What Never Leaves the Building</h3><p class="mt-2 text-slate-300">Local AI for sensitive data keeps prompts, documents and logs inside your boundary. Threat model, controls and honest limits for regulated small firms.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/burst-gpu-cost-control/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">Burst GPU Cost Control: Caps, Idle Timeouts and Cold-Start Math</h3><p class="mt-2 text-slate-300">Burst GPU cost control means caps, idle timeouts, batching and cold-start math before agents run. Practical FinOps from capped serverless GPU workloads.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <section aria-labelledby="fractional">
+    <h2 id="fractional" class="mt-14 font-display text-3xl font-bold text-white">Fractional Leadership</h2>
+    <p class="mt-3 text-lg text-slate-300">Start with the <a class="text-accent underline underline-offset-4" href="/insights/fractional/">Fractional Leadership hub</a>.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/fractional/fractional-infrastructure-architect/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Fractional Leadership</p><h3 class="mt-2 font-display text-xl font-bold text-white">Fractional Infrastructure Architect: Senior Architecture Without a Full-Time Hire</h3><p class="mt-2 text-slate-300">A fractional infrastructure architect gives growing firms senior design, risk and roadmap ownership without a full-time hire. Scope, cadence and fit explained.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/fractional/architecture-review-checklist/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Fractional Leadership</p><h3 class="mt-2 font-display text-xl font-bold text-white">IT Architecture Review Checklist: Discover, Diagnose, Then Architect</h3><p class="mt-2 text-slate-300">Use this IT architecture review checklist to inventory systems, find failure modes, rank risk and turn findings into a sequenced, budgeted remediation roadmap.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <section aria-labelledby="multi-agent-automation">
+    <h2 id="multi-agent-automation" class="mt-14 font-display text-3xl font-bold text-white">Multi-Agent Automation</h2>
+    <p class="mt-3 text-lg text-slate-300">Start with the <a class="text-accent underline underline-offset-4" href="/insights/multi-agent-automation/">Multi-Agent Automation hub</a>.</p>
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/multi-agent-automation/multi-agent-orchestration-guide/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Multi-Agent Automation</p><h3 class="mt-2 font-display text-xl font-bold text-white">Multi-Agent Orchestration: Supervisor, Router and Queue Patterns That Hold Up</h3><p class="mt-2 text-slate-300">A multi-agent orchestration guide covering supervisor, router and queue patterns, state, retries, approval gates and failure modes from a working agent board.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/multi-agent-automation/agent-board-control-plane/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Multi-Agent Automation</p><h3 class="mt-2 font-display text-xl font-bold text-white">Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board</h3><p class="mt-2 text-slate-300">Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <section aria-labelledby="microsoft-365">
+    <h2 id="microsoft-365" class="mt-14 font-display text-3xl font-bold text-white">Microsoft 365</h2>
+    
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/microsoft-365/microsoft-365-security-hardening/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Microsoft 365</p><h3 class="mt-2 font-display text-xl font-bold text-white">Microsoft 365 Security Hardening: The Baseline, in the Right Order</h3><p class="mt-2 text-slate-300">Microsoft 365 security hardening in the right order: MFA, Conditional Access, Defender presets, sharing controls, audit logs and the licenses each step needs.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <section aria-labelledby="rochester-it">
+    <h2 id="rochester-it" class="mt-14 font-display text-3xl font-bold text-white">Rochester IT</h2>
+    
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/rochester-it/it-consultant-rochester-ny/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Rochester IT</p><h3 class="mt-2 font-display text-xl font-bold text-white">IT Consultant in Rochester, NY: Architecture, Private AI and Microsoft 365</h3><p class="mt-2 text-slate-300">Rochester, NY IT consultant and architect for small firms: private AI, Microsoft 365, networks and automation, remote-first with local accountability.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <section aria-labelledby="technical-seo">
+    <h2 id="technical-seo" class="mt-14 font-display text-3xl font-bold text-white">Technical SEO</h2>
+    
+    <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/technical-seo/programmatic-seo-without-spam/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Technical SEO</p><h3 class="mt-2 font-display text-xl font-bold text-white">Programmatic SEO Without Spam: First-Hand Value on Every Page</h3><p class="mt-2 text-slate-300">Programmatic SEO without spam: how to publish many expert pages with first-hand value, internal linking, QA gates and Google scaled-content policy in view.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  </section>
+  <p class="mt-14 text-lg text-slate-300">Older technical writing lives on the <a class="text-accent underline underline-offset-4" href="/blog/">blog</a>; services are listed under <a class="text-accent underline underline-offset-4" href="/services/">services</a>.</p>
+  <aside aria-label="About the author" data-author-box class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://orcid.org/0009-0008-3796-5857">ORCID</a></p>
+      </div>
+    </div>
+  </aside>
+</section>
+<section data-insights-cta class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Have an architecture decision to make?</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Bring the environment you have, not the one the brochure assumes. Scoped reviews and fractional engagements start with a direct conversation.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact/#topic-fractional-cto" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Contact Michael P. Goodman</a>
+      <a href="/services/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Explore services</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

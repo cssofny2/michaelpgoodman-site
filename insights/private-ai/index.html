@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private AI Systems: Local LLMs, RAG &amp; Data Boundaries</title>
+  <meta name="description" content="Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Michael P. Goodman">
+  <meta name="geo.region" content="US-NY">
+  <meta name="geo.placename" content="Rochester">
+  <link rel="canonical" href="https://michaelpgoodman.com/insights/private-ai/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Michael P. Goodman">
+  <meta property="og:title" content="Private AI Systems: Local LLMs, RAG and Data Boundaries">
+  <meta property="og:description" content="Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelpgoodman.com/insights/private-ai/">
+  <meta property="og:image" content="https://michaelpgoodman.com/assets/og/og-insights-private-ai.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Private AI Systems: Local LLMs, RAG and Data Boundaries — Michael P. Goodman">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private AI Systems: Local LLMs, RAG and Data Boundaries">
+  <meta name="twitter:description" content="Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.">
+  <meta name="twitter:image" content="https://michaelpgoodman.com/assets/og/og-insights-private-ai.webp">
+  <meta name="twitter:image:alt" content="Private AI Systems: Local LLMs, RAG and Data Boundaries — Michael P. Goodman">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/tailwind.css?v=20261018d">
+  <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1">
+  <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://michaelpgoodman.com/#website",
+      "url": "https://michaelpgoodman.com/",
+      "name": "Michael P. Goodman",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://michaelpgoodman.com/#person",
+      "name": "Michael P. Goodman",
+      "givenName": "Michael",
+      "familyName": "Goodman",
+      "alternateName": "Michael Goodman",
+      "image": "https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-800.webp",
+      "url": "https://michaelpgoodman.com/about/",
+      "mainEntityOfPage": "https://michaelpgoodman.com/about/",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
+      "description": "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, specializing in IT infrastructure architecture, infrastructure automation, private AI systems and multi-agent automation.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "knowsAbout": [
+        "IT infrastructure architecture",
+        "Infrastructure automation",
+        "Private AI systems",
+        "Multi-agent automation",
+        "Fractional CTO leadership",
+        "Microsoft 365 administration",
+        "Windows Server and Active Directory",
+        "Linux and Ubuntu Server administration",
+        "Virtualization",
+        "Network engineering",
+        "Local large language models",
+        "Retrieval-augmented generation",
+        "Python and PowerShell automation",
+        "Disaster recovery",
+        "Technical SEO"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "MCSE+I"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "ITIL Foundation"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA Network+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CompTIA A+"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CCIM"
+        }
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#css-ny",
+          "name": "Computer Service Specialists of New York, LLC"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://michaelpgoodman.com/#sphere",
+          "name": "SPHERE Research, LLC"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/michaelpgoodman-ny/",
+        "https://github.com/cssofny2",
+        "https://x.com/MichaelPGoodma1",
+        "https://www.youtube.com/@michaelpgoodman",
+        "https://medium.com/@michael-p-goodman",
+        "https://orcid.org/0009-0008-3796-5857",
+        "https://www.crunchbase.com/person/michael-p-goodman",
+        "https://www.facebook.com/profile.php?id=61594396594917"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#css-ny",
+      "name": "Computer Service Specialists of New York, LLC",
+      "description": "Active technology services company in Rochester, NY. Michael P. Goodman is President (2014-present).",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/cssofny",
+        "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"
+      ],
+      "employee": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://michaelpgoodman.com/#sphere",
+      "name": "SPHERE Research, LLC",
+      "url": "https://spheredesci.org/",
+      "description": "Open research organization founded by Michael P. Goodman.",
+      "sameAs": [
+        "https://spheredesci.org/",
+        "https://www.crunchbase.com/organization/sphere-research-llc",
+        "https://www.facebook.com/SPHEREDesci",
+        "https://x.com/spheredesci"
+      ],
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://michaelpgoodman.com/insights/private-ai/#webpage",
+      "url": "https://michaelpgoodman.com/insights/private-ai/",
+      "name": "Private AI Systems: Local LLMs, RAG and Data Boundaries",
+      "description": "Private AI systems that keep prompts, documents and logs in your boundary: local LLMs, permission-aware RAG, GPU cost control and honest security limits.",
+      "keywords": "private AI systems",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://michaelpgoodman.com/#website"
+      },
+      "author": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "about": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "dateModified": "2026-12-17T09:00:00-05:00",
+      "breadcrumb": {
+        "@id": "https://michaelpgoodman.com/insights/private-ai/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://michaelpgoodman.com/insights/private-ai/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://michaelpgoodman.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://michaelpgoodman.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Private AI",
+          "item": "https://michaelpgoodman.com/insights/private-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://michaelpgoodman.com/#service",
+      "name": "Michael P. Goodman | Fractional CTO & AI Systems Architect",
+      "url": "https://michaelpgoodman.com/services/",
+      "description": "Fractional CTO and AI systems architecture: IT infrastructure, infrastructure automation, private AI and multi-agent systems, from Rochester, NY, serving clients remotely.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "New York"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rochester",
+        "addressRegion": "NY",
+        "addressCountry": "US"
+      },
+      "founder": {
+        "@id": "https://michaelpgoodman.com/#person"
+      },
+      "provider": {
+        "@id": "https://michaelpgoodman.com/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-ink font-body text-slate-200 antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>
+<header class="sx-header">
+  <div class="sx-bar">
+    <a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a>
+    <nav class="sx-nav" aria-label="Primary"><a href="/services/">Services</a><a href="/services/it-infrastructure-automation/">IT Automation</a><a href="/case-study/">Case Study</a><a href="/pura/">PURAVR</a><a href="/agent-atlas/">AgentAtlas</a><a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a><a href="/about/">About</a><a class="sx-cta" href="/contact/">Contact</a></nav>
+  </div>
+</header>
+
+<nav aria-label="Breadcrumb" class="mx-auto max-w-6xl px-6 pt-8 text-sm text-muted"><ol class="flex flex-wrap items-center gap-2"><li><a class="hover:text-accent" href="/">Home</a></li><li aria-hidden="true">/</li><li><a class="hover:text-accent" href="/insights/">Insights</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-slate-300">Private AI</li></ol></nav>
+<main id="main">
+<section class="mx-auto max-w-6xl px-6 pb-16 pt-10">
+  <p class="font-mono text-sm uppercase tracking-widest text-accent">Insights</p>
+  <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Private AI Systems: Local LLMs, RAG and Data Boundaries</h1>
+  <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO & AI Systems Architect · President, Computer Service Specialists of New York, LLC</p>
+  
+  <div data-insights-body class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
+<pre><code>Private AI systems offer a unique blend of security and performance, keeping prompts, documents, and logs within your organization&#x27;s boundaries. By leveraging local LLMs, permission-aware RAG, and controlled GPU costs, these systems ensure that sensitive data remains secure while still delivering powerful AI capabilities. This article explores the architecture, implementation, and practical considerations of private AI systems, providing insights and best practices for organizations looking to harness the benefits of AI without compromising on data privacy.
+
+## Understanding Private AI Systems
+
+Private AI systems are designed to operate within the confines of an organization&#x27;s network, ensuring that all data remains under the organization&#x27;s control. This approach contrasts with cloud-based AI services, which often store and process data on third-party servers. By keeping data local, private AI systems mitigate the risks associated with data breaches, unauthorized access, and regulatory compliance issues.
+
+### Key Components of Private AI Systems
+
+To build a robust private AI system, several key components must be integrated:
+
+#### Local Language Models (LLMs)
+
+Local LLMs are neural networks trained to understand and generate human-like text. These models can be deployed on-premises or in a private cloud, allowing organizations to perform inference locally. This ensures that all data interactions occur within the organization&#x27;s network, reducing the risk of data leaks.
+
+#### Retrieval-Augmented Generation (RAG)
+
+RAG is a technique that combines the strengths of LLMs with the precision of information retrieval. By integrating a local knowledge base, RAG systems can retrieve relevant documents and use them to inform the generation of responses. This approach ensures that the AI&#x27;s outputs are grounded in accurate, contextually relevant information, which is crucial for maintaining the integrity of the data.
+
+#### Data Boundaries
+
+Data boundaries refer to the physical and logical constraints that define where data can be stored and processed. In a private AI system, these boundaries are strictly enforced to prevent data from leaving the organization&#x27;s network. Techniques such as network segmentation, least privilege access, and audit logging are employed to maintain these boundaries.
+
+### Benefits of Private AI Systems
+
+The primary advantage of private AI systems is enhanced data security. By keeping data local, organizations can better control who has access to it and how it is used. This is particularly important in regulated industries such as healthcare and finance, where data privacy is paramount.
+
+#### Performance and Customization
+
+Local deployment also offers performance benefits. Since data does not need to travel over the internet, latency is reduced, leading to faster response times. Additionally, organizations can customize the AI models to better suit their specific needs, improving the accuracy and relevance of the AI&#x27;s outputs.
+
+#### Cost Control
+
+While the initial setup of a private AI system can be more expensive than using cloud-based services, long-term cost control is achievable. By managing GPU usage and optimizing resource allocation, organizations can reduce operational costs. For example, using burst GPU strategies can help balance performance and cost.
+
+## Implementing Private AI Systems
+
+Implementing a private AI system involves several steps, from planning to deployment and ongoing maintenance. Here’s a high-level overview of the process:
+
+### Planning and Requirements Gathering
+
+Before starting the implementation, it’s essential to define the requirements and objectives of the private AI system. This includes identifying the types of data that will be processed, the expected use cases, and the performance metrics. Consulting with stakeholders from various departments can help ensure that the system meets the needs of the entire organization.
+
+### Technology Stack Selection
+
+Choosing the right technology stack is critical for the success of a private AI system. Common components include:
+
+- **Windows Server/AD/GPO/DNS/DHCP/PowerShell**: For managing the infrastructure and automating tasks.
+- **Ubuntu Server, Hyper-V, Proxmox, Docker**: For deploying and scaling the AI models.
+- **Networking/routing/switching/Wireshark**: For securing and monitoring the network.
+- **Ollama, LlamaIndex, Qdrant, pgvector, FastAPI, Python, PostgreSQL, NATS JetStream, LiveKit, LangGraph multi-agent systems, RAG pipelines**: For building and running the AI models.
+- **Microsoft 365 administration (MX/SPF/DKIM/DMARC)**: For email and domain management.
+- **Cloudflare, GitHub Actions**: For additional security and automation.
+
+### Deployment and Integration
+
+Once the technology stack is selected, the next step is to deploy the system and integrate it with existing infrastructure. This involves setting up the servers, configuring the network, and deploying the AI models. It’s important to follow best practices for security, such as using least privilege access, MFA, and segmenting the network.
+
+### Testing and Validation
+
+Before going live, thorough testing and validation are necessary to ensure that the system works as intended. This includes functional testing, performance testing, and security testing. Any issues identified during testing should be addressed before the system is deployed to production.
+
+### Ongoing Maintenance and Monitoring
+
+Maintaining a private AI system requires continuous effort. Regular updates, security patches, and performance optimizations are essential to keep the system running smoothly. Monitoring tools can help detect and resolve issues before they become critical.
+
+## Evaluating Private AI Systems
+
+Evaluating a private AI system involves assessing its performance, security, and cost-effectiveness. Here are some key considerations:
+
+### Performance Metrics
+
+Performance metrics such as response time, accuracy, and throughput are crucial for evaluating the effectiveness of a private AI system. These metrics can be monitored using tools like Prometheus and Grafana, which provide real-time insights into the system’s performance.
+
+### Security Audits
+
+Security audits are essential for ensuring that the system complies with industry standards and regulations. Tools like Nmap and Wireshark can be used to identify potential vulnerabilities, while regular penetration testing can help simulate real-world attacks and improve the system’s defenses.
+
+### Cost Analysis
+
+Cost analysis involves comparing the initial setup costs with ongoing operational costs. Factors to consider include hardware expenses, software licenses, and the cost of managing the system. Using burst GPU strategies can help optimize costs while maintaining performance.
+
+### Compliance and Regulatory Considerations
+
+Compliance with regulations such as HIPAA, GLBA, and GDPR is crucial for organizations handling sensitive data. While local AI deployment does not automatically guarantee compliance, it provides a strong foundation for meeting regulatory requirements. Consultation with legal and compliance experts is recommended to ensure that the system meets all necessary standards.
+
+## Case Studies and Best Practices
+
+### Case Study: Secure Local LLM Deployment
+
+One of my clients, a healthcare provider, needed a secure way to process patient data using AI. We implemented a private AI system using local LLMs and RAG, ensuring that all data remained within the organization’s network. The system was configured with strict data boundaries, and regular security audits were conducted to maintain compliance with HIPAA. [Read more about the secure local LLM deployment](/blog/secure-local-llm-deployment/).
+
+### Case Study: RAG Implementation in Regulated Industries
+
+In another project, we worked with a financial institution to implement a RAG system for processing sensitive financial documents. The system was designed to retrieve and use only the most relevant documents, ensuring that the AI’s outputs were both accurate and compliant with regulatory requirements. [Learn more about RAG in regulated industries](/blog/private-rag-regulated-industries/).
+
+### Case Study: Sovereign LLMs and Data Risk
+
+For a government agency, we implemented a sovereign LLM system to handle classified data. The system was designed to operate entirely within the agency’s network, with no data ever leaving the organization’s boundaries. This approach significantly reduced the risk of data breaches and ensured that the agency maintained control over its data. [Explore the risks of cloud AI and the benefits of sovereign LLMs](/blog/cloud-ai-data-risk-sovereign-llm/).
+
+### Best Practices for Private AI Systems
+
+- **Start Read-Only**: I start with a read-only configuration to minimize the risk of accidental data modifications.
+- **Human Approval Before Production Change**: I always require human approval before making changes to the production environment.
+- **Least Privilege Access**: Grant users only the permissions they need to perform their tasks.
+- **MFA and Segmented Networks**: Implement multi-factor authentication and network segmentation to enhance security.
+- **Tested Backups and Restores**: Regularly test backups and restores to ensure data can be recovered in case of a failure.
+- **Audit Logging**: Maintain detailed logs of all system activities to facilitate auditing and troubleshooting.
+
+## GPU Cost Control in Private AI Systems
+
+Managing GPU costs is a critical aspect of maintaining a private AI system. GPUs are essential for training and running AI models, but they can be expensive to operate. Here are some strategies for controlling GPU costs:
+
+### Burst GPU Usage
+
+Burst GPU usage involves dynamically allocating GPU resources based on demand. This approach allows organizations to scale up GPU usage during peak times and scale down when demand is low, optimizing costs. [Read more about burst GPU cost control](/insights/private-ai/burst-gpu-cost-control/).
+
+### Resource Optimization
+
+Optimizing the use of GPU resources can also help reduce costs. This includes techniques such as batch processing, model pruning, and using more efficient algorithms. Regularly monitoring GPU usage and adjusting resource allocation can help maintain performance while minimizing costs.
+
+### Vendor Selection
+
+Choosing the right GPU vendor can also impact costs. Some vendors offer more competitive pricing and better support for burst usage. Researching and comparing different options can help organizations find the best fit for their needs.
+
+
+## Implementation notes and related reading
+
+Implementing private AI systems involves a series of complex decisions that balance performance, security, and cost. This section provides practical guidance on key implementation steps, trade-offs, and potential failure modes to consider.
+
+### 1. **Choosing the Right Local LLM**
+
+Selecting the appropriate local language model (LLM) is crucial for the success of your private AI system. Factors to consider include:
+
+- **Model Size**: Larger models generally offer better performance but require more computational resources. Smaller models are more resource-efficient but may lack the sophistication needed for complex tasks.
+- **Training Data**: Ensure the model is trained on data relevant to your domain. Domain-specific training can significantly improve performance.
+- **Inference Speed**: Evaluate the model&#x27;s inference speed to ensure it meets your real-time or batch processing requirements.
+
+For a deeper dive into selecting the right LLM, refer to our insights on [private AI systems](/insights/).
+
+### 2. **Setting Up Retrieval-Augmented Generation (RAG)**
+
+Retrieval-Augmented Generation (RAG) enhances the capabilities of LLMs by integrating them with a knowledge base. Key steps include:
+
+- **Knowledge Base Selection**: Choose a knowledge base that aligns with your business needs. Options include internal databases, external APIs, and pre-built datasets.
+- **Indexing**: Efficiently index the knowledge base to enable fast retrieval. Techniques like vector indexing can significantly improve performance.
+- **Integration**: Integrate the knowledge base with the LLM using frameworks like Haystack or TfidfVectorizer.
+
+For detailed guidance on RAG implementation, consult our [RAG implementation consultant](/insights/private-ai/rag-implementation-consultant/).
+
+### 3. **Defining Data Boundaries**
+
+Data boundaries are essential for maintaining privacy and security. Consider the following:
+
+- **Data Access Controls**: Implement strict access controls to ensure only authorized users can interact with sensitive data.
+- **Data Masking**: Use techniques like tokenization and pseudonymization to protect sensitive information.
+- **Audit Trails**: Maintain comprehensive audit trails to monitor data access and usage.
+
+### 4. **GPU Cost Control**
+
+Managing GPU costs is a significant challenge in private AI systems. Strategies to consider include:
+
+- **Resource Optimization**: Optimize model architecture and inference processes to reduce GPU usage.
+- **Cloud vs. On-Premise**: Evaluate the trade-offs between cloud and on-premise solutions. Cloud services offer flexibility and scalability, while on-premise solutions provide better control over data and costs.
+- **Cost Monitoring**: Use monitoring tools to track GPU usage and identify inefficiencies.
+
+For more on cost control strategies, visit our [services page](/services/private-ai-systems-automation/).
+
+### 5. **Security and Compliance**
+
+Security and compliance are paramount in private AI systems. Key considerations include:
+
+- **Risk Management Frameworks**: Adhere to established risk management frameworks such as the NIST AI Risk Management Framework for Generative AI ([NIST publication](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)).
+- **Compliance Standards**: Ensure compliance with relevant regulations such as GDPR, HIPAA, and industry-specific standards.
+- **Regular Audits**: Conduct regular security audits to identify and mitigate vulnerabilities.
+
+### 6. **Failure Modes and Mitigation**
+
+Understanding potential failure modes is crucial for robust implementation. Common issues include:
+
+- **Data Drift**: Monitor for changes in input data that could degrade model performance. Regular retraining and data validation can help mitigate this issue.
+- **Model Bias**: Address bias in the model by using diverse training data and implementing fairness metrics.
+- **System Outages**: Plan for system outages by setting up redundant systems and failover mechanisms.
+
+### 7. **Decision Criteria**
+
+When making decisions about private AI systems, consider the following criteria:
+
+- **Performance**: Evaluate the model&#x27;s accuracy, speed, and reliability.
+- **Scalability**: Ensure the system can handle increasing data volumes and user loads.
+- **Cost**: Balance initial setup costs with ongoing operational expenses.
+- **Security**: Prioritize security measures to protect sensitive data and comply with regulations.
+- **User Experience**: Focus on creating a seamless and intuitive user experience.
+
+### 8. **Further Reading and Resources**
+
+For further reading and resources, consider the following:
+
+- **OWASP Top 10 Risks for LLMs**: Stay informed about the latest security risks and best practices for LLMs by reviewing the OWASP 2025 Top 10 Risks for LLMs ([OWASP publication](https://genai.owasp.org/2024/11/17/owasp-reveals-2025-top-10-risks-for-llms-new-sponsorship-program/)).
+- **NIST AI Risk Management Framework**: Gain a comprehensive understanding of AI risk management by exploring the NIST AI Risk Management Framework for Generative AI.
+
+By carefully considering these implementation notes and leveraging the provided resources, you can build a robust and effective private AI system that meets your business needs while ensuring security and compliance.
+
+## Conclusion
+
+Private AI systems offer a compelling solution for organizations that need to process sensitive data securely and efficiently. By keeping data within the organization’s boundaries, these systems provide enhanced security, performance, and cost control. However, implementing a private AI system requires careful planning, technology selection, and ongoing maintenance. By following best practices and leveraging the right tools, organizations can harness the power of AI while maintaining control over their data.
+
+### Start a Conversation
+
+If you’re interested in exploring how private AI systems can benefit your organization, [let’s start a conversation](/contact/).</code></pre>
+
+  </div>
+  <p class="mt-6 text-lg text-slate-300">Working on this now? See <a class="text-accent underline underline-offset-4" href="/services/private-ai-systems-automation/">private AI systems and automation services</a>.</p>
+  <h2 id="articles" class="mt-14 font-display text-3xl font-bold text-white">Articles: Private AI</h2>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2"><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/rag-implementation-consultant/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">RAG Implementation Consultant: Private Document AI That Cites Its Sources</h3><p class="mt-2 text-slate-300">Hire a RAG implementation consultant to build private document AI with permission-aware retrieval, citations, evaluation sets and no third-party data exposure.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/local-ai-sensitive-data/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">Local AI for Sensitive Data: What Never Leaves the Building</h3><p class="mt-2 text-slate-300">Local AI for sensitive data keeps prompts, documents and logs inside your boundary. Threat model, controls and honest limits for regulated small firms.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a><a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="/insights/private-ai/burst-gpu-cost-control/"><p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI</p><h3 class="mt-2 font-display text-xl font-bold text-white">Burst GPU Cost Control: Caps, Idle Timeouts and Cold-Start Math</h3><p class="mt-2 text-slate-300">Burst GPU cost control means caps, idle timeouts, batching and cold-start math before agents run. Practical FinOps from capped serverless GPU workloads.</p><p class="mt-3 text-sm text-muted"><time datetime="2026-12-17">December 17, 2026</time></p></a></div>
+  <aside aria-label="About the author" data-author-box class="mt-14 rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY" width="400" height="400" class="h-36 w-36 rounded-xl border border-line object-cover" loading="lazy" decoding="async">
+      <div>
+        <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
+        <p class="mt-3 text-slate-300">Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://www.linkedin.com/in/michaelpgoodman-ny/">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://github.com/cssofny2">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="https://orcid.org/0009-0008-3796-5857">ORCID</a></p>
+      </div>
+    </div>
+  </aside>
+</section>
+<section data-insights-cta class="border-t border-line bg-gradient-to-b from-panel to-ink">
+  <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">Map your AI data boundary first</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-300">Before models and vendors, decide what never leaves your building and who may retrieve what. That map drives every later choice.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/contact/#topic-sovereign-ai" class="rounded-lg bg-accent px-8 py-3 font-bold text-ink transition-colors hover:bg-amber-300">Scope a private AI assessment</a>
+      <a href="/services/private-ai-systems-automation/" class="rounded-lg border border-line px-8 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent">Private AI services</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sx-footer" aria-label="Site map">
+  <div class="sx-foot-inner">
+    <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
+    <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v1.9.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -124,13 +124,14 @@ def sections_html():
 
 def jsonld():
     person_addr = {"@type": "PostalAddress", "addressLocality": "Rochester", "addressRegion": "NY", "addressCountry": "US"}
+    profiles = ["https://www.linkedin.com/in/michaelpgoodman-ny/", "https://github.com/cssofny2", "https://x.com/MichaelPGoodma1", "https://www.youtube.com/@michaelpgoodman", "https://medium.com/@michael-p-goodman", "https://orcid.org/0009-0008-3796-5857", "https://www.crunchbase.com/person/michael-p-goodman", "https://www.facebook.com/profile.php?id=61594396594917"]
     graph = [
         {
             "@type": "Article",
             "@id": f"{URL}#article",
             "headline": HEADLINE,
             "description": DESC,
-            "author": {"@type": "Person", "@id": PERSON, "name": "Michael P. Goodman"},
+            "author": {"@type": "Person", "@id": PERSON, "name": "Michael P. Goodman", "sameAs": profiles},
             "publisher": {"@id": PERSON},
             "datePublished": PUBLISHED,
             "dateModified": PUBLISHED,
@@ -177,15 +178,7 @@ def jsonld():
             "image": f"{SITE}/michael-p-goodman.jpg",
             "jobTitle": "Technology Architect, AI Infrastructure Consultant and Managed IT Services Strategist",
             "address": person_addr,
-            "sameAs": [
-                "https://github.com/cssofny2",
-                "https://www.linkedin.com/in/michaelpgoodman-ny",
-                "https://spheredesci.org/",
-                "https://spheredesci.org/vl",
-                "https://lab.spheredesci.org/",
-                "https://www.facebook.com/SPHEREDesci",
-                "https://fieldsofgreenrochester.com/",
-            ],
+            "sameAs": profiles,
         },
         {
             "@type": "Organization",
@@ -307,7 +300,7 @@ def render():
   <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
   <script type="application/ld+json">
 {jsonld()}
-  </script>
+</script>
   <script>
     (function () {{
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
