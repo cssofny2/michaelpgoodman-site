@@ -1,0 +1,75 @@
+# PENDING INSTALL: move this file to .github/workflows/update-history.yml
+# (GitHub web UI or a local git push) to enable static regeneration of
+# /changelog/ on every push to main. It could not be pushed through the
+# Muse GitHub App, which lacks the `workflows` permission (403 on any
+# .github/workflows/* write, verified 2026-12-17). Until it is installed,
+# the changelog page itself fetches newer commits from the GitHub API in
+# the visitor's browser, and scripts/build_history.py can be run locally.
+#
+name: Update site history (changelog)
+
+# Regenerates /changelog/ and assets/data/history.json from the full git
+# history plus the curated release manifest after every push to main, then
+# commits the result back. Loop safety is triple-redundant:
+#   1. pushes made with GITHUB_TOKEN do not trigger new workflow runs;
+#   2. the job is skipped when the head commit is the bot's [skip ci] commit;
+#   3. scripts/build_history.py excludes its own bot commits from the list,
+#      so regeneration after a bot commit produces no diff.
+# The daily schedule catches commits pushed by other bot workflows (whose
+# GITHUB_TOKEN pushes cannot trigger this workflow).
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-history
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: >-
+      github.event_name != 'push' ||
+      (!contains(github.event.head_commit.message, '[skip ci]') &&
+       github.actor != 'github-actions[bot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate changelog history
+        run: python3 scripts/build_history.py
+
+      - name: Commit regenerated history
+        run: |
+          set -eu
+          if git diff --quiet -- changelog/index.html assets/data/history.json; then
+            echo "Site history already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add changelog/index.html assets/data/history.json
+          git commit -m "chore: update site history [skip ci]"
+          # Another bot workflow may have pushed meanwhile; rebase and retry.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+            python3 scripts/build_history.py
+            git add changelog/index.html assets/data/history.json
+            git diff --cached --quiet || git commit --amend --no-edit
+          done
+          git push origin HEAD:main
