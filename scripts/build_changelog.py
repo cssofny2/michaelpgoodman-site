@@ -2,8 +2,9 @@
 """Sync footer version badges and the WebSite JSON-LD version from the changelog manifest.
 
 The full changelog section was removed from the homepage on 2026-12-05; the manifest
-in assets/data/changelog.json remains the source of truth, and the version badge
-links to the GitHub commit log instead of the removed #changelog anchor.
+in assets/data/changelog.json remains the source of truth, and the footer version
+badge links to the auto-updating /changelog/ history page (see
+scripts/build_history.py).
 Edit that file when cutting a new site release, then run:
 
     python3 scripts/build_changelog.py
@@ -32,7 +33,7 @@ FOOTER_HOMEPAGE_ITEM_RE = re.compile(
     r'(<li><a href="/#resume">Michael P\. Goodman Resume</a></li>)(<li><a href="/#changelog">Site Changelog</a></li>)?'
 )
 FOOTER_LEGAL_RE = re.compile(
-    r'<span>(?:<a class="sx-version" href="(?:/#changelog|https://github\.com/cssofny2/michaelpgoodman-site/commits/main)" title="Site version and (?:changelog|commit log)">v[^<]+</a> &middot; )?(<a href="/sitemap\.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman\.com</a>)</span>'
+    r'<span>(?:<a class="sx-version" href="(?:/#changelog|/changelog/|https://github\.com/cssofny2/michaelpgoodman-site/commits/main)" title="Site version and (?:changelog|commit log)">v[^<]+</a> &middot; )?(<a href="/sitemap\.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman\.com</a>)</span>'
 )
 WEBSITE_LD_VERSION_RE = re.compile(
     r'("@type": "WebSite",\s*\n\s*"@id": "https://michaelpgoodman\.com/#website",\s*\n(?:\s*"version": "[^"]+",\s*\n)?)'
@@ -102,7 +103,7 @@ def update_footer_html(content: str, version: str) -> str:
         count=1,
     )
     updated = FOOTER_LEGAL_RE.sub(
-        rf'<span><a class="sx-version" href="https://github.com/cssofny2/michaelpgoodman-site/commits/main" title="Site version and commit log">v{version}</a> &middot; \1</span>',
+        rf'<span><a class="sx-version" href="/changelog/" title="Site version and changelog">v{version}</a> &middot; \1</span>',
         updated,
         count=1,
     )
