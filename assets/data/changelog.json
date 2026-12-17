@@ -1,9 +1,36 @@
 {
-  "version": "1.9.0",
-  "updated": "2026-12-04",
+  "version": "1.10.0",
+  "updated": "2026-12-17",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.10.0",
+      "date": "2026-12-17",
+      "title": "Insights library, entity corrections, and service pages",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published the Insights library: 10 articles and 4 topic hubs covering fractional CTO practice, private AI, Microsoft 365, multi-agent automation, Rochester IT, and technical SEO.",
+          "link": {
+            "href": "/insights/",
+            "label": "Browse Insights"
+          }
+        },
+        {
+          "type": "Changed",
+          "text": "Standardized the canonical title Fractional CTO & AI Systems Architect, CSSNY active B2B service-area positioning, official profile cross-links, and Fields Of Green website-creator credit only across the site."
+        },
+        {
+          "type": "Added",
+          "text": "Published reviewed service and FAQ pages for IT infrastructure architecture, private AI systems automation, Microsoft 365 cloud, fractional technology architecture, and technical SEO/GEO (December 14).",
+          "link": {
+            "href": "/services/",
+            "label": "Browse services"
+          }
+        }
+      ]
+    },
     {
       "version": "1.9.0",
       "date": "2026-12-04",
@@ -11,7 +38,7 @@
       "changes": [
         {
           "type": "Added",
-          "text": "Launched AgentAtlas at /agent-atlas/ — an interactive browser tool indexing 19 AI agents across 100% local offline hardware, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
+          "text": "Launched AgentAtlas at /agent-atlas/ \u2014 an interactive browser tool indexing 19 AI agents across 100% local offline hardware, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
           "link": {
             "href": "/agent-atlas/",
             "label": "Launch AgentAtlas"
