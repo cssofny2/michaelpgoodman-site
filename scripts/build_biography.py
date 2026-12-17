@@ -27,11 +27,12 @@ PERSON = f"{SITE}/#person"
 WEBSITE = f"{SITE}/#website"
 HEADSHOT_ALT = "Headshot of Michael P. Goodman in a light blue dress shirt and purple tie"
 
-TITLE = "Michael P. Goodman Biography | IT & AI, Rochester NY"
+TITLE = "Michael P. Goodman Biography | Fractional CTO & AI Systems Architect"
 DESC = (
-    f"Michael P. Goodman, Rochester, NY technology architect with {C['years_it']} years in IT "
-    "infrastructure, managed IT and sovereign AI. Career, companies, research."
+    f"Biography of Michael P. Goodman, a Fractional CTO & AI Systems Architect in Rochester, NY with {C['years_it']} "
+    "years in IT infrastructure and automation."
 )
+SCHEMA_DESC = DESC + " Career, companies, and research."
 
 # --------------------------------------------------------------------------- #
 # Roles table (dates exactly as published on this site; a dash means none published)
@@ -42,20 +43,20 @@ ROLES = [
     ("Onsite IT Specialist", "Computer Outlet Company", "Cicero, NY", "2002–2003"),
     ("IT Manager", "Michelson Realty Company", "St. Louis, MO", "2004–2005"),
     ("President", "Computer Service Specialists of Missouri", "Missouri", "2008–2012"),
-    ("President", "Computer Service Specialists of New York", "Rochester, NY", "2014–present"),
+    ("President", "Computer Service Specialists of New York, LLC", "Rochester, NY", "2014–present"),
     ("Commercial real estate acquisitions", "Michelson Realty Company", "St. Louis, MO", "—"),
     ("Systems Administrator", "John Henry Foster Company", "St. Louis, MO", "—"),
     ("VP of Operations", "Technology Service Solutions (TSS Missouri)", "Creve Coeur, MO", "—"),
     ("Principal Owner", "BizBackup Worldwide Services", "St. Louis, MO", "—"),
     ("Founder &amp; Principal Architect", "Project S.P.H.E.R.E. (SPHERE Research, LLC)", "—", "Current"),
-    ("Owner &amp; Founder", "Fields Of Green", "Rochester, NY", "Current"),
+    ("Website Creator", "Fields Of Green website and Property Quote Engine (portfolio credit only)", "Rochester, NY", "—"),
 ]
 
 FAQ = [
     (
         "Who is Michael P. Goodman?",
-        f"Michael P. Goodman is a Rochester, New York technology architect, AI infrastructure consultant and "
-        f"managed IT services strategist with {C['years_it']} years of IT infrastructure experience and "
+        f"Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, New York, specializing in IT "
+        f"infrastructure and automation, with {C['years_it']} years of IT infrastructure experience and "
         f"{C['years_business']} years of technology business ownership.",
     ),
     (
@@ -76,9 +77,9 @@ FAQ = [
     ),
     (
         "Which companies has Michael P. Goodman led?",
-        "He is President of Computer Service Specialists of New York, LLC (2014–present), president of Computer "
+        "He is President of Computer Service Specialists of New York, LLC (2014–present). Earlier, he was president of Computer "
         "Service Specialists of Missouri (2008–2012) and president and CEO of Infco Systems, Inc. (2000–2002). "
-        "He owns Fields Of Green and founded Project S.P.H.E.R.E.",
+        "He founded Project S.P.H.E.R.E. (SPHERE Research, LLC). He created the Fields Of Green website and its Property Quote Engine as a website-creator portfolio credit.",
     ),
     (
         "Is Project S.P.H.E.R.E. institutionally endorsed research?",
@@ -146,7 +147,7 @@ def jsonld() -> str:
             "@id": f"{URL}#webpage",
             "url": URL,
             "name": "Michael P. Goodman Biography",
-            "description": DESC,
+            "description": SCHEMA_DESC,
             "inLanguage": "en-US",
             "datePublished": C["last_reviewed"] + "T12:00:00-04:00",
             "dateModified": C["last_reviewed"] + "T12:00:00-04:00",
@@ -195,13 +196,14 @@ def jsonld() -> str:
             "additionalName": "P.",
             "familyName": "Goodman",
             "url": f"{SITE}/",
-            "mainEntityOfPage": URL,
-            "image": f"{SITE}/michael-p-goodman.jpg",
-            "jobTitle": "Technology Architect, AI Infrastructure Consultant and Managed IT Services Strategist",
+            "mainEntityOfPage": f"{SITE}/about/",
+            "image": f"{SITE}/assets/img/michael-p-goodman-headshot-800.webp",
+            "jobTitle": "Fractional CTO & AI Systems Architect",
+            "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0008-3796-5857"},
             "description": (
-                f"Michael P. Goodman is a Rochester, New York technology architect with {C['years_it']} years of "
-                f"IT infrastructure experience and {C['years_business']} years of technology business ownership, "
-                "specializing in sovereign AI systems, managed IT services and IT infrastructure automation."
+                "Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, New York, specializing in "
+                "IT infrastructure, automation, private AI systems, and sovereign AI architecture. He is President of "
+                "Computer Service Specialists of New York, LLC (2014–present) and founder of SPHERE Research, LLC (Project S.P.H.E.R.E.)."
             ),
             "address": {
                 "@type": "PostalAddress",
@@ -210,6 +212,8 @@ def jsonld() -> str:
                 "addressCountry": "US",
             },
             "knowsAbout": [
+                "IT infrastructure architecture",
+                "Automation",
                 "IT infrastructure",
                 "Managed IT services",
                 "Fractional CTO and AI transformation advisory",
@@ -244,12 +248,15 @@ def jsonld() -> str:
                 org("Technology Service Solutions", "Creve Coeur", "MO", alt="TSS Missouri"),
                 org("BizBackup Worldwide Services", "St. Louis", "MO"),
             ],
-            "worksFor": [{"@id": f"{SITE}/#css-ny"}, {"@id": f"{SITE}/#sphere"}],
+            "worksFor": [
+                {"@id": f"{SITE}/#css-ny", "sameAs": ["https://www.linkedin.com/company/cssofny", "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"]},
+                {"@id": f"{SITE}/#sphere", "sameAs": ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"]},
+            ],
         },
         {
             "@type": "Organization",
             "@id": f"{SITE}/#css-ny",
-            "name": "Computer Service Specialists Of New York, LLC",
+            "name": "Computer Service Specialists of New York, LLC",
             "founder": {"@id": PERSON},
             "address": {
                 "@type": "PostalAddress",
@@ -257,13 +264,14 @@ def jsonld() -> str:
                 "addressRegion": "NY",
                 "addressCountry": "US",
             },
-            "description": "Active B2B technology practice in Rochester, NY, led by Michael P. Goodman as President (2014–present), service-area and by appointment.",
+            "description": "Active Rochester, NY technology services company. Michael P. Goodman is its President (2014–present).",
             "sameAs": ["https://www.linkedin.com/company/cssofny", "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"],
         },
         {
             "@type": "ResearchOrganization",
             "@id": f"{SITE}/#sphere",
-            "name": "Project S.P.H.E.R.E. (SPHERE Research, LLC)",
+            "name": "SPHERE Research, LLC",
+            "alternateName": "Project S.P.H.E.R.E.",
             "url": "https://spheredesci.org/",
             "sameAs": ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"],
             "founder": {"@id": PERSON},
@@ -300,7 +308,7 @@ BODY = """<main>
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Biography</span></nav>
       <div class="eyebrow">Biography &middot; Last reviewed {{LAST_REVIEWED}}</div>
       <h1>Michael P. Goodman</h1>
-      <p class="role-line">Technology Architect &middot; AI Infrastructure Consultant &middot; Managed IT Services Strategist &middot; Rochester, NY</p>
+      <p class="role-line">Fractional CTO &amp; AI Systems Architect &middot; Rochester, NY</p>
       <p class="lede">The biography, career history, companies, projects and research of Michael P. Goodman: {{YEARS_IT}} years in IT infrastructure, {{YEARS_BUSINESS}} years of technology business ownership, and a current focus on private, sovereign AI systems.</p>
       <div class="actions">
         <a class="button primary" href="/contact/">Start a conversation</a>
@@ -308,7 +316,7 @@ BODY = """<main>
       </div>
     </div>
     <div class="page-hero-portrait">
-      <picture><source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="(max-width: 860px) 200px, 320px"><source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="(max-width: 860px) 200px, 320px"><img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="{{HEADSHOT_ALT}}" width="400" height="400" loading="eager" fetchpriority="high" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="(max-width: 860px) 200px, 320px"><source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="(max-width: 860px) 200px, 320px"><img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Headshot of Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY, in a light blue dress shirt and purple tie" width="400" height="400" loading="eager" fetchpriority="high" decoding="async"></picture>
     </div>
   </div>
 </section>
@@ -319,12 +327,12 @@ BODY = """<main>
     <div class="split">
       <div class="split-aside">
         <h2>Michael P. Goodman in brief</h2>
-        <p class="split-note">Technology architect, business owner and builder of private AI systems.</p>
+        <p class="split-note">Fractional CTO &amp; AI Systems Architect specializing in IT infrastructure, automation, and private AI systems.</p>
       </div>
       <div class="prose">
-        <p>Michael P. Goodman is a technology architect, AI infrastructure consultant and managed IT services strategist based in Rochester, New York. He works remote-first with clients nationwide and with local and regional organizations in New York State. His career combines {{YEARS_IT}} years of hands-on server, Windows, Linux and network engineering, {{YEARS_BUSINESS}} years of owning and running technology businesses, and {{YEARS_WEB}} years of web development, technical SEO and digital marketing.</p>
+        <p>Michael P. Goodman is a Fractional CTO &amp; AI Systems Architect based in Rochester, New York, specializing in IT infrastructure and automation. He works remote-first with clients nationwide and with local and regional organizations in New York State. His career combines {{YEARS_IT}} years of hands-on server, Windows, Linux and network engineering, {{YEARS_BUSINESS}} years of owning and running technology businesses, and {{YEARS_WEB}} years of web development, technical SEO and digital marketing.</p>
         <p>His practice centers on sovereign IT and AI architecture: private, on-premises AI in which no client data, prompts or logs touch a public AI API. He designs secure local LLM deployments and private enterprise retrieval-augmented generation (RAG), automates IT infrastructure with read-only-first, human-approved change control, and advises organizations as a Fractional CTO. The work is aimed at law firms, healthcare organizations and financial institutions that want modern AI without handing privileged, protected or nonpublic data to a third party.</p>
-        <p>Before building that practice, Michael P. Goodman is President of Computer Service Specialists of New York, LLC (2014–present); earlier he was president of Computer Service Specialists of Missouri from 2008 to 2012, and president and CEO of Infco Systems, Inc. from 2000 to 2002. He is the founder and principal architect of Project S.P.H.E.R.E., an open research initiative. He created the Fields Of Green website and its Property Quote Engine as a website-creator portfolio credit only.</p>
+        <p>Michael P. Goodman is President of Computer Service Specialists of New York, LLC (2014–present). Earlier, he was president of Computer Service Specialists of Missouri from 2008 to 2012, and president and CEO of Infco Systems, Inc. from 2000 to 2002. He is the founder and principal architect of Project S.P.H.E.R.E. (SPHERE Research, LLC), an open research initiative.</p>
       </div>
     </div>
 
@@ -338,10 +346,12 @@ BODY = """<main>
     <dl class="bio-facts">
       <dt>Full name</dt><dd>Michael P. Goodman</dd>
       <dt>Based in</dt><dd>Rochester, New York, USA (remote-first, serving clients nationwide)</dd>
-      <dt>Professional titles</dt><dd>Technology Architect; AI Infrastructure Consultant; Managed IT Services Strategist</dd>
+      <dt>Professional title</dt><dd>Fractional CTO &amp; AI Systems Architect</dd>
+      <dt>Specialties</dt><dd>IT infrastructure; automation</dd>
       <dt>Practice areas</dt><dd>Sovereign IT &amp; AI architecture, secure local LLM deployment, private enterprise RAG, IT infrastructure automation, Fractional CTO advisory, infrastructure diagnosis and recovery</dd>
-      <dt>Founded or owns</dt><dd>Project S.P.H.E.R.E. (SPHERE Research, LLC); Fields Of Green</dd>
-      <dt>Former leadership</dt><dd>President, Computer Service Specialists of New York (2014&ndash;2024); President, Computer Service Specialists of Missouri (2008&ndash;2012); President &amp; CEO, Infco Systems, Inc. (2000&ndash;2002)</dd>
+      <dt>Founded</dt><dd>Project S.P.H.E.R.E. (SPHERE Research, LLC)</dd>
+      <dt>Website-creator credit</dt><dd>Fields Of Green website and Property Quote Engine (portfolio credit only)</dd>
+      <dt>Leadership</dt><dd>President, Computer Service Specialists of New York, LLC (2014&ndash;present); President, Computer Service Specialists of Missouri (2008&ndash;2012); President &amp; CEO, Infco Systems, Inc. (2000&ndash;2002)</dd>
       <dt>Credentials</dt><dd>MCSE+I (legacy), ITIL Foundation (legacy), CompTIA Network+, CompTIA A+, CCIM</dd>
       <dt>Official website</dt><dd><a href="/">michaelpgoodman.com</a></dd>
     </dl>
@@ -385,11 +395,11 @@ BODY = """<main>
     <h3 class="bio-subhead">Missouri technology businesses, 2008&ndash;2012 and earlier</h3>
     <p>From 2008 to 2012 he was president of Computer Service Specialists of Missouri. His Missouri record also includes serving as vice president of operations at Technology Service Solutions in Creve Coeur, owning BizBackup Worldwide Services in St. Louis, and leading CSS Technologies and M &amp; J Goodman Enterprises. This site does not publish dates for those roles. Together they added responsibility for service operations, consulting, backup and business continuity, and the daily running of a technology company.</p>
 
-    <h3 class="bio-subhead">Computer Service Specialists of New York, 2014&ndash;2024</h3>
-    <p>In Rochester, Michael P. Goodman was president of Computer Service Specialists of New York for a decade. The company delivered Managed IT Services, server and network installation, business IT support, data recovery and technology advisory, and it grew to include websites, domains and DNS, email systems, technical SEO and digital marketing for small businesses. As president he carried both the engineering and the ownership responsibilities of the business.</p>
+    <h3 class="bio-subhead">Computer Service Specialists of New York, LLC, 2014&ndash;present</h3>
+    <p>In Rochester, Michael P. Goodman is President of Computer Service Specialists of New York, LLC (2014–present). The company delivers Managed IT Services, server and network installation, business IT support, data recovery and technology advisory, and it grew to include websites, domains and DNS, email systems, technical SEO and digital marketing for small businesses. As President he carries both the engineering and the ownership responsibilities of the business.</p>
 
     <h3 class="bio-subhead">Sovereign AI and open research, present</h3>
-    <p>His current work applies the same infrastructure discipline to private AI. He consults through michaelpgoodman.com on sovereign IT and AI architecture, founded and architects Project S.P.H.E.R.E., and owns Fields Of Green. The through-line is practical: understand the whole system, from hardware to application to business consequence, before changing any part of it.</p>
+    <p>His current work applies the same infrastructure discipline to private AI. He consults through michaelpgoodman.com on sovereign IT and AI architecture and founded and architects Project S.P.H.E.R.E. (SPHERE Research, LLC). The through-line is practical: understand the whole system, from hardware to application to business consequence, before changing any part of it.</p>
 
     {{ROLES_TABLE}}
   </div>
@@ -404,7 +414,7 @@ BODY = """<main>
     </div>
 
     <h3>Computer Service Specialists of New York (CSSNY)</h3>
-    <p>A Rochester, New York technology services company where he was president from 2014 to 2024. It provided Managed IT Services, server and network installation, business IT support, data recovery and technology advisory to businesses in the Rochester market.</p>
+    <p>An active Rochester, New York technology services company where he is President (2014–present). It provides Managed IT Services, server and network installation, business IT support, data recovery and technology advisory to businesses in the Rochester market.</p>
 
     <h3>Computer Service Specialists of Missouri</h3>
     <p>A Missouri technology services company. Michael P. Goodman was its president from 2008 to 2012.</p>
@@ -420,9 +430,6 @@ BODY = """<main>
 
     <h3>CSS Technologies and M &amp; J Goodman Enterprises</h3>
     <p>Two earlier ventures: CSS Technologies, focused on infrastructure and consulting work, and M &amp; J Goodman Enterprises, focused on business operations and management.</p>
-
-    <h3>Fields Of Green</h3>
-    <p>Website and custom Property Quote Engine created by Michael P. Goodman for a Rochester, New York lawn care and property services business, at <a href="https://fieldsofgreenrochester.com/" rel="noopener">fieldsofgreenrochester.com</a> — website-creator portfolio credit only, described under <a href="#projects">projects</a> below.</p>
 
     <h3>SPHERE Research, LLC (Project S.P.H.E.R.E.)</h3>
     <p>The entity behind Project S.P.H.E.R.E., an open-research DeSci metrology initiative at <a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a>. Michael P. Goodman is its founder and principal architect.</p>
@@ -468,8 +475,8 @@ BODY = """<main>
     <h3><a href="/case-study/">Sovereign local AI reference build</a></h3>
     <p>A private retrieval pipeline using React, FastAPI, LlamaIndex, Qdrant and Ollama on Ubuntu GPU nodes, with no public AI API in the data path. It is an internal reference build, not a client engagement.</p>
 
-    <h3><a href="/projects/fieldsofgreenrochester/">Fields Of Green Property Quote Engine</a></h3>
-    <p>A custom FastAPI and SQLite application that turns an address into a server-calculated quote. It geocodes with the US Census Bureau geocoder and shows &ldquo;Not available&rdquo; instead of inventing data.</p>
+    <h3><a href="/projects/fieldsofgreenrochester/">Fields Of Green Website and Property Quote Engine</a></h3>
+    <p>Website created by Michael P. Goodman (portfolio credit only). A custom FastAPI and SQLite application that turns an address into a server-calculated quote. It geocodes with the US Census Bureau geocoder and shows &ldquo;Not available&rdquo; instead of inventing data.</p>
 
     <h3><a href="/projects/openbci/">OpenBCI data pipeline</a></h3>
     <p>Exploratory research and development pairing OpenBCI hardware with Python and a ChromaDB vector store to capture, organize and search EEG data on hardware he controls.</p>
@@ -561,9 +568,9 @@ BODY = """<main>
     <div class="section-label">10 / Official profiles</div>
     <div class="section-heading">
       <h2>Official profiles of Michael P. Goodman</h2>
-      <p>This page is the canonical biography of Michael P. Goodman of Rochester, New York, founder of Project S.P.H.E.R.E. and owner of Fields Of Green. These are his official profiles.</p>
+      <p>This page is the canonical biography of Michael P. Goodman, a Fractional CTO &amp; AI Systems Architect in Rochester, New York and founder of SPHERE Research, LLC (Project S.P.H.E.R.E.). These are his official profiles.</p>
     </div>
-    <nav class="social-links" aria-label="Official profiles"><a href="https://www.linkedin.com/in/michaelpgoodman-ny" rel="me noopener">LinkedIn</a><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a><a href="https://spheredesci.org/" rel="noopener">Project S.P.H.E.R.E.</a><a href="https://lab.spheredesci.org/" rel="noopener">SPHERE Virtual Lab</a><a href="https://www.facebook.com/SPHEREDesci" rel="noopener">Facebook: S.P.H.E.R.E.</a></nav>
+    <nav class="social-links" aria-label="Official profiles"><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC (Project S.P.H.E.R.E.)</a><a href="https://lab.spheredesci.org/" rel="noopener">SPHERE Virtual Lab</a></nav>
     <p class="section-footnote">Related pages: <a href="/about/">About</a>, <a href="/services/">Services</a>, <a href="/case-study/">Case Study</a>, <a href="/blog/">Blog</a>, <a href="/media-kit/">Media Kit</a>.</p>
   </div>
 </section>
@@ -649,7 +656,7 @@ def render() -> str:
   <link rel="stylesheet" href="/assets/chrome.css?v=20261019a">
   <script type="application/ld+json">
 {jsonld()}
-  </script>
+</script>
   <script>
     (function () {{
       var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

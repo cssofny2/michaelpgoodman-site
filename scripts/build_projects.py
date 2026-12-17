@@ -305,7 +305,7 @@ def page_shell(p: dict, main_html: str) -> str:
   <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
   <script type="application/ld+json">
 {ld}
-  </script>
+</script>
 </head>
 <body class="bg-ink font-body text-slate-200 antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>

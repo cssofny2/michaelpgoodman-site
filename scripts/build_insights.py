@@ -59,7 +59,6 @@ PERSON_SAMEAS = ["https://www.linkedin.com/in/michaelpgoodman-ny/", "https://git
 CSSNY_SAMEAS = ["https://www.linkedin.com/company/cssofny", "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"]
 SPHERE_SAMEAS = ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"]
 DISCLOSURE = "AI-assisted draft, edited and fact-checked by Michael P. Goodman."
-GENERIC_OG = f"{SITE}/assets/img/og-image.jpg"
 TAILWIND_FALLBACK = "/assets/tailwind.css?v=20261018d"
 CHROME_FALLBACK = "/assets/chrome.css?v=20261019a"
 
@@ -944,7 +943,7 @@ def render_cluster_hub(chrome: Chrome, cluster: str, h: dict,
     return page_shell(
         chrome, path=path, title=h["title"], meta=h["meta"],
         og_title=h.get("og_title") or h["h1"], og_type="website",
-        og_image=f"{SITE}{hero['src']}" if hero else GENERIC_OG,
+        og_image=f"{SITE}{hero['src']}" if hero else f"{SITE}/assets/og/og-insights-{cluster}.webp",
         og_image_alt=hero["alt"] if hero else f"{h['h1']} — Michael P. Goodman",
         og_width=hero["width"] if hero else 1200,
         og_height=hero["height"] if hero else 630,
@@ -1008,7 +1007,7 @@ def render_index(chrome: Chrome, h: dict, articles: list[dict],
     return page_shell(
         chrome, path=path, title=h["title"], meta=h["meta"],
         og_title=h.get("og_title") or h["h1"], og_type="website",
-        og_image=f"{SITE}{hero['src']}" if hero else GENERIC_OG,
+        og_image=f"{SITE}{hero['src']}" if hero else f"{SITE}/assets/og/og-insights.webp",
         og_image_alt=hero["alt"] if hero else f"{h['h1']} — Michael P. Goodman",
         og_width=hero["width"] if hero else 1200,
         og_height=hero["height"] if hero else 630,
