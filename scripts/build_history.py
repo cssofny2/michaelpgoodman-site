@@ -18,8 +18,11 @@ Usage:
     python3 scripts/build_history.py           # regenerate
     python3 scripts/build_history.py --check   # exit 1 if outputs are stale
 
-Auto-update: .github/workflows/update-history.yml runs this on every push to
-main (full-history checkout) and commits any change back with [skip ci].
+Auto-update: docs/pending-workflows/update-history.yml is the GitHub Action
+that runs this on every push to main (full-history checkout) and commits any
+change back with [skip ci]; it awaits installation into .github/workflows/
+(the Muse GitHub App lacks the workflows permission). Until then the page
+fetches newer commits from the GitHub API client-side.
 The bot's own history commits are excluded from the list, so regeneration is
 stable and cannot loop. Note that a strict --check can never pass inside the
 very commit that introduces a change (a commit cannot list itself), which is
@@ -286,7 +289,9 @@ def render_stats(entries: list[dict[str, Any]]) -> str:
     commits = sum(1 for e in entries if e.get("commit"))
     releases = sum(1 for e in entries if e["type"] == "Release")
     newest, oldest = entries[0]["date"], entries[-1]["date"]
+    latest_sha = next((e["commit"] for e in entries if e.get("commit")), "")
     return (
+        f'<span hidden id="hist-latest" data-sha="{latest_sha}"></span>'
         f"{len(entries)} entries: {releases} curated releases and {commits} "
         f"commits, {fmt_date(oldest)} to {fmt_date(newest)}, newest first. "
         f"This page regenerates automatically on every push to main "

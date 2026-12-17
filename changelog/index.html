@@ -287,7 +287,7 @@
 <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Site Changelog &amp; History</h1>
 <p class="mt-6 max-w-3xl text-xl leading-relaxed text-slate-300">Every change to michaelpgoodman.com on record: curated releases, new pages and posts, corrections, merges and pull requests. Each entry links to the live page where one exists, otherwise to its pull request or commit.</p>
 <p class="mt-4 max-w-3xl leading-relaxed text-slate-400"><!-- HISTORY_STATS:START -->
-296 entries: 13 curated releases and 283 commits, Sep 10, 2026 to Dec 17, 2026, newest first. This page regenerates automatically on every push to main (scripts/build_history.py); machine-readable copy: <a href="/assets/data/history.json">history.json</a>.
+<span hidden id="hist-latest" data-sha="2c983709d48e4afa0d28b4347de61ae54865bce7"></span>296 entries: 13 curated releases and 283 commits, Sep 10, 2026 to Dec 17, 2026, newest first. This page regenerates automatically on every push to main (scripts/build_history.py); machine-readable copy: <a href="/assets/data/history.json">history.json</a>.
 <!-- HISTORY_STATS:END --></p>
 </div></section>
 <section class="border-t border-line"><div class="mx-auto max-w-5xl px-6 pb-20 pt-4">
@@ -602,6 +602,56 @@
 </ol>
 <!-- HISTORY:END -->
 </div></section>
+<section class="border-t border-line" id="hist-live" hidden><div class="mx-auto max-w-5xl px-6 pb-4 pt-4">
+<h2 class="hist-month">Latest updates</h2>
+<p class="text-slate-400">Newer than the static list below; fetched live from GitHub.</p>
+<ol class="hist-list" id="hist-live-list"></ol>
+</div></section>
+<script>
+(function () {
+  var marker = document.getElementById("hist-latest");
+  var latest = marker && marker.getAttribute("data-sha");
+  if (!latest || !window.fetch) return;
+  fetch("https://api.github.com/repos/cssofny2/michaelpgoodman-site/commits?sha=main&per_page=30")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (commits) {
+      var fresh = [];
+      for (var i = 0; i < commits.length; i++) {
+        if (commits[i].sha === latest) break;
+        var msg = (commits[i].commit.message || "").split("\n")[0];
+        if (msg.indexOf("chore: update site history") === 0) continue;
+        fresh.push({ sha: commits[i].sha, msg: msg, url: commits[i].html_url,
+                     date: (commits[i].commit.author.date || "").slice(0, 10) });
+      }
+      if (!fresh.length) return;
+      var list = document.getElementById("hist-live-list");
+      fresh.forEach(function (c) {
+        var pr = c.msg.match(/\(#(\d+)\)\s*$/);
+        var type = /^merge/i.test(c.msg) ? "Merge"
+          : /\b(fix|correct)/i.test(c.msg) ? "Fixed"
+          : /\b(add|publish|launch|new)/i.test(c.msg) ? "Added" : "Changed";
+        var li = document.createElement("li"); li.className = "hist-entry";
+        var time = document.createElement("time"); time.dateTime = c.date; time.textContent = c.date;
+        var badge = document.createElement("span");
+        badge.className = "hist-type hist-type-" + type.toLowerCase(); badge.textContent = type;
+        var body = document.createElement("div"); body.className = "hist-body";
+        var h3 = document.createElement("h3"); var a = document.createElement("a");
+        a.href = pr ? "https://github.com/cssofny2/michaelpgoodman-site/pull/" + pr[1] : c.url;
+        a.rel = "noopener";
+        a.textContent = pr ? c.msg.replace(/\s*\(#\d+\)\s*$/, "") : c.msg;
+        h3.appendChild(a); body.appendChild(h3);
+        var meta = document.createElement("p"); meta.className = "hist-meta";
+        var cl = document.createElement("a"); cl.href = c.url; cl.rel = "noopener";
+        cl.textContent = "Commit " + c.sha.slice(0, 7);
+        meta.appendChild(cl); body.appendChild(meta);
+        li.appendChild(time); li.appendChild(badge); li.appendChild(body);
+        list.appendChild(li);
+      });
+      document.getElementById("hist-live").hidden = false;
+    })
+    .catch(function () { /* static list below remains authoritative */ });
+})();
+</script>
 </main>
 <footer class="sx-footer" aria-label="Site map">
   <div class="sx-foot-inner">
