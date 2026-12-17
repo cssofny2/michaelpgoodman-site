@@ -55,6 +55,9 @@ LINKEDIN = "https://www.linkedin.com/in/michaelpgoodman-ny/"
 GITHUB = "https://github.com/cssofny2"
 ORCID = "https://orcid.org/0009-0008-3796-5857"
 SPHERE = "https://spheredesci.org/"
+PERSON_SAMEAS = ["https://www.linkedin.com/in/michaelpgoodman-ny/", "https://github.com/cssofny2", "https://x.com/MichaelPGoodma1", "https://www.youtube.com/@michaelpgoodman", "https://medium.com/@michael-p-goodman", "https://orcid.org/0009-0008-3796-5857", "https://www.crunchbase.com/person/michael-p-goodman", "https://www.facebook.com/profile.php?id=61594396594917"]
+CSSNY_SAMEAS = ["https://www.linkedin.com/company/cssofny", "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"]
+SPHERE_SAMEAS = ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"]
 DISCLOSURE = "AI-assisted draft, edited and fact-checked by Michael P. Goodman."
 GENERIC_OG = f"{SITE}/assets/img/og-image.jpg"
 TAILWIND_FALLBACK = "/assets/tailwind.css?v=20261018d"
@@ -382,11 +385,10 @@ def _extract(pattern: str, text: str, what: str) -> str:
 class Chrome:
     """Header/footer extracted like build_projects.py, Insights-adjusted.
 
-    CHROME DRIFT (documented, deliberate): the Insights header slot beside
-    Blog and the footer Insights link exist ONLY on generated Insights pages
-    until a chrome-normalisation PR edits every legacy page plus the
-    sphere-virtual-lab source page. The Fields Of Green footer link is
-    likewise removed only here (website-creator credit only).
+    Chrome normalised sitewide 2026-12-17 (cross-link pass): Insights sits
+    beside Blog in header/footer on every page; footer Connect lists the
+    canonical profile set; Fields Of Green footer link removed everywhere
+    (website-creator credit only).
     """
 
     def __init__(self, root: Path):
@@ -398,21 +400,26 @@ class Chrome:
                         _extract(r'<header class="sx-header">.*?</header>', text, "header"))
         footer = _extract(r'<footer class="sx-footer".*?</footer>', text, "footer")
 
-        if '<a href="/blog/">Blog</a>' not in header:
+        # Chrome source is sitewide-normalised (2026-12-17 cross-link pass):
+        # Insights already sits beside Blog in header/footer. Stay idempotent
+        # for older sources that lack it.
+        if '<a href="/insights/">Insights</a>' in header:
+            header = header.replace('<a href="/insights/">Insights</a>',
+                                    '<a href="/insights/" aria-current="page">Insights</a>', 1)
+        elif '<a href="/blog/">Blog</a>' in header:
+            header = header.replace(
+                '<a href="/blog/">Blog</a>',
+                '<a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a>',
+                1,
+            )
+        else:
             sys.exit("build_insights: header has no plain Blog link to slot Insights beside")
-        header = header.replace(
-            '<a href="/blog/">Blog</a>',
-            '<a href="/insights/" aria-current="page">Insights</a><a href="/blog/">Blog</a>',
-            1,
-        )
-        if '<li><a href="/blog/">Blog</a></li>' in footer:
+        if '<li><a href="/insights/">Insights</a></li>' not in footer and '<li><a href="/blog/">Blog</a></li>' in footer:
             footer = footer.replace(
                 '<li><a href="/blog/">Blog</a></li>',
                 '<li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li>',
                 1,
             )
-        else:
-            warn("footer: no Blog list item found; Insights footer link not inserted")
         footer = re.sub(
             r'<li><a href="https://fieldsofgreenrochester\.com/"[^>]*>Fields Of Green</a></li>',
             "", footer,
@@ -490,7 +497,7 @@ PERSON = {
         {"@type": "Organization", "@id": f"{SITE}/#sphere",
          "name": "SPHERE Research, LLC"},
     ],
-    "sameAs": [LINKEDIN, GITHUB, ORCID, SPHERE],
+    "sameAs": PERSON_SAMEAS,
 }
 
 ORGANIZATIONS = [
@@ -508,6 +515,7 @@ ORGANIZATIONS = [
             "addressRegion": "NY",
             "addressCountry": "US",
         },
+        "sameAs": CSSNY_SAMEAS,
         "employee": {"@id": PERSON_ID},
     },
     {
@@ -516,6 +524,7 @@ ORGANIZATIONS = [
         "name": "SPHERE Research, LLC",
         "url": SPHERE,
         "description": "Open research organization founded by Michael P. Goodman.",
+        "sameAs": SPHERE_SAMEAS,
         "founder": {"@id": PERSON_ID},
     },
 ]
@@ -1088,12 +1097,10 @@ def update_feed(existing: str, articles: list[dict], root: Path) -> str:
     return text
 
 
-PROFILES_SECTION = f"""## Other official profiles
-- [LinkedIn]({LINKEDIN})
-- [GitHub]({GITHUB})
-- [ORCID]({ORCID})
-- [SPHERE Research, LLC]({SPHERE})
-"""
+# Canonical profile list lives in the hand-maintained "## Official profiles"
+# section of llms.txt (2026-12-17 cross-link pass). The generator only
+# removes the legacy duplicate "## Other official profiles" section.
+PROFILES_SECTION = ""
 
 
 def update_llms(existing: str, index_hub: dict, cluster_hubs: dict,
@@ -1109,17 +1116,13 @@ def update_llms(existing: str, index_hub: dict, cluster_hubs: dict,
     text = existing
     # Replace a previous generator-owned Insights section, if present.
     text = re.sub(r"## Insights\n.*?(?=\n## |\Z)", "", text, flags=re.S)
-    # Normalise official profiles (adds ORCID, exact LinkedIn URL).
-    if re.search(r"## Other official profiles\n", text):
-        text = re.sub(r"## Other official profiles\n.*?(?=\n## |\Z)",
-                      PROFILES_SECTION.rstrip("\n") + "\n", text, flags=re.S)
-    else:
-        text = text.rstrip("\n") + "\n\n" + PROFILES_SECTION
-    # Insert Insights immediately before Other official profiles.
-    text = text.replace("## Other official profiles",
-                        section + "\n## Other official profiles", 1)
+    # Drop the legacy duplicate profiles section; canonical list is the
+    # hand-maintained "## Official profiles" section.
+    text = re.sub(r"## Other official profiles\n.*?(?=\n## |\Z)", "", text, flags=re.S)
+    # Append Insights at the end.
+    text = text.rstrip("\n") + "\n\n" + section
     # Normalise section spacing so regeneration is byte-idempotent.
-    text = re.sub(r"\n{3,}(## (?:Insights|Other official profiles))", r"\n\n\1", text)
+    text = re.sub(r"\n{3,}(## Insights)", r"\n\n\1", text)
     return text.rstrip("\n") + "\n"
 
 

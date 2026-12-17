@@ -489,7 +489,7 @@ PROJECTS = [
         eyebrow="Project &middot; Business and custom software",
         status="Live",
         h1="Fields Of Green: a property business with its own quote engine",
-        lede="Fields Of Green is the lawn care and property services business founded and owned by Michael P. Goodman in Rochester, NY. Its custom Property Quote Engine turns an address into a transparent, server-calculated quote, and shows \"Not available\" instead of inventing data.",
+        lede="Fields Of Green is a lawn care and property services business in Rochester, NY. Michael P. Goodman created its website and custom Property Quote Engine. The quote engine turns an address into a transparent, server-calculated quote, and shows \"Not available\" instead of inventing data.",
         actions=[("Visit fieldsofgreenrochester.com", "https://fieldsofgreenrochester.com/"), ("See automation services", "/services/it-infrastructure-automation/")],
         glance=[
             ("Role", "Owner &amp; Founder"),
@@ -542,7 +542,7 @@ PROJECTS = [
             ("All Michael P. Goodman projects", "The full portfolio.", "/projects/"),
         ],
         faqs=[
-            ("What is Fields Of Green?", "Fields Of Green is a lawn care and property services business in Rochester, NY, founded and owned by Michael P. Goodman. Its website is fieldsofgreenrochester.com."),
+            ("What is Fields Of Green?", "Fields Of Green is a lawn care and property services business in Rochester, NY. Michael P. Goodman created its website, fieldsofgreenrochester.com, and its Property Quote Engine — a website-creator portfolio credit only."),
             ("What does the Property Quote Engine do?", "It geocodes a customer's address, enriches the property with public data where a source exists, asks the customer to confirm the remaining features, and calculates the quote on the server from a rate card."),
             ("Why does it sometimes say Not available?", "Because inventing a value would make the quote untrustworthy. Where no verified source exists for an address, the engine says so."),
         ],
@@ -796,7 +796,7 @@ HUB_ITEMS = [
     ("AgentAtlas", "/agent-atlas/", "Interactive tool", "Free browser-based AI agent comparison matrix indexing 19 cloud, hybrid, and 100% local agents, with a Cloud vs. Local hardware TCO calculator and custom agent stack builder.", ["AI Agents", "Local LLMs", "TCO Calculator", "Docker"]),
     ("Project S.P.H.E.R.E.", "/projects/sphere/", "Open research", "Open, reproducible DeSci metrology research with documented protocols and budgets, plus a private local-AI reference architecture.", ["Ollama", "Qdrant", "LlamaIndex", "FastAPI"]),
     ("SPHERE Virtual Lab", "/projects/sphere-virtual-lab/", "Live simulator", "A free browser-based metrology laboratory with a 3D lab and a talking technician. Release notes update automatically from GitHub.", ["React", "TypeScript", "Three.js", "Vite"]),
-    ("Fields Of Green", "/projects/fieldsofgreenrochester/", "Live business", "A Rochester property-services business and its custom Property Quote Engine, built on verified data and server-side pricing.", ["FastAPI", "SQLite", "Census geocoder", "JavaScript"]),
+    ("Fields Of Green", "/projects/fieldsofgreenrochester/", "Website created by Michael P. Goodman", "Website and custom Property Quote Engine created by Michael P. Goodman for a Rochester property-services business, built on verified data and server-side pricing.", ["FastAPI", "SQLite", "Census geocoder", "JavaScript"]),
     ("Enterprise Microsoft 365", "/projects/enterprise-m365/", "Capability profile", "Identity, mail and device management migrations that start with Active Directory hygiene and keep a tested rollback.", ["Active Directory", "Entra ID", "Exchange Online", "Intune"]),
     ("OpenBCI", "/projects/openbci/", "R&amp;D", "A local-first Python and ChromaDB data pipeline for brain-computer interface research with OpenBCI hardware.", ["OpenBCI", "Python", "ChromaDB"]),
     ("AI Migration", "/projects/ai-migration/", "Service pattern", "Moving workloads from public AI APIs to private local LLM and RAG infrastructure, in parallel and with a tested rollback.", ["Ollama", "Ubuntu GPU", "nftables", "Qdrant"]),

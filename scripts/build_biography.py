@@ -42,7 +42,7 @@ ROLES = [
     ("Onsite IT Specialist", "Computer Outlet Company", "Cicero, NY", "2002–2003"),
     ("IT Manager", "Michelson Realty Company", "St. Louis, MO", "2004–2005"),
     ("President", "Computer Service Specialists of Missouri", "Missouri", "2008–2012"),
-    ("President", "Computer Service Specialists of New York", "Rochester, NY", "2014–2024"),
+    ("President", "Computer Service Specialists of New York", "Rochester, NY", "2014–present"),
     ("Commercial real estate acquisitions", "Michelson Realty Company", "St. Louis, MO", "—"),
     ("Systems Administrator", "John Henry Foster Company", "St. Louis, MO", "—"),
     ("VP of Operations", "Technology Service Solutions (TSS Missouri)", "Creve Coeur, MO", "—"),
@@ -76,7 +76,7 @@ FAQ = [
     ),
     (
         "Which companies has Michael P. Goodman led?",
-        "He was president of Computer Service Specialists of New York (2014–2024), president of Computer "
+        "He is President of Computer Service Specialists of New York, LLC (2014–present), president of Computer "
         "Service Specialists of Missouri (2008–2012) and president and CEO of Infco Systems, Inc. (2000–2002). "
         "He owns Fields Of Green and founded Project S.P.H.E.R.E.",
     ),
@@ -226,15 +226,7 @@ def jsonld() -> str:
                 "Linux and Ubuntu Server administration",
                 "Technical SEO and web development",
             ],
-            "sameAs": [
-                "https://github.com/cssofny2",
-                "https://www.linkedin.com/in/michaelpgoodman-ny",
-                "https://spheredesci.org/",
-                "https://spheredesci.org/vl",
-                "https://lab.spheredesci.org/",
-                "https://www.facebook.com/SPHEREDesci",
-                "https://fieldsofgreenrochester.com/",
-            ],
+            "sameAs": ["https://www.linkedin.com/in/michaelpgoodman-ny/", "https://github.com/cssofny2", "https://x.com/MichaelPGoodma1", "https://www.youtube.com/@michaelpgoodman", "https://medium.com/@michael-p-goodman", "https://orcid.org/0009-0008-3796-5857", "https://www.crunchbase.com/person/michael-p-goodman", "https://www.facebook.com/profile.php?id=61594396594917"],
             "hasCredential": [
                 cred("Microsoft Certified Systems Engineer + Internet (MCSE+I)"),
                 cred("ITIL Foundation"),
@@ -252,7 +244,7 @@ def jsonld() -> str:
                 org("Technology Service Solutions", "Creve Coeur", "MO", alt="TSS Missouri"),
                 org("BizBackup Worldwide Services", "St. Louis", "MO"),
             ],
-            "worksFor": [{"@id": f"{SITE}/#sphere"}, {"@id": f"{SITE}/#fieldsofgreen"}],
+            "worksFor": [{"@id": f"{SITE}/#css-ny"}, {"@id": f"{SITE}/#sphere"}],
         },
         {
             "@type": "Organization",
@@ -265,27 +257,15 @@ def jsonld() -> str:
                 "addressRegion": "NY",
                 "addressCountry": "US",
             },
-            "description": "Rochester, NY technology services company led by Michael P. Goodman as president from 2014 to 2024.",
+            "description": "Active B2B technology practice in Rochester, NY, led by Michael P. Goodman as President (2014–present), service-area and by appointment.",
+            "sameAs": ["https://www.linkedin.com/company/cssofny", "https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc"],
         },
         {
             "@type": "ResearchOrganization",
             "@id": f"{SITE}/#sphere",
             "name": "Project S.P.H.E.R.E. (SPHERE Research, LLC)",
             "url": "https://spheredesci.org/",
-            "sameAs": ["https://www.facebook.com/SPHEREDesci"],
-            "founder": {"@id": PERSON},
-        },
-        {
-            "@type": "LocalBusiness",
-            "@id": f"{SITE}/#fieldsofgreen",
-            "name": "Fields Of Green",
-            "url": "https://fieldsofgreenrochester.com/",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Rochester",
-                "addressRegion": "NY",
-                "addressCountry": "US",
-            },
+            "sameAs": ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"],
             "founder": {"@id": PERSON},
         },
         {
@@ -344,7 +324,7 @@ BODY = """<main>
       <div class="prose">
         <p>Michael P. Goodman is a technology architect, AI infrastructure consultant and managed IT services strategist based in Rochester, New York. He works remote-first with clients nationwide and with local and regional organizations in New York State. His career combines {{YEARS_IT}} years of hands-on server, Windows, Linux and network engineering, {{YEARS_BUSINESS}} years of owning and running technology businesses, and {{YEARS_WEB}} years of web development, technical SEO and digital marketing.</p>
         <p>His practice centers on sovereign IT and AI architecture: private, on-premises AI in which no client data, prompts or logs touch a public AI API. He designs secure local LLM deployments and private enterprise retrieval-augmented generation (RAG), automates IT infrastructure with read-only-first, human-approved change control, and advises organizations as a Fractional CTO. The work is aimed at law firms, healthcare organizations and financial institutions that want modern AI without handing privileged, protected or nonpublic data to a third party.</p>
-        <p>Before building that practice, Michael P. Goodman was president of Computer Service Specialists of New York from 2014 to 2024, president of Computer Service Specialists of Missouri from 2008 to 2012, and president and CEO of Infco Systems, Inc. from 2000 to 2002. He is the founder and principal architect of Project S.P.H.E.R.E., an open research initiative, and the owner and founder of Fields Of Green, a lawn care and property services business in Rochester.</p>
+        <p>Before building that practice, Michael P. Goodman is President of Computer Service Specialists of New York, LLC (2014–present); earlier he was president of Computer Service Specialists of Missouri from 2008 to 2012, and president and CEO of Infco Systems, Inc. from 2000 to 2002. He is the founder and principal architect of Project S.P.H.E.R.E., an open research initiative. He created the Fields Of Green website and its Property Quote Engine as a website-creator portfolio credit only.</p>
       </div>
     </div>
 
@@ -442,7 +422,7 @@ BODY = """<main>
     <p>Two earlier ventures: CSS Technologies, focused on infrastructure and consulting work, and M &amp; J Goodman Enterprises, focused on business operations and management.</p>
 
     <h3>Fields Of Green</h3>
-    <p>The lawn care and property services business he founded and owns in Rochester, New York, at <a href="https://fieldsofgreenrochester.com/" rel="me noopener">fieldsofgreenrochester.com</a>. He also built its custom Property Quote Engine, described under <a href="#projects">projects</a> below.</p>
+    <p>Website and custom Property Quote Engine created by Michael P. Goodman for a Rochester, New York lawn care and property services business, at <a href="https://fieldsofgreenrochester.com/" rel="noopener">fieldsofgreenrochester.com</a> — website-creator portfolio credit only, described under <a href="#projects">projects</a> below.</p>
 
     <h3>SPHERE Research, LLC (Project S.P.H.E.R.E.)</h3>
     <p>The entity behind Project S.P.H.E.R.E., an open-research DeSci metrology initiative at <a href="https://spheredesci.org/" rel="me noopener">spheredesci.org</a>. Michael P. Goodman is its founder and principal architect.</p>
@@ -583,7 +563,7 @@ BODY = """<main>
       <h2>Official profiles of Michael P. Goodman</h2>
       <p>This page is the canonical biography of Michael P. Goodman of Rochester, New York, founder of Project S.P.H.E.R.E. and owner of Fields Of Green. These are his official profiles.</p>
     </div>
-    <nav class="social-links" aria-label="Official profiles"><a href="https://www.linkedin.com/in/michaelpgoodman-ny" rel="me noopener">LinkedIn</a><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a><a href="https://spheredesci.org/" rel="me noopener">Project S.P.H.E.R.E.</a><a href="https://lab.spheredesci.org/" rel="me noopener">SPHERE Virtual Lab</a><a href="https://www.facebook.com/SPHEREDesci" rel="me noopener">Facebook: S.P.H.E.R.E.</a><a href="https://fieldsofgreenrochester.com/" rel="me noopener">Fields Of Green</a></nav>
+    <nav class="social-links" aria-label="Official profiles"><a href="https://www.linkedin.com/in/michaelpgoodman-ny" rel="me noopener">LinkedIn</a><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a><a href="https://spheredesci.org/" rel="noopener">Project S.P.H.E.R.E.</a><a href="https://lab.spheredesci.org/" rel="noopener">SPHERE Virtual Lab</a><a href="https://www.facebook.com/SPHEREDesci" rel="noopener">Facebook: S.P.H.E.R.E.</a></nav>
     <p class="section-footnote">Related pages: <a href="/about/">About</a>, <a href="/services/">Services</a>, <a href="/case-study/">Case Study</a>, <a href="/blog/">Blog</a>, <a href="/media-kit/">Media Kit</a>.</p>
   </div>
 </section>

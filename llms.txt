@@ -37,14 +37,17 @@
 ## Official profiles
 - [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny/)
 - [GitHub](https://github.com/cssofny2)
-- [ORCID](https://orcid.org/0009-0008-3796-5857)
 - [X](https://x.com/MichaelPGoodma1)
+- [YouTube](https://www.youtube.com/@michaelpgoodman)
+- [Medium](https://medium.com/@michael-p-goodman)
+- [ORCID](https://orcid.org/0009-0008-3796-5857)
+- [Crunchbase](https://www.crunchbase.com/person/michael-p-goodman)
 - [Facebook](https://www.facebook.com/profile.php?id=61594396594917)
 
 ## Organizations
-- [SPHERE Research, LLC (Project S.P.H.E.R.E.)](https://spheredesci.org/): Founded by Michael P. Goodman.
+- [SPHERE Research, LLC (Project S.P.H.E.R.E.)](https://spheredesci.org/): Founded by Michael P. Goodman. Also on [Crunchbase](https://www.crunchbase.com/organization/sphere-research-llc).
 - [SPHERE Virtual Lab](https://lab.spheredesci.org/)
-- [Computer Service Specialists of New York, LLC](https://www.linkedin.com/company/cssofny): Active Rochester, NY technology services company; Michael P. Goodman is President (2014–present).
+- [Computer Service Specialists of New York, LLC](https://www.linkedin.com/company/cssofny): Active Rochester, NY B2B technology practice; Michael P. Goodman is President (2014–present). Also on [Crunchbase](https://www.crunchbase.com/organization/computer-service-specialists-of-new-york-llc).
 
 ## Notes
 - Local AI architecture removes third-party cloud API exposure. It is not legal advice or a compliance certification.
@@ -65,9 +68,3 @@
 - [Burst GPU Cost Control: Caps, Idle Timeouts and Cold-Start Math](https://michaelpgoodman.com/insights/private-ai/burst-gpu-cost-control/): Burst GPU cost control means caps, idle timeouts, batching and cold-start math before agents run. Practical FinOps from capped serverless GPU workloads.
 - [IT Architecture Review Checklist: Discover, Diagnose, Then Architect](https://michaelpgoodman.com/insights/fractional/architecture-review-checklist/): Use this IT architecture review checklist to inventory systems, find failure modes, rank risk and turn findings into a sequenced, budgeted remediation roadmap.
 - [Multi-Agent Control Plane: Inside a Four-Workstation LAN Agent Board](https://michaelpgoodman.com/insights/multi-agent-automation/agent-board-control-plane/): Inside a multi-agent control plane built on a LAN: manager, worker nodes, durable queues, approval gates and a capped burst-GPU escape hatch for heavy jobs.
-
-## Other official profiles
-- [LinkedIn](https://www.linkedin.com/in/michaelpgoodman-ny/)
-- [GitHub](https://github.com/cssofny2)
-- [ORCID](https://orcid.org/0009-0008-3796-5857)
-- [SPHERE Research, LLC](https://spheredesci.org/)
