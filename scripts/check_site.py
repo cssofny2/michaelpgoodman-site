@@ -233,6 +233,12 @@ def check_page(path: Path, errors: list[str]) -> None:
         errors.append(f"{rel}: cannot read/parse HTML: {exc}")
         return
 
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    if "748-0966" in raw or "7480966" in raw:
+        errors.append(f"{rel}: private cell number exposed (use 585-868-9996)")
+    if "Agent Board" in raw and "Active Infrastructure" in raw and "filter-btn" not in raw.split("Active Infrastructure")[0][-200:]:
+        errors.append(f"{rel}: Agent Board claimed active (retired Dec 17, 2026)")
+
     duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
     for value in duplicates:
         errors.append(f"{rel}: duplicate id {value!r}")
