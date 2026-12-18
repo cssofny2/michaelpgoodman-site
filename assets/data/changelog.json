@@ -1,9 +1,28 @@
 {
-  "version": "1.10.0",
+  "version": "1.10.1",
   "updated": "2026-12-17",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.10.1",
+      "date": "2026-12-17",
+      "title": "Corrections: public phone, Agent Board status, CSSNY tenure",
+      "changes": [
+        {
+          "type": "Fixed",
+          "text": "Replaced the private cell number sitewide with the public business line 585-868-9996."
+        },
+        {
+          "type": "Fixed",
+          "text": "Marked the 4-Workstation LAN Agent Board of Directors retired and archived Dec 17, 2026; it is no longer active infrastructure."
+        },
+        {
+          "type": "Fixed",
+          "text": "Confirmed CSSNY is active with Michael P. Goodman as President 2014-present, canonical title Fractional CTO & AI Systems Architect, and Fields Of Green website-creator credit only."
+        }
+      ]
+    },
     {
       "version": "1.10.0",
       "date": "2026-12-17",

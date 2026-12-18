@@ -71,7 +71,7 @@
     "multi-agent-automation": {
       "label": "Multi-Agent Automation",
       "title": "Multi-Agent Automation: Orchestration & Control Planes",
-      "meta": "Multi-agent automation from a working agent board: orchestration patterns, durable queues, approval gates, spend caps and failure modes that hold up.",
+      "meta": "Multi-agent automation lessons from a retired LAN agent board: orchestration, durable queues, approval gates, spend caps and failure modes that hold.",
       "h1": "Multi-Agent Automation: Orchestration and Control Planes",
       "keyword": "multi-agent automation",
       "dateModified": "2026-12-17T09:00:00-05:00",

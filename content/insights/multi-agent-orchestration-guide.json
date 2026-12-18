@@ -3,7 +3,7 @@
   "cluster": "multi-agent-automation",
   "keyword": "multi-agent orchestration",
   "title": "Multi-Agent Orchestration Guide: Patterns That Hold Up",
-  "meta": "A multi-agent orchestration guide covering supervisor, router and queue patterns, state, retries, approval gates and failure modes from a working agent board.",
+  "meta": "Multi-agent orchestration guide: supervisor, router and queue patterns, state, retries, approval gates and failure modes from a retired LAN board.",
   "h1": "Multi-Agent Orchestration: Supervisor, Router and Queue Patterns That Hold Up",
   "datePublished": "2026-12-17T03:00:00-05:00",
   "dateModified": "2026-12-17T03:00:00-05:00",
