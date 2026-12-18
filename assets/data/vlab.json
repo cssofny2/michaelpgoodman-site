@@ -1,7 +1,7 @@
 {
   "version": "2.4.1",
-  "pushed_at": "2026-12-14",
-  "commit_count": "149",
+  "pushed_at": "2026-12-18",
+  "commit_count": "151",
   "releases": [
     {
       "version": "2.4.1",
@@ -183,6 +183,16 @@
   ],
   "commits": [
     {
+      "sha": "51ac5dc",
+      "date": "2026-12-18",
+      "msg": "fix(deploy): guard against unpushable-file test reads (Vercel ENOENT regression) (#78)"
+    },
+    {
+      "sha": "f058803",
+      "date": "2026-12-17",
+      "msg": "feat(changelog): complete auto-updating chronological history (#77)"
+    },
+    {
       "sha": "049cb11",
       "date": "2026-12-14",
       "msg": "Fix LDV scanner flex collapse (v2.4.1) (#76)"
@@ -231,17 +241,7 @@
       "sha": "6967cdb",
       "date": "2026-12-12",
       "msg": "c"
-    },
-    {
-      "sha": "9964c08",
-      "date": "2026-12-12",
-      "msg": "sphere update"
-    },
-    {
-      "sha": "608ea90",
-      "date": "2026-12-12",
-      "msg": "chore(deps): bump the minor-and-patch group with 5 updates (#71)"
     }
   ],
-  "generated": "2026-12-15"
+  "generated": "2026-12-18"
 }
