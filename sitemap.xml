@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://michaelpgoodman.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-video-poster.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-roller-coaster.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/pura/puravr-ocean-reef.webp</image:loc></image:image>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/logos/css-new-york-emblem-logo.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/photos/michael-p-goodman-pointing-at-computer-service-specialists-sign-800.jpg</image:loc></image:image>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/services/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/project-ai.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/michael-p-goodman-headshot-400.jpg</image:loc></image:image>
   </url>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://michaelpgoodman.com/contact/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://michaelpgoodman.com/ai-masterclass/</loc>
@@ -316,5 +316,160 @@
     <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/insights/programmatic-seo-without-spam/programmatic-seo-without-spam-quality-gate.webp</image:loc></image:image>
     <image:image><image:loc>https://michaelpgoodman.com/assets/img/insights/programmatic-seo-without-spam/programmatic-seo-without-spam-cluster-diagram.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-small-business-teams-rochester-ny.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/zero-inbox-and-daily-admin-autopilot/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-productivity-time.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-voice-first-ai-workflow/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-productivity-time.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-decision-fatigue-cure-ai-for-complex-life-choices/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-productivity-time.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/life-transition-command-center/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-productivity-time.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-second-brain-personal-knowledge-vault/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-productivity-time.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-ai-red-flag-and-manipulation-decoder/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-safety-fine-print.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/fine-print-shield-contracts-leases-and-jargon-translator/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-safety-fine-print.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/scam-proof-your-life-and-family/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-safety-fine-print.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/high-stakes-communication-and-conflict-de-escalation-lab/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-safety-fine-print.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-reputation-and-crisis-stress-tester/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-safety-fine-print.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/diy-home-auto-and-appliance-repair-with-ai/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-money-diy.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-ai-personal-cfo-budgeting-debt-and-trade-offs/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-money-diy.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/smart-buyers-edge-beat-marketing-hype-and-save-thousands/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-money-diy.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/dispute-and-refund-mastery-fight-bills-and-insurance-denials/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-money-diy.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/tax-prep-and-expense-organization-autopilot/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-money-diy.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/weekend-side-hustle-accelerator/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-income-career.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/no-code-app-and-tool-builder-for-everyday-people/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-income-career.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/career-leap-ai-resumes-interviews-and-salary-negotiation/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-income-career.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/one-person-marketing-agency-with-ai/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-income-career.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/ai-freelancing-and-consulting-launchpad/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-income-career.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/personalized-ai-health-fitness-and-nutrition-architect/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-health-lifestyle.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-prepared-patient-maximize-every-doctor-visit/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-health-lifestyle.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/ai-travel-hacker-dream-trips-for-half-the-price/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-health-lifestyle.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-modern-parents-ai-toolkit/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-health-lifestyle.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/accelerated-skill-and-language-mastery-blueprint/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-health-lifestyle.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/ai-confidence-bootcamp-for-beginners-and-seniors/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-bundles-coaching.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-complete-family-and-household-ai-pass/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-bundles-coaching.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/elevateai-monthly-insider-club/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-bundles-coaching.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/the-done-for-you-personal-ai-concierge-setup/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-bundles-coaching.svg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://michaelpgoodman.com/services/ai-training/courses/train-the-trainer-ai-educator-and-seminar-licensing-kit/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://michaelpgoodman.com/assets/img/ai-training/ai-training-course-bundles-coaching.svg</image:loc></image:image>
   </url>
 </urlset>

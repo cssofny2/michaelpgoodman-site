@@ -1,9 +1,32 @@
 {
-  "version": "1.10.1",
-  "updated": "2026-12-17",
+  "version": "1.11.0",
+  "updated": "2026-12-19",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.11.0",
+      "date": "2026-12-19",
+      "title": "ElevateAI Academy AI training hub and course catalog",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published ElevateAI Academy: live AI training for small business teams in Rochester, NY and remote, with a 30-topic specialty course catalog in development (waitlist/live delivery by inquiry, no checkout or certification claims).",
+          "link": {
+            "href": "/services/ai-training/",
+            "label": "AI training"
+          }
+        },
+        {
+          "type": "Added",
+          "text": "Original ElevateAI Academy artwork, video poster, captions and transcript, internal links from homepage, services, about, contact and related articles, plus sitemap and llms.txt entries."
+        },
+        {
+          "type": "Fixed",
+          "text": "Corrected CSSNY presidency wording on the services page to 2014\u2013present."
+        }
+      ]
+    },
     {
       "version": "1.10.1",
       "date": "2026-12-17",
