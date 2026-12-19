@@ -1,9 +1,24 @@
 {
-  "version": "1.11.1",
+  "version": "1.11.2",
   "updated": "2026-12-19",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.11.2",
+      "date": "2026-12-19",
+      "title": "ElevateAI Academy original look and feel",
+      "changes": [
+        {
+          "type": "Changed",
+          "text": "Restyled only the ElevateAI Academy section (hub + 30 course pages) to match the original ElevateAI design: dark slate/indigo hero with gradient headline, glass assistant card, sticky section nav, white/slate card sections, dark curriculum and pricing bands, catalog search/filter/sort and FAQ accordions. Content, prices, SEO metadata, schema and internal links unchanged.",
+          "link": {
+            "href": "/services/ai-training/",
+            "label": "AI training"
+          }
+        }
+      ]
+    },
     {
       "version": "1.11.1",
       "date": "2026-12-19",
