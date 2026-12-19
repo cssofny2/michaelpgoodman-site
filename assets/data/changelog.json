@@ -1,9 +1,24 @@
 {
-  "version": "1.11.0",
+  "version": "1.11.1",
   "updated": "2026-12-19",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.11.1",
+      "date": "2026-12-19",
+      "title": "ElevateAI Academy starting prices published",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published ElevateAI Academy starting prices: 1-on-1 coaching $175/hr ($450/3hr), private half-day from $1,750/group and full-day from $3,500/group by inquiry; planned mini-courses $49\u2013$79, flagship self-paced $199\u2013$299, live cohort founding $595\u2013$895 and public full-day $349\u2013$449 as waitlist-only with no checkout, dates or venues; membership/licensing quote-only.",
+          "link": {
+            "href": "/services/ai-training/",
+            "label": "AI training pricing"
+          }
+        }
+      ]
+    },
     {
       "version": "1.11.0",
       "date": "2026-12-19",
