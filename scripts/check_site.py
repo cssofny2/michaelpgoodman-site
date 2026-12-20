@@ -727,6 +727,44 @@ def check_insights(registry: dict[str, PageParser], errors: list[str],
             errors.append("llms.txt: Fields Of Green domain present (credit only)")
 
 
+def check_resume_pdf(errors: list[str]) -> None:
+    """Guard the resume PDF against stale claims (2026-12-20).
+
+    The PDF is generated ASCII-only by scripts/build_resume_pdf.py, so its
+    text and metadata can be checked as plain bytes here. The private-cell
+    fragment check mirrors check_page; only the public number may appear.
+    """
+    rel = "assets/michael-p-goodman-resume.pdf"
+    path = ROOT / rel
+    if not path.exists():
+        errors.append(f"{rel}: missing (run scripts/build_resume_pdf.py)")
+        return
+    raw = path.read_bytes().decode("latin-1", errors="ignore")
+    if not raw.startswith("%PDF-"):
+        errors.append(f"{rel}: not a PDF")
+    if "748-0966" in raw or "7480966" in raw:
+        errors.append(f"{rel}: private cell number exposed (use 585-868-9996)")
+    for required in (
+        "Fractional CTO & AI Systems Architect",
+        "585-868-9996",
+        "2014-present",
+        "founder of SPHERE Research, LLC",
+        "Retired Dec 17, 2026",
+        "Website-creator credit only",
+    ):
+        if required not in raw:
+            errors.append(f"{rel}: missing required text {required!r}")
+    for forbidden in (
+        "2014 to 2024",
+        "Active Infrastructure",
+        "Infrastructure, AI Systems & Automation Architect",
+        ">230 kHz",
+        "150 mm OFHC",
+    ):
+        if forbidden in raw:
+            errors.append(f"{rel}: stale text present {forbidden!r}")
+
+
 def main() -> int:
     global ROOT, REDIRECTS
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -750,6 +788,7 @@ def main() -> int:
         registry[path.relative_to(ROOT).as_posix()] = parser
     check_insights(registry, errors, warnings)
     check_sitemap(errors)
+    check_resume_pdf(errors)
     for relative in ("sitemap.xml", "blog/feed.xml"):
         check_xml(ROOT / relative, errors)
 
