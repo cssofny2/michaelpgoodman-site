@@ -48,3 +48,7 @@
 # Legacy /init (2023) -> homepage (301)
 /init   /  301
 /init/  /  301
+
+# GSC 404 slug -> canonical compare-AI-agents guide (301)
+/blog/compare-ai-agents-guide   /blog/ai-agent-comparison-and-custom-agent-builder/  301
+/blog/compare-ai-agents-guide/  /blog/ai-agent-comparison-and-custom-agent-builder/  301
