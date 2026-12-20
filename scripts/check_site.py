@@ -249,6 +249,11 @@ def check_page(path: Path, errors: list[str]) -> None:
             errors.append(f"{rel}: non-canonical jobTitle {title!r}")
     if "#fieldsofgreen" in raw:
         errors.append(f"{rel}: Fields Of Green schema affiliation (website-creator credit only)")
+    if re.search(r"Fields Of Green[^<]{0,160}owned by Michael", raw) or (
+        rel.startswith("projects/fieldsofgreenrochester/")
+        and ("Owner &amp; Founder" in raw or "Owner-built" in raw)
+    ):
+        errors.append(f"{rel}: Fields Of Green ownership/founder claim (website-creator credit only)")
     for phone in re.findall(r'"telephone":\s*"([^"]+)"', raw):
         if phone != "+1-585-868-9996":
             errors.append(f"{rel}: non-public telephone in schema {phone!r}")

@@ -1,4 +1,4 @@
-# 2026 Google SEO guidelines audit — 2026-12-20 (preview PR, not merged)
+# 2026 Google SEO guidelines audit — 2026-12-20 (published v1.12.0)
 
 Source playbook treated as data and cross-checked against Google Search
 Central. Conflicts resolved in Google's favour:
@@ -82,8 +82,11 @@ Central. Conflicts resolved in Google's favour:
   describes illustrations as illustrations.
 - Field CWV (LCP/INP/CLS at p75) cannot be proven from lab checks;
   hero preload/fetchpriority and image dimensions are in place.
-- Version/changelog bump intentionally not done: this is a preview
-  PR; bump on merge decision.
+- Version/changelog bumped to v1.12.0 on publish (2026-12-20 sweep),
+  with Fields Of Green ownership/founder claims removed from the
+  project page and generator, early-lessons generator synced
+  (canonical jobTitle, skip link, trimmed meta), and homepage
+  critical CSS re-inlined.
 
 ## Tests
 

@@ -1,9 +1,32 @@
 {
-  "version": "1.11.2",
+  "version": "1.12.0",
   "updated": "2026-12-19",
   "repo": "https://github.com/cssofny2/michaelpgoodman-site",
   "visible_releases": 4,
   "releases": [
+    {
+      "version": "1.12.0",
+      "date": "2026-12-20",
+      "title": "SEO 2026 guidelines: canonical entity, pricing page, schema cleanup",
+      "changes": [
+        {
+          "type": "Added",
+          "text": "Published an official pricing page with the already-approved ElevateAI Academy starting prices and scoped-quote, B2B, by-appointment fractional CTO / AI systems architecture through CSSNY; planned courses remain waitlist-only with no checkout, certification, or guaranteed outcomes.",
+          "link": {
+            "href": "/pricing/",
+            "label": "Pricing"
+          }
+        },
+        {
+          "type": "Fixed",
+          "text": "Canonical title Fractional CTO & AI Systems Architect in every Person jobTitle; removed deprecated FAQPage schema sitewide (visible FAQs kept as content) and Fields Of Green affiliation/founder/ownership claims (website-creator portfolio credit only); public phone 585-868-9996 only."
+        },
+        {
+          "type": "Changed",
+          "text": "ElevateAI hub Course list schema matching the visible catalog, shorter course-page titles and meta descriptions, skip links, focus-visible and reduced-motion CSS, and robots.txt search-bot cleanup. No new SEO landing pages beyond /pricing/."
+        }
+      ]
+    },
     {
       "version": "1.11.2",
       "date": "2026-12-19",
@@ -26,7 +49,7 @@
       "changes": [
         {
           "type": "Added",
-          "text": "Published ElevateAI Academy starting prices: 1-on-1 coaching $175/hr ($450/3hr), private half-day from $1,750/group and full-day from $3,500/group by inquiry; planned mini-courses $49\u2013$79, flagship self-paced $199\u2013$299, live cohort founding $595\u2013$895 and public full-day $349\u2013$449 as waitlist-only with no checkout, dates or venues; membership/licensing quote-only.",
+          "text": "Published ElevateAI Academy starting prices: 1-on-1 coaching $175/hr ($450/3hr), private half-day from $1,750/group and full-day from $3,500/group by inquiry; planned mini-courses $49–$79, flagship self-paced $199–$299, live cohort founding $595–$895 and public full-day $349–$449 as waitlist-only with no checkout, dates or venues; membership/licensing quote-only.",
           "link": {
             "href": "/services/ai-training/",
             "label": "AI training pricing"
@@ -53,7 +76,7 @@
         },
         {
           "type": "Fixed",
-          "text": "Corrected CSSNY presidency wording on the services page to 2014\u2013present."
+          "text": "Corrected CSSNY presidency wording on the services page to 2014–present."
         }
       ]
     },
@@ -110,7 +133,7 @@
       "changes": [
         {
           "type": "Added",
-          "text": "Launched AgentAtlas at /agent-atlas/ \u2014 an interactive browser tool indexing 19 AI agents across 100% local offline hardware, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
+          "text": "Launched AgentAtlas at /agent-atlas/ — an interactive browser tool indexing 19 AI agents across 100% local offline hardware, self-hosted Docker, hybrid, and cloud-only deployments, with a side-by-side matrix, Cloud vs. Local TCO break-even calculator, and Custom Agent Builder.",
           "link": {
             "href": "/agent-atlas/",
             "label": "Launch AgentAtlas"

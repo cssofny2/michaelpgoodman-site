@@ -30,7 +30,7 @@ OG_TITLE = "My First Two Businesses Taught Me More Than College Ever Could | Mic
 HEADLINE = "My First Two Businesses Taught Me More Than College Ever Could"
 DESC = (
     "Michael P. Goodman shares lessons from launching his first businesses, including a failed Unix hosting "
-    "venture at age 15 and founding Infco Systems at age 18 during the dot-com boom."
+    "venture at age 15 and founding Infco Systems at age 18\u2026"
 )
 LEDE = "Long before I was managing servers, building AI systems, or designing infrastructure, I was a teenager convinced that technology could become a business."
 
@@ -176,7 +176,7 @@ def jsonld():
             "alternateName": ["Michael P Goodman", "Michael Goodman"],
             "url": f"{SITE}/",
             "image": f"{SITE}/michael-p-goodman.jpg",
-            "jobTitle": "Technology Architect, AI Infrastructure Consultant and Managed IT Services Strategist",
+            "jobTitle": "Fractional CTO & AI Systems Architect",
             "address": person_addr,
             "sameAs": profiles,
         },
@@ -197,7 +197,7 @@ STYLE = """<style>
 .article-related .chips a{text-decoration:none}
 </style>"""
 
-BODY = """<main>
+BODY = """<main id="main">
 <article>
 
 <section class="page-hero">
@@ -314,7 +314,7 @@ def render():
 </head>
 <body>
 """
-    return head + header + "\n" + body + "\n" + footer + "\n</body></html>\n"
+    return head + '<a class="skip-link" href="#main">Skip to main content</a>\n' + header + "\n" + body + "\n" + footer + "\n</body></html>\n"
 
 
 def main():
