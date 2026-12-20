@@ -15,7 +15,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 4582 >>
+<< /Length 4600 >>
 stream
 BT /F2 22 Tf 54 738 Td (Michael P. Goodman) Tj ET
 BT /F2 13 Tf 54 710 Td (Fractional CTO & AI Systems Architect) Tj ET
@@ -39,7 +39,7 @@ BT /F1 9.5 Tf 66 440 Td (  SGLang, RunPod NVIDIA B200 Burst Compute, MCTS) Tj ET
 BT /F1 9.5 Tf 66 424 Td (- Cloud & Ops: Cloudflare Pages & DNS, GitHub Actions/Webhooks, Vercel, Microsoft 365 Admin) Tj ET
 BT /F1 9.5 Tf 66 411 Td (  \(MX/SPF/DKIM/DMARC\), Windows 11 Pro \(OpenSSH\), Ubuntu Linux) Tj ET
 BT /F1 9.5 Tf 66 395 Td (- SEO & Standards: Programmatic SEO, Schema.org JSON-LD Knowledge Graphs, EXIF/IPTC Metadata) Tj ET
-BT /F1 9.5 Tf 66 382 Td (  Automation, WCAG 2.2 AA/AAA Accessibility, Lighthouse CI) Tj ET
+BT /F1 9.5 Tf 66 382 Td (  Automation, WCAG 2.2 AA/AAA Accessibility, Lighthouse performance auditing) Tj ET
 BT /F2 11.5 Tf 54 355 Td (SELECTED PROJECTS \227 FEATURED) Tj ET
 BT /F2 10 Tf 54 331 Td (S.P.H.E.R.E. Control Room \227 Live, v2.1.0 \227 React, TypeScript, Three.js, Vite \267 lab.spheredesci.org) Tj ET
 BT /F1 9.5 Tf 54 316 Td (Interactive 3D metrology lab modeling the planned SPHERE Research, LLC twin-platform acoustic-resonance) Tj ET
@@ -109,11 +109,11 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000456 00000 n 
-0000005090 00000 n 
-0000005226 00000 n 
-0000008260 00000 n 
+0000005108 00000 n 
+0000005244 00000 n 
+0000008278 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 9 0 R >>
 startxref
-8646
+8664
 %%EOF
