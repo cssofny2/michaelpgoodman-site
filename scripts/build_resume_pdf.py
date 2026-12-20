@@ -59,7 +59,7 @@ CONTENT: list[tuple[str, str]] = [
     ("bullet", "Cloud & Ops: Cloudflare Pages & DNS, GitHub Actions/Webhooks, Vercel, "
                "Microsoft 365 Admin (MX/SPF/DKIM/DMARC), Windows 11 Pro (OpenSSH), Ubuntu Linux"),
     ("bullet", "SEO & Standards: Programmatic SEO, Schema.org JSON-LD Knowledge Graphs, "
-               "EXIF/IPTC Metadata Automation, WCAG 2.2 AA/AAA Accessibility, Lighthouse CI"),
+               "EXIF/IPTC Metadata Automation, WCAG 2.2 AA/AAA Accessibility, Lighthouse performance auditing"),
     ("h2", "SELECTED PROJECTS \u2014 FEATURED"),
     ("h3", "S.P.H.E.R.E. Control Room \u2014 Live, v2.1.0 \u2014 React, TypeScript, Three.js, "
            "Vite \u00b7 lab.spheredesci.org"),
