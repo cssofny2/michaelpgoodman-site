@@ -763,6 +763,20 @@ def check_resume_pdf(errors: list[str]) -> None:
     ):
         if forbidden in raw:
             errors.append(f"{rel}: stale text present {forbidden!r}")
+    # Byte-exact freshness vs the generator (CI has no workflows-edit
+    # permission route for a separate --check step, so enforce it here).
+    try:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "build_resume_pdf", ROOT / "scripts" / "build_resume_pdf.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        if path.read_bytes() != module.build_pdf():
+            errors.append(f"{rel}: stale vs scripts/build_resume_pdf.py; regenerate it")
+    except Exception as exc:  # generator missing/broken is itself a failure
+        errors.append(f"{rel}: cannot verify against generator: {exc}")
 
 
 def main() -> int:
