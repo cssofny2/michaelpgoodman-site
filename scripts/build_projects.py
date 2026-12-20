@@ -247,16 +247,8 @@ def page_shell(p: dict, main_html: str) -> str:
         },
     ]
     graph += p.get("entities", [])
-    if p.get("faqs"):
-        graph.append(
-            {
-                "@type": "FAQPage",
-                "@id": f"{url}#faq",
-                "mainEntity": [
-                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]
-                ],
-            }
-        )
+    # Visible FAQs stay as page content; FAQPage schema is not emitted
+    # (Google FAQ rich results deprecated 2026-05-07; no schema chasing).
     graph.append(PROFESSIONAL_SERVICE)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
     og_alt = f"{p['og_title']} — Michael P. Goodman"
@@ -484,7 +476,7 @@ PROJECTS = [
         path="/projects/fieldsofgreenrochester/",
         title="Fields Of Green Quote Engine | Michael P. Goodman",
         og_title="Fields Of Green Rochester and the Property Quote Engine",
-        meta="Fields Of Green, a Rochester NY lawn care and property services business owned by Michael P. Goodman, and its custom FastAPI quote engine.",
+        meta="Fields Of Green website and custom FastAPI Property Quote Engine created by Michael P. Goodman — a website-creator portfolio credit only.",
         crumbs=[("Home", "/"), ("Projects", "/projects/"), ("Fields Of Green", None)],
         eyebrow="Project &middot; Business and custom software",
         status="Live",
@@ -492,7 +484,7 @@ PROJECTS = [
         lede="Fields Of Green is a lawn care and property services business in Rochester, NY. Michael P. Goodman created its website and custom Property Quote Engine. The quote engine turns an address into a transparent, server-calculated quote, and shows \"Not available\" instead of inventing data.",
         actions=[("Visit fieldsofgreenrochester.com", "https://fieldsofgreenrochester.com/"), ("See automation services", "/services/it-infrastructure-automation/")],
         glance=[
-            ("Role", "Owner &amp; Founder"),
+            ("Role", "Website creator"),
             ("Market", "Lawn care and property services, Rochester, NY"),
             ("Custom build", "Property Quote Engine"),
             ("Backend", "FastAPI with SQLite persistence"),
@@ -527,7 +519,7 @@ PROJECTS = [
         outcomes=[
             ("Real data replaced demo data", "Fabricated, hashed demo values were replaced with geocoded addresses and live parcel data where available."),
             ("Quotes the customer can verify", "Each feature is tagged as verified or customer-confirmed, so the quote breakdown is explainable line by line."),
-            ("Owner-built, owner-operated", "One person designed the business, the site and the software, which keeps the system small, understandable and cheap to run."),
+            ("Website-creator build", "Michael P. Goodman created the website and quote-engine software as a portfolio project; he does not own or operate Fields Of Green."),
         ],
         tech_intro="A deliberately small stack that one person can operate.",
         tech=[
@@ -554,7 +546,6 @@ PROJECTS = [
                 "name": "Fields Of Green",
                 "url": "https://fieldsofgreenrochester.com/",
                 "description": "Lawn care and property services in Rochester, New York.",
-                "founder": {"@id": PERSON_ID},
                 "address": {"@type": "PostalAddress", "addressLocality": "Rochester", "addressRegion": "NY", "addressCountry": "US"},
                 "areaServed": {"@type": "City", "name": "Rochester, NY"},
             }

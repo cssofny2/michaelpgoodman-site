@@ -64,7 +64,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -167,7 +167,8 @@
           "name": "Ollama FAQ",
           "url": "https://docs.ollama.com/faq"
         }
-      ]
+      ],
+      "image": "https://michaelpgoodman.com/assets/og/og-blog-cloud-ai-data-risk-sovereign-llm.webp"
     },
     {
       "@type": "WebPage",
@@ -203,47 +204,6 @@
           "position": 3,
           "name": "Why Cloud AI Is a Data Security Risk for Local SMBs",
           "item": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#faq",
-      "isPartOf": {
-        "@id": "https://michaelpgoodman.com/blog/cloud-ai-data-risk-sovereign-llm/#webpage"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is a local LLM HIPAA compliant?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No software is HIPAA compliant on its own. Running inference on hardware you control means no outside AI vendor receives PHI, which removes a business-associate relationship and simplifies your posture. Your existing administrative, physical, and technical safeguards still apply."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can small firms afford on-premise AI hardware?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Many pilot workloads run on a single workstation-class GPU. Use a break-even calculation with your own usage numbers to compare against metered cloud spend."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are open-weight models good enough for legal or medical documents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For retrieval, summarization, and drafting with cited sources, current open-weight models perform well when the retrieval layer is built carefully. Test against your own evaluation set before deciding."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens when the internet goes down?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A sovereign stack keeps working on the local network because inference, retrieval, and logging all run inside your boundary."
-          }
         }
       ]
     },
@@ -297,7 +257,8 @@
   <header>
     <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
     <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Why Cloud AI Is a Data Security Risk for Local SMBs (And How On-Premise Sovereign LLMs Fix It)</h1>
-    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-11-01">November 1, 2026</time> · Updated <time datetime="2026-11-04">November 4, 2026</time> · 10 min read</p>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO &amp; AI Systems Architect · Published <time datetime="2026-11-01">November 1, 2026</time> · Updated <time datetime="2026-11-04">November 4, 2026</time> · 10 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
   </header>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white mt-10">
 <h2 id="key-takeaways">Key takeaways</h2>
@@ -449,7 +410,7 @@ AI VLAN firewall policy:
   <div class="sx-foot-inner">
     <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
     <div class="sx-foot-map"><nav aria-label="Footer: Explore"><p class="sx-foot-h">Explore</p><ul><li><a href="/">Home</a></li><li><a href="/pura/">PURAVR Initiative</a></li><li><a href="/agent-atlas/">AgentAtlas (AI Agent Builder)</a></li><li><a href="/about/">About Michael P. Goodman</a></li><li><a href="/biography/">Michael P. Goodman Biography</a></li><li><a href="/services/">Services</a></li><li><a href="/projects/">Michael P. Goodman Projects</a></li><li><a href="/projects/sphere-virtual-lab/">Virtual Lab</a></li><li><a href="/case-study/">Case Study</a></li><li><a href="/blog/">Blog</a></li><li><a href="/insights/">Insights</a></li><li><a href="/media-kit/">Michael P. Goodman Media Kit</a></li><li><a href="/photos/">Michael P. Goodman Photos</a></li><li><a href="/contact/">Contact</a></li></ul></nav><nav aria-label="Footer: Services"><p class="sx-foot-h">Services</p><ul><li><a href="/services/">Sovereign IT &amp; AI Architecture</a></li><li><a href="/services/#secure-local-llm-deployment">Secure Local LLM Deployment</a></li><li><a href="/services/#private-enterprise-rag">Private Enterprise RAG</a></li><li><a href="/services/it-infrastructure-automation/">IT Infrastructure Automation</a></li></ul></nav><nav aria-label="Footer: On the homepage"><p class="sx-foot-h">On the homepage</p><ul><li><a href="/#puravr">PURAVR Spotlight</a></li><li><a href="/#capabilities">Capabilities</a></li><li><a href="/#projects">Michael P. Goodman Projects</a></li><li><a href="/#process">Process</a></li><li><a href="/#about">Michael P. Goodman Biography</a></li><li><a href="/#resume">Michael P. Goodman Resume</a></li></ul></nav><nav aria-label="Footer: Writing &amp; Projects"><p class="sx-foot-h">Writing &amp; Projects</p><ul><li><a href="/blog/">All articles</a></li><li><a href="/insights/">Insights guides</a></li><li><a href="/blog/ai-agent-comparison-and-custom-agent-builder/">AI agent comparison &amp; custom agent builder guide</a></li><li><a href="/blog/shadow-ai-small-business-policy/">Shadow AI and AI use policies for small business</a></li><li><a href="/blog/cloud-ai-data-risk-sovereign-llm/">Why cloud AI is a data risk for local SMBs</a></li><li><a href="/blog/local-business-lead-reactivation/">Lead reactivation for local service businesses</a></li><li><a href="/blog/ai-margin-leak-detection/">AI margin leak detection for SMBs</a></li><li><a href="/blog/local-ai-cloud-gpu-subscriptions-guide/">Local AI vs cloud GPUs vs subscriptions</a></li><li><a href="/blog/ai-transformation-advisor-vs-fractional-cto/">Advisor or fractional CTO?</a></li><li><a href="/blog/private-rag-regulated-industries/">Private RAG for regulated industries</a></li><li><a href="/blog/vmware-alternatives-hyper-v-vs-proxmox/">VMware alternatives: Hyper-V vs Proxmox</a></li><li><a href="/blog/secure-local-llm-deployment/">Secure local LLM deployment</a></li><li><a href="/agent-atlas/">AgentAtlas: AI Agent Matrix &amp; Builder</a></li><li><a href="/pura/">PURAVR: VR, OpenBCI &amp; AI for PURA</a></li><li><a href="/case-study/">Case Study: Project S.P.H.E.R.E.</a></li><li><a href="/projects/sphere-virtual-lab/">SPHERE Virtual Lab</a></li><li><a href="/about/early-entrepreneurial-lessons/">Early entrepreneurial lessons</a></li></ul></nav><nav aria-label="Footer: Connect"><p class="sx-foot-h">Connect</p><ul><li><a href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></li><li><a href="https://www.linkedin.com/in/michaelpgoodman-ny/" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/cssofny2" rel="me noopener">GitHub</a></li><li><a href="https://x.com/MichaelPGoodma1" rel="me noopener">X</a></li><li><a href="https://www.youtube.com/@michaelpgoodman" rel="me noopener">YouTube</a></li><li><a href="https://medium.com/@michael-p-goodman" rel="me noopener">Medium</a></li><li><a href="https://orcid.org/0009-0008-3796-5857" rel="me noopener">ORCID</a></li><li><a href="https://www.crunchbase.com/person/michael-p-goodman" rel="me noopener">Crunchbase</a></li><li><a href="https://www.facebook.com/profile.php?id=61594396594917" rel="me noopener">Facebook</a></li><li><a href="https://spheredesci.org/" rel="noopener">SPHERE Research, LLC</a></li></ul></nav></div>
-    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="/changelog/" title="Site version and changelog">v1.11.2</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
+    <div class="sx-foot-legal"><span>&copy; 2026 Michael P. Goodman &middot; Rochester, NY</span><span><a class="sx-version" href="/changelog/" title="Site version and changelog">v1.12.0</a> &middot; <a href="/sitemap.xml">XML sitemap</a> &middot; <a href="/">michaelpgoodman.com</a></span></div>
   </div>
 </footer>
 </body>

@@ -21,6 +21,7 @@
 - [Projects & Portfolio](https://michaelpgoodman.com/projects/): Portfolio including PURAVR, Project S.P.H.E.R.E., SPHERE Virtual Lab, Fields Of Green website and Property Quote Engine (website created by Michael P. Goodman; portfolio credit only), OpenBCI EEG pipeline, and private AI migrations.
 - [PURAVR Initiative (PURA Syndrome VR, OpenBCI & AI)](https://michaelpgoodman.com/pura/): Fundraising and crowdfunding effort by Michael P. Goodman combining Virtual Reality (VR), non-invasive OpenBCI brain-computer interfaces, and local-first adaptive AI so people with PURA syndrome and severe disabilities can ride roller coasters, explore ocean reefs, sculpt clay, and share virtual worlds with parents and loved ones.
 - [AgentAtlas — AI Agent Comparison & Custom Agent Builder](https://michaelpgoodman.com/agent-atlas/): Free interactive tool comparing 19 leading AI agents across 100% local offline hardware, self-hosted Docker stacks, hybrid local/cloud tools, and cloud SaaS, complete with a side-by-side matrix, Cloud vs. Local GPU TCO break-even calculator, and custom agent setup blueprint builder.
+- [Pricing](https://michaelpgoodman.com/pricing/): Official ElevateAI Academy starting prices (1-on-1 $175/hr, half-day from $1,750/group, full-day from $3,500/group, planned courses waitlist) and scoped-quote fractional CTO / AI systems architecture through CSSNY, B2B, by appointment. Phone 585-868-9996.
 - [Contact](https://michaelpgoodman.com/contact/)
 
 ## Technical articles

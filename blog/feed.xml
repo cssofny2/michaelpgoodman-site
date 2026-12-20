@@ -39,7 +39,7 @@
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
       <dc:creator>Michael P. Goodman</dc:creator>
       <category>multi-agent-automation</category>
-      <description>A multi-agent orchestration guide covering supervisor, router and queue patterns, state, retries, approval gates and failure modes from a working agent board.</description>
+      <description>Multi-agent orchestration guide: supervisor, router and queue patterns, state, retries, approval gates and failure modes from a retired LAN board.</description>
       <enclosure url="https://michaelpgoodman.com/assets/img/insights/multi-agent-orchestration-guide/multi-agent-orchestration-supervisor-network.webp" type="image/webp" length="40968"/>
     </item>
     <item>

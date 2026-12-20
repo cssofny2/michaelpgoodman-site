@@ -10,12 +10,14 @@ Disallow: /staging/
 Disallow: /private/
 Disallow: /_next/
 Disallow: /_cloudflare/
-Crawl-delay: 2
 
 # ==============================================================================
 # AI SEARCH & ANSWER ENGINE CRAWLERS (Explicitly Permitted)
 # Allows indexation for SearchGPT, Perplexity, Claude, and Gemini
 # ==============================================================================
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 

@@ -65,3 +65,9 @@
 
 /assets/video/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/elevateai.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/elevateai.js
+  Cache-Control: public, max-age=0, must-revalidate
