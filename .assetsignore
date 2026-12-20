@@ -13,3 +13,5 @@ docs
 AGENTS.md
 GEMINI.md
 CLAUDE.md
+.vscode
+.mcp.json
