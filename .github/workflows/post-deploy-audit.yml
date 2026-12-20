@@ -3,6 +3,8 @@ name: Cloudflare Pages Post-Deployment Audit
 on:
   # Triggers automatically when Cloudflare Pages finishes a deployment (via deployment_status event)
   deployment_status:
+  schedule:
+    - cron: "41 7 * * 1"  # weekly backstop if deployment_status stops firing
   # Allows manual triggering from the GitHub Actions tab
   workflow_dispatch:
     inputs:
@@ -17,8 +19,8 @@ permissions:
 
 jobs:
   audit:
-    # Only run on successful deployments or manual dispatch
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success')
+    # Only run on successful deployments, manual dispatch, or the weekly schedule
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
