@@ -58,7 +58,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -132,7 +132,11 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "creator": {"@type": "Person", "@id": "https://michaelpgoodman.com/#person", "name": "Michael P. Goodman"},
+        "creator": {
+          "@type": "Person",
+          "@id": "https://michaelpgoodman.com/#person",
+          "name": "Michael P. Goodman"
+        },
         "creditText": "Michael P. Goodman",
         "copyrightNotice": "© 2026 Michael P. Goodman",
         "license": "https://michaelpgoodman.com/",
@@ -185,51 +189,6 @@
         "name": "Secure Local LLM Deployment",
         "url": "https://michaelpgoodman.com/services/#secure-local-llm-deployment"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is IT infrastructure automation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is the practice of replacing repetitive manual administration, such as account provisioning, server health checks, patch reporting, and ticket routing, with scripted and monitored workflows. Done well, it reduces errors, shortens response times, and gives skilled staff time back for project work."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it safe to let AI touch Active Directory?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only with strict guardrails. My designs start read-only, use dedicated least-privilege service accounts, require human approval before any change is applied, and log every action. AI proposes and explains. A person or a tested script with a narrow scope executes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can the AI run without sending our tickets and directory data to the cloud?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Helpdesk and directory data can be processed by a local language model on your own hardware, so ticket text, usernames, and configuration details never reach a public AI service. See the Project S.P.H.E.R.E. case study for the architecture."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where should we start?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Start with one high-volume, low-risk workflow, usually stale account reporting or ticket triage. A pilot of that size proves the value, exposes your real data quality, and builds trust in the approach before anything touches production changes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you replace our IT staff?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. The goal is to remove repetitive work and leave your people with the judgment calls. Every automation I deliver comes with documentation and a runbook so your own team owns it."
-          }
-        }
-      ]
     },
     {
       "@type": "ProfessionalService",

@@ -63,7 +63,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -161,7 +161,8 @@
           "name": "The HIPAA Security Rule",
           "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html"
         }
-      ]
+      ],
+      "image": "https://michaelpgoodman.com/assets/og/og-blog-private-rag-regulated-industries.webp"
     },
     {
       "@type": "WebPage",
@@ -197,51 +198,6 @@
           "position": 3,
           "name": "Private RAG for Regulated Industries",
           "item": "https://michaelpgoodman.com/blog/private-rag-regulated-industries/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the difference between RAG and fine-tuning?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "RAG retrieves relevant passages from your documents at question time and gives them to the model, so answers can cite current sources and you can change or delete documents without retraining. Fine-tuning changes the model's weights using training data, which makes individual facts harder to update or remove. For document question answering in regulated settings, RAG is usually the easier approach to control and audit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is a private RAG system automatically HIPAA compliant?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Compliance depends on how the whole system and your organization handle protected health information, including policies, agreements, access control, audit logging, and risk analysis. A private deployment removes the outside AI provider from the data path, but you still have to implement and document the safeguards. Confirm requirements with your compliance counsel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can RAG leak documents a user should not see?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, if permissions are not enforced at retrieval time. If the retrieval service returns chunks without checking the user's access, the model can quote them. Store each document's access list with its chunks and apply it as a hard filter in the vector query, before any text reaches the model."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do embeddings contain sensitive data?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "They can. Embeddings are derived from your text, and research has shown that information can sometimes be inferred or reconstructed from them. Vector stores also typically hold the original chunk text. Protect the vector store with the same encryption, authentication, and retention rules as the source documents."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What hardware does a private RAG system need?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the model size, the number of concurrent users, and the volume of documents. The main resources are GPU memory for the language model, memory and storage for the vector index, and CPU capacity for ingestion. Size it from a pilot with your real documents and real questions rather than from a generic estimate."
-          }
         }
       ]
     },
@@ -295,7 +251,8 @@
   <header>
     <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
     <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Private RAG for Regulated Industries: Architecture and Security Guide</h1>
-    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-19">October 19, 2026</time> · Updated <time datetime="2026-10-19">October 19, 2026</time> · 8 min read</p>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO &amp; AI Systems Architect · Published <time datetime="2026-10-19">October 19, 2026</time> · Updated <time datetime="2026-10-19">October 19, 2026</time> · 8 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
   </header>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
 <p><strong>A private RAG system answers questions from your own documents using a language model that runs entirely inside your security boundary. Documents, embeddings, prompts, and answers never reach a third-party API. For law, healthcare, and finance, the hard part is not the model. It is making sure the system only retrieves what each user is allowed to see, and proving it afterward.</strong></p>

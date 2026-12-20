@@ -276,14 +276,6 @@ def jsonld() -> str:
             "sameAs": ["https://spheredesci.org/", "https://www.crunchbase.com/organization/sphere-research-llc", "https://www.facebook.com/SPHEREDesci", "https://x.com/spheredesci"],
             "founder": {"@id": PERSON},
         },
-        {
-            "@type": "FAQPage",
-            "@id": f"{URL}#faq",
-            "isPartOf": {"@id": f"{URL}#webpage"},
-            "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ
-            ],
-        },
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
@@ -299,7 +291,7 @@ def chrome():
     return header, footer
 
 
-BODY = """<main>
+BODY = """<main id="main">
 <article>
 
 <section class="page-hero">
@@ -669,6 +661,7 @@ def render() -> str:
   <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="{SITE}/blog/feed.xml">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 """
     return head + header + "\n" + body + "\n" + footer + "\n</body></html>\n"
 

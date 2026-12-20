@@ -239,6 +239,22 @@ def check_page(path: Path, errors: list[str]) -> None:
     if "Agent Board" in raw and "Active Infrastructure" in raw and "filter-btn" not in raw.split("Active Infrastructure")[0][-200:]:
         errors.append(f"{rel}: Agent Board claimed active (retired Dec 17, 2026)")
 
+    # 2026 Google SEO guidelines guards (2026-12-20): no FAQPage schema
+    # chasing (rich result deprecated 2026-05-07), canonical title only,
+    # Fields Of Green website-creator credit only, public phone only.
+    if '"@type": "FAQPage"' in raw or '"@type":"FAQPage"' in raw:
+        errors.append(f"{rel}: FAQPage schema present (deprecated rich result; keep visible FAQ as content only)")
+    for title in re.findall(r'"jobTitle":\s*"([^"]+)"', raw):
+        if title != "Fractional CTO & AI Systems Architect":
+            errors.append(f"{rel}: non-canonical jobTitle {title!r}")
+    if "#fieldsofgreen" in raw:
+        errors.append(f"{rel}: Fields Of Green schema affiliation (website-creator credit only)")
+    for phone in re.findall(r'"telephone":\s*"([^"]+)"', raw):
+        if phone != "+1-585-868-9996":
+            errors.append(f"{rel}: non-public telephone in schema {phone!r}")
+    if "<main" in raw and "Skip to main content" not in raw:
+        errors.append(f"{rel}: missing skip link")
+
     duplicates = sorted({value for value in parser.ids if parser.ids.count(value) > 1})
     for value in duplicates:
         errors.append(f"{rel}: duplicate id {value!r}")

@@ -82,7 +82,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -120,7 +120,11 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "creator": {"@type": "Person", "@id": "https://michaelpgoodman.com/#person", "name": "Michael P. Goodman"},
+        "creator": {
+          "@type": "Person",
+          "@id": "https://michaelpgoodman.com/#person",
+          "name": "Michael P. Goodman"
+        },
         "creditText": "Michael P. Goodman",
         "copyrightNotice": "© 2026 Michael P. Goodman",
         "license": "https://michaelpgoodman.com/",
@@ -172,47 +176,6 @@
           "position": 2,
           "name": "AgentAtlas",
           "item": "https://michaelpgoodman.com/agent-atlas/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://michaelpgoodman.com/agent-atlas/#faq",
-      "isPartOf": {
-        "@id": "https://michaelpgoodman.com/agent-atlas/#webpage"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Which AI agents can run 100% locally on my own hardware?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Open-source agents and frameworks such as OpenClaw, Hermes Agent, OpenHands, Cline/Aider, n8n, Dify, CrewAI, LangGraph, Browser Use, and Goose can run entirely on your own hardware when paired with local model runners like Ollama, LM Studio, or vLLM—keeping prompts and files off third-party clouds."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between a hybrid AI agent and a 100% local agent?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A hybrid agent (such as Claude Code, Cursor, GitHub Copilot Agent, or Gemini CLI) runs a local app or CLI on your workstation to read files and execute commands, while sending prompts and context to a vendor cloud model. A 100% local agent runs both the orchestration layer and the LLM weights on hardware you control."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When does buying local AI hardware beat paying for cloud agent subscriptions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For a single light user, a $20/month cloud plan is usually cheaper upfront. Once you have a small team paying for multiple pro seats, heavy API token usage, or strict privacy requirements for client files, a dedicated local GPU workstation or Mac Studio typically breaks even in 6 to 18 months."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does AgentAtlas send my configuration or data to a server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. AgentAtlas runs entirely in your browser as a static client-side application. Your filter selections, TCO calculator inputs, and custom agent blueprints stay locally in your browser session."
-          }
         }
       ]
     }

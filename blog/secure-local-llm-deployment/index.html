@@ -66,7 +66,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -183,7 +183,11 @@
       "width": 1600,
       "height": 900,
       "caption": "Isolated on-premises LLM inference server behind a reverse proxy with outbound internet blocked",
-      "creator": {"@type": "Person", "@id": "https://michaelpgoodman.com/#person", "name": "Michael P. Goodman"},
+      "creator": {
+        "@type": "Person",
+        "@id": "https://michaelpgoodman.com/#person",
+        "name": "Michael P. Goodman"
+      },
       "creditText": "Michael P. Goodman",
       "copyrightNotice": "© 2026 Michael P. Goodman",
       "license": "https://michaelpgoodman.com/",
@@ -226,51 +230,6 @@
           "position": 3,
           "name": "Secure Local LLM Deployment",
           "item": "https://michaelpgoodman.com/blog/secure-local-llm-deployment/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is a local LLM more secure than a cloud LLM API?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not automatically. A local deployment reduces third-party data exposure, but security depends on your network controls, authentication, patching, and logging. A misconfigured local server can be less secure than a well-run hosted service."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Ollama include authentication?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The standard Ollama server does not provide user-level authentication. Keep it bound to loopback and place an authenticating reverse proxy in front of it for any remote access."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What hardware does a secure local LLM deployment need?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Requirements depend on model size and quantization. The main constraints are GPU memory for the model plus context cache, and system RAM for any offloaded layers. Size hardware from the model's published memory requirements and your concurrency target."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can a local LLM run fully air-gapped?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Transfer verified model files and updates on controlled media or through a one-way staging process, and disable all runtime network lookups so nothing attempts to reach the internet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are GGUF and safetensors files safe to load?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "They are data-oriented formats that do not rely on arbitrary code execution during loading, unlike pickle-based checkpoints. You should still verify hashes and sources, and keep parsers and runtimes patched."
-          }
         }
       ]
     },
@@ -324,7 +283,8 @@
   <header>
     <p class="font-mono text-sm uppercase tracking-widest text-accent">Private AI infrastructure</p>
     <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Secure Local LLM Deployment: Enterprise Hardening Guide</h1>
-    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-18">October 18, 2026</time> · Updated <time datetime="2026-10-18">October 18, 2026</time> · 11 min read</p>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO &amp; AI Systems Architect · Published <time datetime="2026-10-18">October 18, 2026</time> · Updated <time datetime="2026-10-18">October 18, 2026</time> · 11 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
   </header>
   <figure class="my-8">
     <picture>

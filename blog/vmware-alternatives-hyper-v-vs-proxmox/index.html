@@ -63,7 +63,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -156,7 +156,8 @@
           "name": "Failover Clustering in Windows Server and Azure Local (Microsoft Learn)",
           "url": "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview"
         }
-      ]
+      ],
+      "image": "https://michaelpgoodman.com/assets/og/og-blog-vmware-alternatives-hyper-v-vs-proxmox.webp"
     },
     {
       "@type": "WebPage",
@@ -192,51 +193,6 @@
           "position": 3,
           "name": "Moving Off VMware: Hyper-V vs Proxmox for Small Business",
           "item": "https://michaelpgoodman.com/blog/vmware-alternatives-hyper-v-vs-proxmox/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is Proxmox VE a good VMware alternative for a small business?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It can be, especially for teams with Linux skills and mixed Windows and Linux workloads. It includes clustering, several storage options, integrated backup, and an import path for VMware ESXi virtual machines. Confirm that your applications, backup software, and monitoring tools support it before you commit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Hyper-V free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Hyper-V is included as a role in Windows Server, so there is no separate hypervisor purchase, but you still need Windows Server licensing for the hosts and for Windows guests. Licensing rules are detailed, so confirm your situation with Microsoft or a licensing specialist."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does a VMware migration take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the number of virtual machines, their size, and how much testing each needs. A small environment can often move in a few weeks when migrated in waves, with the preparation (inventory, target build, backup testing) taking longer than the transfers themselves."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you migrate without downtime?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Some tools support live or near-live import, but most small-business migrations plan a short outage per system in a maintenance window. Downtime is predictable and controllable if you rehearse with a pilot VM and keep the source machine for rollback."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need to reinstall the operating system in each VM?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Usually not. You typically convert or import the disk, then remove VMware Tools and install the new platform's guest drivers. Test boot, storage, and network behavior on a pilot VM before migrating anything important."
-          }
         }
       ]
     },
@@ -290,7 +246,8 @@
   <header>
     <p class="font-mono text-sm uppercase tracking-widest text-accent">Virtualization and infrastructure</p>
     <h1 class="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">Moving Off VMware: Hyper-V vs Proxmox for Small Business</h1>
-    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Published <time datetime="2026-10-19">October 19, 2026</time> · Updated <time datetime="2026-10-19">October 19, 2026</time> · 6 min read</p>
+    <p class="mt-5 text-sm text-muted">By <a class="text-slate-300 underline underline-offset-4 hover:text-accent" href="/about/">Michael P. Goodman</a> · Fractional CTO &amp; AI Systems Architect · Published <time datetime="2026-10-19">October 19, 2026</time> · Updated <time datetime="2026-10-19">October 19, 2026</time> · 6 min read</p>
+    <p class="mt-2 text-sm text-muted">AI-assisted draft, edited and fact-checked by Michael P. Goodman.</p>
   </header>
   <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-white prose-a:text-accent prose-strong:text-white">
 <p><strong>For most small businesses leaving VMware, the real choice is between Microsoft Hyper-V and Proxmox VE. Hyper-V fits Windows-centric shops that already own Windows Server licensing and want familiar tooling. Proxmox VE fits teams comfortable with Linux who want one open-source platform for virtual machines, containers, clustering, and backup. Either can replace a small VMware estate if you inventory first, test restores, and keep a rollback path during cutover.</strong></p>

@@ -589,16 +589,9 @@ def breadcrumb_node(url: str, crumbs: list[tuple[str, str | None]]) -> dict:
     }
 
 
-def faq_node(url: str, faqs: list[dict]) -> dict:
-    return {
-        "@type": "FAQPage",
-        "@id": f"{url}#faq",
-        "mainEntity": [
-            {"@type": "Question", "name": f["question"],
-             "acceptedAnswer": {"@type": "Answer", "text": strip_md(f["answer"])}}
-            for f in faqs
-        ],
-    }
+def faq_node(url: str, faqs: list[dict]):
+    # FAQPage schema intentionally not emitted (deprecated rich result).
+    return None
 
 
 def faq_html(faqs: list[dict]) -> str:
@@ -826,8 +819,7 @@ def render_article(chrome: Chrome, a: dict, hubs: dict, hub_emitted: set[str]) -
         },
         breadcrumb_node(url, crumbs),
     ]
-    if a.get("faq"):
-        graph.append(faq_node(url, a["faq"]))
+    # Visible FAQ only; no FAQPage schema (deprecated rich result).
     graph.append(PROFESSIONAL_SERVICE)
 
     article_meta = (
@@ -903,8 +895,6 @@ def hub_graph(url: str, h: dict, crumbs, page_type: str = "CollectionPage") -> l
         },
         breadcrumb_node(url, crumbs),
     ]
-    if h.get("faq"):
-        graph.append(faq_node(url, h["faq"]))
     graph.append(PROFESSIONAL_SERVICE)
     return graph
 

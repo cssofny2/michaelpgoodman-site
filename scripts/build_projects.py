@@ -247,16 +247,8 @@ def page_shell(p: dict, main_html: str) -> str:
         },
     ]
     graph += p.get("entities", [])
-    if p.get("faqs"):
-        graph.append(
-            {
-                "@type": "FAQPage",
-                "@id": f"{url}#faq",
-                "mainEntity": [
-                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faqs"]
-                ],
-            }
-        )
+    # Visible FAQs stay as page content; FAQPage schema is not emitted
+    # (Google FAQ rich results deprecated 2026-05-07; no schema chasing).
     graph.append(PROFESSIONAL_SERVICE)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
     og_alt = f"{p['og_title']} — Michael P. Goodman"

@@ -122,3 +122,9 @@ body.elevateai .ea-cta a[href^="tel:"]{background:rgba(30,41,59,.8);border:1px s
 @media(prefers-reduced-motion:reduce){body.elevateai *,body.elevateai *::before,body.elevateai *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 html:has(body.elevateai){scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html:has(body.elevateai){scroll-behavior:auto}}
+
+/* SEO/a11y pass 2026-12-20: skip link, visible focus, reduced motion */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;z-index:100;padding:.5rem 1rem;background:#ffb454;color:#1a0f02;border-radius:.375rem}
+:focus-visible{outline:3px solid #ffb454;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

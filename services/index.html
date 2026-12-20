@@ -58,7 +58,7 @@
       "familyName": "Goodman",
       "image": "https://michaelpgoodman.com/michael-p-goodman.jpg",
       "url": "https://michaelpgoodman.com/",
-      "jobTitle": "Technology Architect, AI Infrastructure & Managed Services Consultant",
+      "jobTitle": "Fractional CTO & AI Systems Architect",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rochester",
@@ -94,9 +94,6 @@
             "https://www.facebook.com/SPHEREDesci",
             "https://x.com/spheredesci"
           ]
-        },
-        {
-          "@id": "https://michaelpgoodman.com/#fieldsofgreen"
         }
       ],
       "mainEntityOfPage": "https://michaelpgoodman.com/about/",
@@ -146,7 +143,11 @@
       "dateModified": "2026-10-19T14:50:00-04:00",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "creator": {"@type": "Person", "@id": "https://michaelpgoodman.com/#person", "name": "Michael P. Goodman"},
+        "creator": {
+          "@type": "Person",
+          "@id": "https://michaelpgoodman.com/#person",
+          "name": "Michael P. Goodman"
+        },
         "creditText": "Michael P. Goodman",
         "copyrightNotice": "© 2026 Michael P. Goodman",
         "license": "https://michaelpgoodman.com/",
@@ -248,51 +249,6 @@
         "addressRegion": "NY",
         "addressCountry": "US"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is sovereign IT and AI architecture?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It is a design approach in which your sensitive data, your AI models, and the infrastructure that runs them stay under your control. Prompts, documents, embeddings, and logs are processed on systems you own or dedicate to your organization, and no public AI API sits in the data path."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why not simply use a public AI service with a privacy agreement?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For many organizations a contract is enough. For firms that handle privileged legal files, protected health information, or nonpublic financial records, a contractual promise still leaves a third party processing the data. A local deployment removes that third party, which simplifies your risk analysis and your conversations with clients, auditors, and counsel."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does this make us compliant with HIPAA, GLBA, or attorney-client privilege rules?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No architecture makes an organization compliant by itself. Compliance depends on your policies, your people, and the determinations of your counsel and auditors. A sovereign design removes a major category of exposure and gives you the technical controls, logging, and documentation those reviewers ask for."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What hardware does a private local LLM need?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It depends on the model size, the number of concurrent users, and the response speed you need. Small teams often start with a single workstation-class GPU server. Larger deployments use multiple GPUs or dedicated nodes. Every engagement begins with a sizing assessment so you buy what the workload requires and no more."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you work with organizations outside Rochester, New York?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Michael P. Goodman is based in Rochester, NY and works remotely with clients in regulated industries. Hardware installation can be done by your team or a local partner under a documented build specification."
-          }
-        }
-      ]
     }
   ]
 }
@@ -488,7 +444,8 @@
   </div>
 </section>
     <p class="mx-auto max-w-6xl px-6 pb-10 text-slate-300">Background reading for these engagements: the <a class="text-accent underline underline-offset-4" href="/insights/private-ai/">private AI guides</a> and <a class="text-accent underline underline-offset-4" href="/insights/fractional/">fractional architecture notes</a>.</p>
-  </main>
+  <p>See <a href="/pricing/">official pricing and how engagements are quoted</a>.</p>
+</main>
 <footer class="sx-footer" aria-label="Site map">
   <div class="sx-foot-inner">
     <div class="sx-foot-brand"><a class="sx-brand" href="/" aria-label="Michael P. Goodman home"><img src="/assets/img/mpg-logo.svg" alt="Michael P. Goodman" width="515" height="190"></a><p>Sovereign IT and AI architecture for organizations that cannot send sensitive data to public cloud APIs. Rochester, New York, serving clients remotely.</p></div>
