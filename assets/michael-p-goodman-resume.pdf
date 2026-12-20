@@ -1,93 +1,119 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<<
-/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<<
-/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<<
-/PageMode /UseNone /Pages 8 0 R /Type /Catalog
->>
+<< /Length 4582 >>
+stream
+BT /F2 22 Tf 54 738 Td (Michael P. Goodman) Tj ET
+BT /F2 13 Tf 54 710 Td (Fractional CTO & AI Systems Architect) Tj ET
+BT /F1 9.5 Tf 54 691 Td (Rochester, NY \267 Remote-first \267 info@michaelpgoodman.com \267 585-868-9996 \267 michaelpgoodman.com \267) Tj ET
+BT /F1 9.5 Tf 54 678 Td (github.com/cssofny2) Tj ET
+BT /F2 11.5 Tf 54 651 Td (PROFILE) Tj ET
+BT /F1 9.5 Tf 54 634 Td (Technology architect, systems problem-solver, and entrepreneur with 28+ years in IT and 20+ years in) Tj ET
+BT /F1 9.5 Tf 54 621 Td (business, turning ambiguous technical problems into resilient, functioning systems. Work spans) Tj ET
+BT /F1 9.5 Tf 54 608 Td (infrastructure engineering, software automation, artificial intelligence, and hands-on operational) Tj ET
+BT /F1 9.5 Tf 54 595 Td (recovery. President of Computer Service Specialists of New York, LLC in Rochester since 2014) Tj ET
+BT /F1 9.5 Tf 54 582 Td (\(2014-present\), and founder of SPHERE Research, LLC. Particularly interested in remote senior roles and) Tj ET
+BT /F1 9.5 Tf 54 569 Td (fractional engagements involving infrastructure architecture, AI deployment, automation, security-minded) Tj ET
+BT /F1 9.5 Tf 54 556 Td (systems design, and technical troubleshooting.) Tj ET
+BT /F2 11.5 Tf 54 529 Td (CORE TECHNICAL STACK) Tj ET
+BT /F1 9.5 Tf 66 511 Td (- Frontend & 3D: React, TypeScript, HTML5/CSS3, Tailwind CSS, Three.js, WebGL, HTML5 Canvas, D3.js,) Tj ET
+BT /F1 9.5 Tf 66 498 Td (  Leaflet.js, Web Audio API / Tone.js) Tj ET
+BT /F1 9.5 Tf 66 482 Td (- Backend & Data: Python, FastAPI, PostgreSQL 16 \(pgvector\), NATS JetStream, LiveKit, REST/RSS) Tj ET
+BT /F1 9.5 Tf 66 469 Td (  Pipelines, LocalStorage/JSON/CSV) Tj ET
+BT /F1 9.5 Tf 66 453 Td (- AI & Compute: Multi-Agent Orchestration \(LangGraph\), RAG Pipelines, Gemini API, Claude, Ollama,) Tj ET
+BT /F1 9.5 Tf 66 440 Td (  SGLang, RunPod NVIDIA B200 Burst Compute, MCTS) Tj ET
+BT /F1 9.5 Tf 66 424 Td (- Cloud & Ops: Cloudflare Pages & DNS, GitHub Actions/Webhooks, Vercel, Microsoft 365 Admin) Tj ET
+BT /F1 9.5 Tf 66 411 Td (  \(MX/SPF/DKIM/DMARC\), Windows 11 Pro \(OpenSSH\), Ubuntu Linux) Tj ET
+BT /F1 9.5 Tf 66 395 Td (- SEO & Standards: Programmatic SEO, Schema.org JSON-LD Knowledge Graphs, EXIF/IPTC Metadata) Tj ET
+BT /F1 9.5 Tf 66 382 Td (  Automation, WCAG 2.2 AA/AAA Accessibility, Lighthouse CI) Tj ET
+BT /F2 11.5 Tf 54 355 Td (SELECTED PROJECTS \227 FEATURED) Tj ET
+BT /F2 10 Tf 54 331 Td (S.P.H.E.R.E. Control Room \227 Live, v2.1.0 \227 React, TypeScript, Three.js, Vite \267 lab.spheredesci.org) Tj ET
+BT /F1 9.5 Tf 54 316 Td (Interactive 3D metrology lab modeling the planned SPHERE Research, LLC twin-platform acoustic-resonance) Tj ET
+BT /F1 9.5 Tf 54 303 Td (experiment around a thin hollow copper sphere \(101.6 mm OD, 1.5875 mm wall; ~21 kHz estimated breathing) Tj ET
+BT /F1 9.5 Tf 54 290 Td (mode\), with 3D SLDV and Keysight E5080B VNA instrumentation, Protocol LOC-1 controls, and telemetry) Tj ET
+BT /F1 9.5 Tf 54 277 Td (overlays. Planned apparatus; no experimental results claimed.) Tj ET
+BT /F2 10 Tf 54 255 Td (4-Workstation LAN Agent Board of Directors \227 Retired Dec 17, 2026, archived \227 LangGraph,) Tj ET
+BT /F2 10 Tf 54 242 Td (PostgreSQL pgvector, NATS JetStream, LiveKit, RunPod NVIDIA B200) Tj ET
+BT /F1 9.5 Tf 54 227 Td (Retired and archived Dec 17, 2026. Former distributed multi-agent control plane across a 4-workstation) Tj ET
+BT /F1 9.5 Tf 54 214 Td (LAN: Manager service on Ubuntu with LangGraph, PostgreSQL with pgvector, NATS JetStream messaging,) Tj ET
+BT /F1 9.5 Tf 54 201 Td (LiveKit real-time voice/media, and a RunPod NVIDIA B200 burst gate; tiered hybrid compute routing) Tj ET
+BT /F1 9.5 Tf 54 188 Td (\(local, subscription cloud, burst GPU\).) Tj ET
+BT /F2 10 Tf 54 166 Td (NeuroBridge for PURA \(PURAVR\) \227 Live, v1.1.0 \227 OpenBCI, BrainFlow, LSL, Unity VR/AR, WCAG 2.2 AAA) Tj ET
+BT /F2 10 Tf 54 153 Td (\267 michaelpgoodman.com/pura) Tj ET
+BT /F1 9.5 Tf 54 138 Td (Public education, clinical hub, and capital-raising platform for an OpenBCI, VR/AR, and AI assistive) Tj ET
+BT /F1 9.5 Tf 54 125 Td (system for PURA syndrome. WCAG 2.2 AA/AAA seizure-safe controls, 5 WebXR prototypes, hero video self-) Tj ET
+BT /F1 9.5 Tf 54 112 Td (hosted under 25 MB.) Tj ET
+BT /F2 10 Tf 54 90 Td (Fields Of Green Website & AI Property Quote Engine \227 Live, v1.0.0 \227 FastAPI, JavaScript,) Tj ET
+BT /F2 10 Tf 54 77 Td (Geocoding, Local SEO \267 fieldsofgreenrochester.com) Tj ET
+BT /F1 9.5 Tf 54 62 Td (Website-creator credit only \(no ownership or affiliation\): created the website for Fields Of Green, a) Tj ET
+endstream
 endobj
 7 0 obj
-<<
-/Author (Michael P. Goodman) /CreationDate (D:20261205180357+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261205180357+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Michael P. Goodman \204 Resume) /Trapped /False
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<<
-/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
->>
+<< /Length 2982 >>
+stream
+BT /F1 9.5 Tf 54 738 Td (Rochester, NY landscaping company, including an instant AI-powered property quote calculator with) Tj ET
+BT /F1 9.5 Tf 54 725 Td (verified address geocoding, parcel data lookup, server-side pricing, and local SEO for regional lead) Tj ET
+BT /F1 9.5 Tf 54 712 Td (generation.) Tj ET
+BT /F2 11.5 Tf 54 685 Td (MORE SELECTED WORK) Tj ET
+BT /F1 9.5 Tf 66 667 Td (- AI Model Compass \(v3.0.0, Prototype\) \227 300-model AI directory and workflow architect across 10) Tj ET
+BT /F1 9.5 Tf 66 654 Td (  categories, with task-to-model matching and JSON/CSV import/export.) Tj ET
+BT /F1 9.5 Tf 66 638 Td (- Stack & Hardware Configurator \(v2.0.0, Prototype\) \227 Enterprise control interface for a FastAPI,) Tj ET
+BT /F1 9.5 Tf 66 625 Td (  PostgreSQL 16, and RunPod NVIDIA B200 SGLang backend, with a DAG planner and B200 telemetry.) Tj ET
+BT /F1 9.5 Tf 66 609 Td (- Agent Stack Builder \(v2.0.0, Prototype\) \227 Workbench for designing and auditing multi-tool AI stacks,) Tj ET
+BT /F1 9.5 Tf 66 596 Td (  with an MCP schema builder and subscription ROI optimizer.) Tj ET
+BT /F1 9.5 Tf 66 580 Td (- CERN Digital Twin Simulator \(v1.2.0, Prototype\) \227 3D digital twin of CERN accelerator and detector) Tj ET
+BT /F1 9.5 Tf 66 567 Td (  operations: state-machine transitions, collision visualization, IT/OT network modeling.) Tj ET
+BT /F1 9.5 Tf 66 551 Td (- 3D Quantum Sandbox \(v3.0.0, Prototype\) \227 3D quantum physics workbench with multi-scale zoom \(10^-35) Tj ET
+BT /F1 9.5 Tf 66 538 Td (  m to 10^15 m\), QCD confinement, and Bell tests.) Tj ET
+BT /F1 9.5 Tf 66 522 Td (- SPHERE Research, LLC Infrastructure \(Live\) \227 Microsoft 365 mail flow \(MX/SPF/DKIM/DMARC\), Cloudflare) Tj ET
+BT /F1 9.5 Tf 66 509 Td (  DNS, and GitHub-to-Zenodo/ORCID DOI-backed open-science publishing.) Tj ET
+BT /F1 9.5 Tf 66 493 Td (- Panton Bros, LLC Digital Platform \(Live, v1.0.0\) \227 Custom commercial website, visual identity, and) Tj ET
+BT /F1 9.5 Tf 66 480 Td (  local SEO for a Rochester, NY business. pantonbro.com) Tj ET
+BT /F1 9.5 Tf 66 464 Td (- 911 & Police Scanner Dispatch Hub \(v1.0.0, Prototype\) \227 Real-time civic monitoring dashboard: live) Tj ET
+BT /F1 9.5 Tf 66 451 Td (  Monroe County 911 RSS feeds, Leaflet.js mapping, Web Audio scanning.) Tj ET
+BT /F2 11.5 Tf 54 424 Td (AVAILABILITY) Tj ET
+BT /F1 9.5 Tf 54 407 Td (W-2 Senior / Principal Architecture roles \267 1099 / Corp-to-Corp subcontracting \267 Fixed-scope rapid) Tj ET
+BT /F1 9.5 Tf 54 394 Td (prototyping \(1\2262 week MVPs\). Rochester, NY \227 remote / hybrid.) Tj ET
+BT /F2 11.5 Tf 54 367 Td (CREDENTIALS & OPEN SCIENCE) Tj ET
+BT /F1 9.5 Tf 54 350 Td (MCSE+I \267 ITIL \267 A+ \267 Network+ \267 Windows Server \267 Ubuntu \267 Docker \267 Python \267 ORCID 0009-0008-3796-5857 \267) Tj ET
+BT /F1 9.5 Tf 54 337 Td (OSF osf.io/5b6mj \267 SPHERE Research, LLC \227 spheredesci.org) Tj ET
+BT /F1 9.5 Tf 54 322 Td (Full portfolio \(26 projects\): michaelpgoodman.com/portfolio/) Tj ET
+endstream
 endobj
 9 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2625
->>
-stream
-Gatm<CNJ3%')h6*d@X<I(PF%TL>Al3'bB'O@(;"P\Q/VaL]Jib2!dbbjo5*>,9ai\i-!1^fdOb^FSG%OBj#!+a%HAX!E!W!jVs+/RjN3^W^`7#IHjS1rc;Z<G1Pq\]XA_J!sc&JR!&>=VUqGTEJ;T;rVa5T^tgp%VS:e[D_;HO[q+9lO[6HSc2nc1V9)N%r(RRt"$`smRoV0:`U+Cg]2d=(*qVDVAu04rACsW*C=]*4[979%TGePkiEWW9<f%V?MAOD!Oh6T^*^oXSS0XC$MhMS];;P3hgl!iO<Ne>Wl=JLE`@?5R;WA45LXiG$Xk6a%9+FBiOWOOuB,f$(*ls_8k!DLV[N`T!r-+62[p!=X)4h8BDek>9l+5RsRE^%@><0/M2la(nnM6Ntos,B&EZT,cpC+KOK.Yg8p\sFtguI.i0Kg=N[FmBQ4Se'0]X1T6BNS:*YhFeI)?PW?G^.^'G;#F^X'U9Tg@[(UF%9D:'Ml6J%&GTn>@Mlj'IhbTdn7`]c\#+@rO$f!$YRDq=Rh[9+\reh!'](q^XJK)'u@H1S#!Z4o4W!06mC\h<89PEOW00s5qJC\73[qO@]bIUR%Fc:-Y#`*8&?&R>,6EVH9/A)_4?;bI@'4874T/=rPs`q72M'.'t,1e,=(5t_maHS-nn<5@P0bDiK200?S$Hcn]]i9r^8'nP?`*m*l'\Q4UFNb#*$!A1[%>L:2LlM&gRIf>ci_#pL;qnf@Pp/NqC%U^7dd!iW*V`2)JBjD;0_V@(1",<SX`Wo+IZEJ",`#o[]EoVpa(hLke;H;UX`jeorb[=EloEJHT3H!(q!feo7L@n.f2TpZFtV``Kn0"tB2bBLU]LP_cfF5_LqB&=<^I%"KnG%(q3o@jMeu2-NTi6b;e_JD95LUf2V"ma@oc^3f4SSNaRtVu:R@ZjG+p.'OA%VX'YCUWg"#FI"u9WHtSQ)n"]MC/\%abhq&nY_`]G9#AoimL*#UB2qAXK$]DJ0oW2[VN<]JVb3gj@Eb-7r5j-$>u-:lT'n"YI]_CKh$V`$n2G;FiP50F;K6UPN/I7u:N--BXjgtARUNI"dGO?OU<hNJkAe3X/SZUX3MRX\Bd,omd9/86,N/P@?sCkPQ/UG*0tWB\Zh[b>NjeIUB?^l`%5o#:,boUX\GJd'\(Kl\C9^7V8bMurD:=o_FO+G5-'e^'lAINL&FdZKlV>T4f;4U3EF0O2,CCg.bJaq3naa@TI"]h;/g/k%57(09LbF%q]*p%sHkMs%`/d@/=m1H!<,(I<MDC:[ZZ'obfP7CZ*':W"@*pPr[1\^MT^B'rL)N#CI29%2\[VFr!RPg!NoZ-?T6d'"6S7%LWKh,uZa7&1KD*6sJ8k0,che0)gV-@'^^aH/;^;OV;EN"Y?Ac,hDio*J\&]-_8or/#,BEca`-2NN2si%k)2X;ErX6e2ETM0^Qj?JZh-R'YYE:UChKqY_$\KO4GB?dO4S/j>cG1=,[?&%sU<$&^*(Ls5nDJ9)6eB$#hgLt@@@SGB_W8Iub!Z,kTQ[q7R-M]T>"m2tKDX,tK9?V]!o7$CJdMcQ`,rd'$(Z/jQhh_K#j'(hZN[6`\q,/$8+3>1)bo$Ci%^]AQ*Z'`e>^3lOT[RUX5fEba+<hEYV7d8To-=j\h'-q:.`C'h)f'74aqle)3(2,Y<Kd^d4I:+6+6+a.!!S<$p/mg,[%='9'=BBbZF,\r@/l[eV_%I`FDZLh_9\?h>A7)i-,"Rp8$Fd0^a9M\JQj`CV&akPAfLLq9GID@G.Q6\_i6+@q=@4?"8h#PShb_l%9_JEt/o44eP>]gTV)B<U(ui$JC^Yc25k^T0V\I;9ENM,?c\8+[OL<Tk!GpPrNm69"Xm<Kr(^#X/;\.%Uqd+f66Gi"):[UB=^tok[1;Y"hS6lYIhQ*GmI3:)rSE&Z687^;U=8gb[^_`Dsl??aVC1'AX7ntC-#+FKSZlQ0Yau,?BPGEBel(@=XG.pTSV@k4Jc<UJSud(&_*qN%C8K!O,gp`"Bfg(>tQ8KA*LfqrF*;@p6E0=.__S4(a6DtDbGCInC]^GL[Nm(*RJ`>WLSEQOI)2pBjb>Y`q/>&;-,@6aXPC!U;$4i=]90/PWq=+FG*838X.2]PBlThbD.>pdj:m;>%b]nhj9DG:C`2[2;aUj9,-Sa=2'WmeYmu):ulWp[SD$#\LB7-o^!<g'I:(GpHPd-(*_sa#K.<Ge^ES+\Gr3&$ZQ;XRSAMtN-?j+%E&?<q^=KLMWpFJ(a50=Lb87dS"k[Z6,^efi3\f3<Y"muY\YRp(Q^1A;kC='1&iW?6<=LtDPp+N?tmc30PDeZIRCI82=JICQqX9^k\*mXboVb,?#r+(pAFTSaLA><B-JEHIPLCX'^^rD;6g?ecp[%6QUfrQ%SY4k:ZLWA0.O)HU!d\-dV=D%[M0D6NA!6+gr0Eg/OW7.VfCB-^Z`;TbEl3VhI`$SM)mk\A5I[OS`L$tJMA,JQ-U(]=4992hK24o-IXM84LPkW+p^Y-g=Zc#(pF/mFt>bkYVTCR_)/qm/u#^HAFBTn:`m@q#\Qa6gj$_2+tij]74CZAcB$+_9ok5t`qlN./7ULrXJ):[>,055SFYj>V+fd',iK1-A_1VBH8"L+7NQYnofj.jr1s~>endstream
-endobj
-10 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1962
->>
-stream
-Gatm;?$"^Z'RfGR\5,3.Q7kUU,]<fVlB\V]2VIM/G"1+>W3IpUP*;cXIZNPT[V\p*).:HB6FsllpY9hn4DNg?\SIQFSLpdhmZH+s782Q8m>)N&)D9lpIHNc=Cj.ScofBKj/AO5GGZuC0DUTdUY@Z>9c^T#c#@a\j3r!fH\Z6GcS-toVRUf).MXuf+TUnq8-$-65"'l\jE#N==O`@sH2S1dYGJ$7d?EI(?*7Ei)oD%i=#N_1kVG2!k=6Lm@@mR%]DCTbEALJdcXXZ/j+\O4#:,0H2F[d-rdR!4^On$TjTk([qg2L%"A\+92-nb&g$'*=$d0>Vt2u5X7s7<o,m@Z,]PcIWr_1ZB^%Ts:6.8Q=fV+M%1RW!SSd,["=$aV1GOiXn<R/q]c>i'P@,K_r!IW[>Rf3n\I;Ou5V<rs>$[_$0LUq#!_HGV+D.c^n)bV2Yb]Ii[]Bs+\IW^Xj7?A*2?*6!R?W7FDV=$gMB':_LqR;p1S7VY#Xlomc3lT[nq[t<Bb&T2L]gi`[YVt2(e*"De'iIJ)/o1qGQo"+]C4/b<.&MQY@EsB!i%dmMdaV@Ho,L&U$D[p-IFfWogVJ\986pgDTOaM-+hb/)2-h<i?Z*c:\LKLK#?Jm!5RGfZq"P4AYQ>O\Pe$i=%+-!/A?nJm#%=S__PBoI',*D"cR6(@[D`a]F5&Tg"Wkbk.(2E>iWT]p&%`kqXX9rP7CN4.((:R_,;up&X1-fG@aTT/+TpUPhOd/'Y`_:-"r!tDMn@J1T*.VR+A2>+NjN8S>4Z[@:)AHG8(][dW;k?FCa&Jj#n%pDf#1>Reh-@i2SoUSIG(J:`m?)>.4@:EZB8&l#r\iuC_5em._R791i``Fh%7OA2$"JI\7:HCE,TSVII@76SASKqlD.1r@Xd%6(d1^:a(JF-0)WF$RWD=.fWV?t^h18MRgE02hiI!roYn@8([C@"j"X5Opdc0B=R]fE4!>;`G@]U;D2.rA3&5lh4fBt]Z`apf+I<NK+:S1H=8D%\"Cc6;hMIfu$.2D>28VFNKh$IAk7!s3:/*&AKdfj=<==#)Vcj7l+#`k!Ap'2bLIT`?C'Ia4<i_k5PS%&o(UrqfpqE^$94&INMkI=L>$jABEoNfTRk.SdLeQ//;13/9o`h;tgc!c;YqZE>X0jm\;#A'GeisC<inu6i,e)$kh#I=q.e=AVOge'DLOAVYJ/63<'<J76"^tg!_hW@7[`kj4:N"*0UfH:h63Q]#r)#mkPB'8j'-\#ACN-k01h0_GL72.+M3<tc+7k)%]k!QD\df0j(A0gKiH/B^j@-UgaQ:7++)6am,+*G;"Jp$B\&?<:]!\a]q5kHjK\qFj_T<h6F<!'LB#%%M9?YBPQKMS/h4^TD0lq3U5KOuPe_E9s4afm@;5IOk@6A&?Cf?bjI8!cj9DA?A'HPH2fcU3,Na[@7@6!2^-J^CqZjFdN"de1`cS9'uq+h]:ei_G0ROA%p5XM@>"YEolEpllBkNYVid1#M!=QUQWMe%.=G!fB"!CrA;k'5hPl1q9";Y"u^m9Br3e8CH)Fh1TNc3rA1<H<37Ze3!7lro3O0=16uBbo^kMH$!9YjQ,0C?#<KT1BA-=&HIrI+pYB!Rhj924IQkbh(]%J:JNUK03)mGe)"qaF=dk.?);]8cG_^`+ZGOXUi8A6D8$B1VJLkdEC<nj9lQZ\deIRSD[pPISK(ni'i45MTMFg.V%V1YJ2Ei67>H2Gob7&6Xgmu]?oV<a]hnbB:M7QO"atk[kmr:45dT5%;g?=\@//S31%c@^W-mmD0CP+1PWo)X(0MpO28X''5NUO)9@1C$T*H"/q)CQb0Pfm<HS0HKd:f%LEB121\gO$ug>q[_-dQLG:/]+i+m\N,-iHpqI^WjuR-B!8cZ^?1?'B$2"0qRSF6KILl$7j>Bhndb<(B8^RN9Sc046U2F\8V=f8M*Q9$/PnR2*[:G'a*75O%!ReBWWR~>endstream
+<< /Title (Michael P. Goodman - Resume) /Author (Michael P. Goodman) /Subject (Fractional CTO & AI Systems Architect - Rochester, NY) /Keywords (Fractional CTO, AI Systems Architect, Rochester NY, SPHERE Research) /Creator (scripts/build_resume_pdf.py) /Producer (scripts/build_resume_pdf.py) /CreationDate (D:20261220133537-05'00') /ModDate (D:20261220133537-05'00') >>
 endobj
 xref
-0 11
+0 10
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000514 00000 n 
-0000000708 00000 n 
-0000000776 00000 n 
-0000001078 00000 n 
-0000001143 00000 n 
-0000003859 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000005090 00000 n 
+0000005226 00000 n 
+0000008260 00000 n 
 trailer
-<<
-/ID 
-[<5e74b38831f5046abedf5dedcb34bb0b><5e74b38831f5046abedf5dedcb34bb0b>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 7 0 R
-/Root 6 0 R
-/Size 11
->>
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
 startxref
-5913
+8646
 %%EOF
