@@ -17,7 +17,7 @@ media-kit/                          Printable media kit
 photos/                             Photo gallery (on-site work and portraits)
 sitemap.xml  robots.txt  _headers   Crawler files and Cloudflare headers
 assets/site.css                     Design system (light + dark themes, responsive)
-assets/michael-p-goodman-resume.pdf One-page résumé, linked from the site
+assets/michael-p-goodman-resume.pdf Two-page résumé, linked from the site; regenerate with `python3 scripts/build_resume_pdf.py` (keep in sync with `resume/`)
 assets/img/hero-bg.webp             Hero background illustration
 assets/img/project-*.webp           Project section illustrations
 assets/img/og-image.jpg             Social share preview image (homepage)
