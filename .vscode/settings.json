@@ -1,0 +1,45 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+  "security.workspace.trust.enabled": true,
+  "security.workspace.trust.untrustedFiles": "prompt",
+  "chat.agent.enabled": true,
+  "chat.defaultConfiguration": {
+    "mode": "interactive",
+    "approvals": "manual"
+  },
+  "chat.permissions.default": "default",
+  "chat.tools.global.autoApprove": false,
+  "chat.tools.terminal.autoApprove": {
+    "git status": true,
+    "git diff": true,
+    "git log": true,
+    "npm test": true,
+    "npm run build": true,
+    "npm run lint": true,
+    "git push": false,
+    "git commit": false,
+    "gh pr merge": false,
+    "vercel deploy": false,
+    "npx wrangler deploy": false,
+    "rm": false,
+    "Remove-Item": false
+  },
+  "chat.agent.sandbox.enabled": "on",
+  "chat.agent.sandbox.network.allowLocalNetwork": false,
+  "chat.useAgentsMdFile": true,
+  "chat.useClaudeMdFile": true,
+  "chat.includeApplyingInstructions": true,
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+  "telemetry.telemetryLevel": "off",
+  "chat.sessionSync.enabled": false,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.git": true
+  }
+}
