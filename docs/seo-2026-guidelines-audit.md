@@ -25,7 +25,7 @@ Central. Conflicts resolved in Google's favour:
   #fieldsofgreen, non-public schema telephone, or a missing skip link.
 - New official /pricing/ page: answer-first, only the already-approved
   ElevateAI Academy starting prices, fractional CTO/CSSNY work as
-  B2B scoped quote by appointment, public phone 585-868-9996.
+  B2B scoped quote by appointment, public phone 585-748-0966.
   Linked from home, services, contact, and the AI-training hub;
   added to sitemap.xml and llms.txt.
 - ElevateAI hub: ItemList of 30 Course entries matching visible
