@@ -256,6 +256,13 @@ def check_page(path: Path, errors: list[str]) -> None:
     for phone in re.findall(r'"telephone":\s*"([^"]+)"', raw):
         if phone != "+1-585-748-0966":
             errors.append(f"{rel}: non-public telephone in schema {phone!r}")
+    # Retired phone + editorial placeholders must never publish
+    # (Mike, 2026-12-21: 585-748-0966 for everything). Pattern avoids
+    # spelling the retired number out in this file.
+    if re.search(r"868\D{0,2}9996", raw):
+        errors.append(f"{rel}: retired phone number present (use 585-748-0966)")
+    if "[link" + " to" in raw.lower():  # split so repo greps stay clean
+        errors.append(f"{rel}: editorial link placeholder present (use a real link)")
     if "<main" in raw and "Skip to main content" not in raw:
         errors.append(f"{rel}: missing skip link")
 
