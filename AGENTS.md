@@ -18,7 +18,7 @@ deploys to production automatically.
 
 - **Canonical title, identical everywhere:** "Fractional CTO & AI Systems
   Architect". Infrastructure/automation are specialties, not alternate titles.
-- **Public business phone: 585-868-9996.** Never publish Mike's private cell
+- **Public business phone: 585-748-0966.** Never publish Mike's private cell
   number anywhere — pages, schema, metadata, commits or PR text.
 - **Fields Of Green:** Mike created its website; that is his only association.
   Never claim ownership, operation, employment or affiliation. Portfolio

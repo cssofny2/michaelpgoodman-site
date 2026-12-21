@@ -7,7 +7,7 @@ pushed as text. Keep this content in sync with resume/index.html.
 
 Canonical facts (do not regress):
 - Title is exactly "Fractional CTO & AI Systems Architect".
-- Public phone only: 585-868-9996. Never add a private number.
+- Public phone only: 585-748-0966. Never add a private number.
 - President, Computer Service Specialists of New York, LLC, 2014-present.
 - Founder, SPHERE Research, LLC.
 - Agent Board retired Dec 17, 2026 (archived), never "active".
@@ -39,7 +39,7 @@ CONTENT: list[tuple[str, str]] = [
     ("name", "Michael P. Goodman"),
     ("title", "Fractional CTO & AI Systems Architect"),
     ("contact", "Rochester, NY \u00b7 Remote-first \u00b7 info@michaelpgoodman.com \u00b7 "
-                "585-868-9996 \u00b7 michaelpgoodman.com \u00b7 github.com/cssofny2"),
+                "585-748-0966 \u00b7 michaelpgoodman.com \u00b7 github.com/cssofny2"),
     ("h2", "PROFILE"),
     ("body", "Technology architect, systems problem-solver, and entrepreneur with 28+ years in IT "
              "and 20+ years in business, turning ambiguous technical problems into resilient, "
@@ -225,7 +225,7 @@ def build_pdf() -> bytes:
 def validate(pdf: bytes) -> list[str]:
     text = pdf.decode("ascii")
     errors = []
-    for required in ("Fractional CTO & AI Systems Architect", "585-868-9996",
+    for required in ("Fractional CTO & AI Systems Architect", "585-748-0966",
                      "2014-present", "founder of SPHERE Research, LLC",
                      "Retired Dec 17, 2026", "Website-creator credit only"):
         if required not in text:

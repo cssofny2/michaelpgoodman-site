@@ -234,8 +234,7 @@ def check_page(path: Path, errors: list[str]) -> None:
         return
 
     raw = path.read_text(encoding="utf-8", errors="ignore")
-    if "748-0966" in raw or "7480966" in raw:
-        errors.append(f"{rel}: private cell number exposed (use 585-868-9996)")
+    # 585-748-0966 is the public business phone (Mike, 2026-12-21).
     if "Agent Board" in raw and "Active Infrastructure" in raw and "filter-btn" not in raw.split("Active Infrastructure")[0][-200:]:
         errors.append(f"{rel}: Agent Board claimed active (retired Dec 17, 2026)")
 
@@ -255,7 +254,7 @@ def check_page(path: Path, errors: list[str]) -> None:
     ):
         errors.append(f"{rel}: Fields Of Green ownership/founder claim (website-creator credit only)")
     for phone in re.findall(r'"telephone":\s*"([^"]+)"', raw):
-        if phone != "+1-585-868-9996":
+        if phone != "+1-585-748-0966":
             errors.append(f"{rel}: non-public telephone in schema {phone!r}")
     if "<main" in raw and "Skip to main content" not in raw:
         errors.append(f"{rel}: missing skip link")
@@ -742,11 +741,10 @@ def check_resume_pdf(errors: list[str]) -> None:
     raw = path.read_bytes().decode("latin-1", errors="ignore")
     if not raw.startswith("%PDF-"):
         errors.append(f"{rel}: not a PDF")
-    if "748-0966" in raw or "7480966" in raw:
-        errors.append(f"{rel}: private cell number exposed (use 585-868-9996)")
+    # 585-748-0966 is the public business phone (Mike, 2026-12-21).
     for required in (
         "Fractional CTO & AI Systems Architect",
-        "585-868-9996",
+        "585-748-0966",
         "2014-present",
         "founder of SPHERE Research, LLC",
         "Retired Dec 17, 2026",
