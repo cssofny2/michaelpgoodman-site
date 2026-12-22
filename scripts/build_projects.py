@@ -36,6 +36,18 @@ CHECK = "--check" in sys.argv
 YEARS_INFRA = "28+"
 
 GENERIC_OG = f"{SITE}/assets/img/og-image.jpg"  # managed by scripts/generate_og_images.py
+# Official SPHERE Research, LLC twin-cube logo (2026-12-22 package). Mark is the
+# transparent artwork on a navy plate for contrast on this dark site.
+SPHERE_OG = "https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp"
+SPHERE_SLUGS = {"sphere", "sphere-virtual-lab"}
+
+
+def sphere_mark(px: int) -> str:
+    return (
+        f'<img src="/assets/img/logos/sphere-research-mark.svg" alt="" width="{px}" height="{px}" loading="lazy" decoding="async" '
+        f'style="display:block;width:{px}px;height:{px}px;object-fit:contain;padding:4px;border:1px solid #2b4d70;border-radius:{max(10, px // 4)}px;'
+        f'background:radial-gradient(circle at 50% 38%,#164e63 0%,#0b1d33 58%,#000b26 100%);margin-bottom:14px">'
+    )
 PROFESSIONAL_SERVICE = {
     "@type": "ProfessionalService",
     "@id": f"{SITE}/#service",
@@ -78,8 +90,8 @@ PERSON = next(n for n in json.loads(re.search(r"(\{.*\})", _ld, re.S).group(1))[
 esc = html.escape
 
 
-def card(h3: str, body: str, href: str | None = None, extra: str = "") -> str:
-    inner = f'<h3 class="font-display text-xl font-bold text-white">{h3}</h3><p class="mt-2 text-slate-300">{body}</p>{extra}'
+def card(h3: str, body: str, href: str | None = None, extra: str = "", mark: str = "") -> str:
+    inner = f'{mark}<h3 class="font-display text-xl font-bold text-white">{h3}</h3><p class="mt-2 text-slate-300">{body}</p>{extra}'
     if href:
         return f'<a class="rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent" href="{href}">{inner}</a>'
     return f'<div class="rounded-2xl border border-line bg-panel p-6">{inner}</div>'
@@ -255,6 +267,8 @@ def page_shell(p: dict, main_html: str) -> str:
     # Keep the card rendered by scripts/generate_og_images.py once it exists.
     card_name = "og-" + p["path"].strip("/").replace("/", "-") + ".webp"
     og_img = f"{SITE}/assets/og/{card_name}" if (ROOT / "assets/og" / card_name).exists() else GENERIC_OG
+    if p.get("slug") in SPHERE_SLUGS:
+        og_img = SPHERE_OG
     return f"""<!doctype html>
 <html lang="en" class="dark">
 <head>
@@ -338,9 +352,10 @@ def project_body(p: dict) -> str:
         f'<a href="{h}" rel="noopener" class="rounded-lg {"bg-accent px-7 py-3 font-bold text-ink transition-colors hover:bg-amber-300" if i == 0 else "border border-line px-7 py-3 font-bold text-white transition-colors hover:border-accent hover:text-accent"}">{t}</a>'
         for i, (t, h) in enumerate(p["actions"])
     )
+    hero_mark = sphere_mark(56) + "\n  " if p["slug"] in SPHERE_SLUGS else ""
     return f"""
 <section class="mx-auto max-w-6xl px-6 pb-12 pt-10">
-  <p class="font-mono text-sm uppercase tracking-widest text-accent">{p['eyebrow']} <span class="ml-2 rounded-full border border-line px-2.5 py-0.5 normal-case text-slate-300">{p['status']}</span></p>
+  {hero_mark}<p class="font-mono text-sm uppercase tracking-widest text-accent">{p['eyebrow']} <span class="ml-2 rounded-full border border-line px-2.5 py-0.5 normal-case text-slate-300">{p['status']}</span></p>
   <h1 class="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl">{p['h1']}</h1>
   <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">{p['lede']}</p>
   <div class="mt-8 flex flex-wrap gap-4">{ctas}</div>
@@ -801,6 +816,7 @@ def hub_page() -> str:
             body,
             href,
             extra=f'<ul class="mt-4 flex flex-wrap gap-2">{chips(techs)}</ul>',
+            mark=sphere_mark(44) if href in ("/projects/sphere/", "/projects/sphere-virtual-lab/") else "",
         )
         for name, href, tag, body, techs in HUB_ITEMS
     )
