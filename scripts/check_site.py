@@ -263,6 +263,19 @@ def check_page(path: Path, errors: list[str]) -> None:
         errors.append(f"{rel}: retired phone number present (use 585-748-0966)")
     if "[link" + " to" in raw.lower():  # split so repo greps stay clean
         errors.append(f"{rel}: editorial link placeholder present (use a real link)")
+    # Canon guards (2026-12-21): retired office address / schema street
+    # address, retired GitHub handle, superseded SPHERE geometry. Historical
+    # changelog entries are exempt; the Fields Of Green project page may
+    # describe that business, never Mike/CSSNY.
+    if "115 Metro Park" in raw:
+        errors.append(f"{rel}: retired office address present (service-area only)")
+    if '"streetAddress"' in raw and not rel.startswith("projects/fieldsofgreenrochester/"):
+        errors.append(f"{rel}: streetAddress in schema (service-area only, no office address)")
+    if not rel.startswith("changelog/"):
+        if "cssnewyork" in raw.lower():
+            errors.append(f"{rel}: retired GitHub handle present (use cssofny2)")
+        if re.search(r"(?:>|&gt;)\s*230\s*kHz", raw) or "150 mm OFHC" in raw:
+            errors.append(f"{rel}: superseded SPHERE geometry (frozen: 101.6 mm OD, 1.5875 mm wall, ~20-21 kHz)")
     if "<main" in raw and "Skip to main content" not in raw:
         errors.append(f"{rel}: missing skip link")
 
@@ -733,6 +746,25 @@ def check_insights(registry: dict[str, PageParser], errors: list[str],
             errors.append("llms.txt: Fields Of Green domain present (credit only)")
 
 
+def check_elevateai(errors: list[str]) -> None:
+    """ElevateAI price/waitlist gate (2026-12-21) on pricing + academy hub."""
+    required = ("$175/hr", "$1,750", "$3,500", "$49\u2013$79", "$199\u2013$299",
+                "$595\u2013$895", "waitlist", "no checkout", "no certification")
+    for rel in ("pricing/index.html", "services/ai-training/index.html"):
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"{rel}: missing (ElevateAI gate)")
+            continue
+        raw = path.read_text(encoding="utf-8", errors="ignore")
+        low = raw.lower()
+        for needle in required:
+            if needle.lower() not in low:
+                errors.append(f"{rel}: ElevateAI gate text missing {needle!r}")
+        for banned in ("add to cart", "buy now"):
+            if banned in low:
+                errors.append(f"{rel}: fake-checkout wording {banned!r} (waitlist/inquiry only)")
+
+
 def check_resume_pdf(errors: list[str]) -> None:
     """Guard the resume PDF against stale claims (2026-12-20).
 
@@ -807,6 +839,7 @@ def main() -> int:
         registry[path.relative_to(ROOT).as_posix()] = parser
     check_insights(registry, errors, warnings)
     check_sitemap(errors)
+    check_elevateai(errors)
     check_resume_pdf(errors)
     for relative in ("sitemap.xml", "blog/feed.xml"):
         check_xml(ROOT / relative, errors)

@@ -14,27 +14,38 @@ Static Assets (`wrangler.jsonc`). There is no deploy build command: **every
 file not listed in `.assetsignore` is published**, and merging to `main`
 deploys to production automatically.
 
-## Owner gates (Mike, 2026-12-20) — non-negotiable
+## Owner gates (Mike, 2026-12-20; phone/identity/ElevateAI updated 2026-12-21) — non-negotiable
 
 - **Canonical title, identical everywhere:** "Fractional CTO & AI Systems
   Architect". Infrastructure/automation are specialties, not alternate titles.
 - **Public business phone: 585-748-0966.** Never publish Mike's private cell
   number anywhere — pages, schema, metadata, commits or PR text.
-- **Fields Of Green:** Mike created its website; that is his only association.
+- **Identity (only these):** GitHub `cssofny2` (never `cssnewyork`), LinkedIn
+  `https://www.linkedin.com/in/michaelpgoodman-ny/`, ORCID
+  `0009-0008-3796-5857`.
+- **Fields Of Green:** Mike's brother Scott Goodman owns it. Mike created its
+  website; that is his only association.
   Never claim ownership, operation, employment or affiliation. Portfolio
   credit as website creator only.
 - **SPHERE Research, LLC** is always the full legal name (never shorten the
-  organization to "SPHERE" in formal copy). It is pre-results: $0 raised, no
-  measurements, apparatus planned, not built. Never invent results, partners,
+  organization to "SPHERE" in formal copy). It is pre-results: $0 raised,
+  no lab, no measurements, apparatus planned, not built. Never invent
+  results, partners,
   testimonials, funding or statistics for it or for Mike.
 - SPHERE geometry is frozen (2026-12-19): 4 in / 101.6 mm OD thin hollow
-  copper sphere, 1.5875 mm (1/16 in) wall, breathing mode estimated ~21 kHz;
+  copper sphere, 1.5875 mm (1/16 in) wall, breathing mode estimated ~20–21 kHz;
   the exact frequency is open pending modal survey. Do not revive the dropped
   >230 kHz criterion or 9.2 mm shell as current design.
 - No Bashar, channeling or teleportation references in public copy.
-- CSSNY (Computer Service Specialists of New York, LLC) is active, B2B only,
-  service-area only: no consumer repair, no customer-facing office address,
-  hours by appointment only.
+- CSSNY (Computer Service Specialists of New York, LLC) is active; Mike is
+  President 2014–present (never "former President" or "2014–2024"). B2B only,
+  service-area only: no consumer repair, no customer-facing office address
+  (never 115 Metro Park or a `streetAddress` for Mike/CSSNY), hours by
+  appointment only.
+- **ElevateAI Academy gate:** 1:1 coaching $175/hr; private half-day from
+  $1,750, full-day from $3,500; planned mini-courses $49–$79, flagship
+  $199–$299, live cohort $595–$895 are waitlist/inquiry only. No fake
+  checkout, no certification, no guaranteed outcomes/savings/income.
 - **No spend, purchases, outreach, message sends, filings or publication**
   beyond the approved branch → PR → verify → merge flow, without Mike's
   approval for that specific action. Paid runs only under a cap Mike sets for
