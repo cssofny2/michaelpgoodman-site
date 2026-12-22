@@ -11,6 +11,10 @@ Cloudflare Workers Static Assets serves the repository root as configured in `wr
 ```
 index.html                          Homepage: hero, capabilities, projects, process, about, résumé, contact
 about/  services/  projects/        Inner pages (services hub + spokes, case study)
+pricing/                            Published pricing (ElevateAI waitlist; CSSNY quoted by scope)
+services/ai-training/               ElevateAI Academy hub + course pages (waitlist/inquiry only)
+insights/                           Insights hubs and articles (generated; see scripts/build_insights.py)
+portfolio/                          Portfolio index
 blog/                               Blog index and posts (/blog/<slug>/index.html)
 ai-masterclass/                     Free, three-session AI masterclass registration page
 media-kit/                          Printable media kit
@@ -38,9 +42,14 @@ scripts/masterclass.input.css         Tailwind input directives for the mastercl
 scripts/tailwind.masterclass.config.cjs Tailwind content path and masterclass color tokens
 scripts/audit-requirements.txt        Dependencies for `audit_deployment.py`
 scripts/vlab-snapshot.mjs             Rebuilds the saved Virtual Lab feed from GitHub (Node 18+)
+.github/workflows/ci.yml            Static-site integrity + generated-output checks
+.github/workflows/generate-og-images.yml  Regenerates Open Graph cards
+.github/workflows/inline-css.yml    Inlines homepage critical CSS
+.github/workflows/post-deploy-audit.yml  Post-deployment audit
 .github/workflows/refresh-vlab.yml  Runs the snapshot daily and commits changes
-.github/workflows/validate-site.yml  Checks generated pages and audit target validation on PRs
-.github/workflows/site-checks.yml    Checks static-site integrity on PRs and pushes to main
+AGENTS.md                           Canonical agent/owner rules (GEMINI.md, CLAUDE.md,
+                                    .github/copilot-instructions.md are pointers to it)
+docs/                               Internal templates (page, ElevateAI course, case study); not published
 .gitignore                            Ignores Python caches, node_modules and Wrangler state
 assets/img/mark.svg                 Monogram logo (source)
 assets/img/mark-512.png             Rasterized logo

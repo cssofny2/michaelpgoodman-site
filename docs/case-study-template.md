@@ -1,5 +1,21 @@
 # Case Study Template (internal — do not publish as-is)
 
+> **Canon header (2026-12-21) — applies to every page built from this template.**
+> Title, identical everywhere: "Fractional CTO & AI Systems Architect".
+> Public business phone: 585-748-0966 (never Mike's private cell).
+> Identity: GitHub `cssofny2` (never `cssnewyork`), LinkedIn
+> `michaelpgoodman-ny`, ORCID `0009-0008-3796-5857`.
+> CSSNY is active, B2B only, service-area only, by appointment; Mike is
+> President 2014–present. No office address, no `streetAddress` for Mike/CSSNY.
+> Fields Of Green: brother Scott Goodman owns it; Mike created its website —
+> website-creator portfolio credit only, no ownership/affiliation claim.
+> SPHERE Research, LLC (full legal name): pre-results, no lab, $0 raised,
+> apparatus planned not built; frozen geometry 101.6 mm OD thin hollow copper
+> sphere, 1.5875 mm wall, ~20–21 kHz estimated breathing mode. Never revive
+> >230 kHz / 150 mm / 9.2 mm as current design. No invented results, partners,
+> testimonials, funding or statistics for SPHERE Research, LLC or Mike.
+> No Bashar/channeling/teleportation in public copy. No `FAQPage` schema.
+
 Use this outline for future case studies on michaelpgoodman.com. It is a
 template only: every bracketed field must be replaced with verified facts
 before publication, and any field that cannot be verified must be deleted,
