@@ -39,7 +39,7 @@ CONTENT: list[tuple[str, str]] = [
     ("name", "Michael P. Goodman"),
     ("title", "Fractional CTO & AI Systems Architect"),
     ("contact", "Rochester, NY \u00b7 Remote-first \u00b7 info@michaelpgoodman.com \u00b7 "
-                "585-748-0966 \u00b7 michaelpgoodman.com \u00b7 github.com/cssofny2"),
+                "585-748-0966 \u00b7 michaelpgoodman.com \u00b7 linkedin.com/in/michaelpgoodman-ny \u00b7 github.com/cssofny2"),
     ("h2", "PROFILE"),
     ("body", "Technology architect, systems problem-solver, and entrepreneur with 28+ years in IT "
              "and 20+ years in business, turning ambiguous technical problems into resilient, "
