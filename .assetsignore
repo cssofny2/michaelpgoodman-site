@@ -16,3 +16,10 @@ CLAUDE.md
 .vscode
 .mcp.json
 .editorconfig
+# Training courses removed 2026-12-22 — archived in repo, not served (free AI education moves to separate site/company later)
+services/ai-training
+ai-masterclass
+assets/elevateai.css
+assets/elevateai.js
+assets/masterclass.css
+assets/img/ai-training

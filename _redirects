@@ -15,9 +15,6 @@
 /michael-p-goodman   /biography/  301
 /michael-p-goodman/  /biography/  301
 
-# Typo slug -> canonical AI masterclass page (301)
-/ai-masterclasss    /ai-masterclass/  301
-/ai-masterclasss/   /ai-masterclass/  301
 
 # PURAVR URL aliases -> canonical /pura/ and /pura/about/ (301)
 /puravr             /pura/  301
@@ -52,3 +49,13 @@
 # GSC 404 slug -> canonical compare-AI-agents guide (301)
 /blog/compare-ai-agents-guide   /blog/ai-agent-comparison-and-custom-agent-builder/  301
 /blog/compare-ai-agents-guide/  /blog/ai-agent-comparison-and-custom-agent-builder/  301
+
+# Training courses removed 2026-12-22 (archived in repo; repoint to separate free-AI-education site when it launches)
+/services/ai-training  /services/  301
+/services/ai-training/  /services/  301
+/services/ai-training/*  /services/  301
+/ai-masterclass  /services/  301
+/ai-masterclass/  /services/  301
+/ai-masterclass/*  /services/  301
+/ai-masterclasss  /services/  301
+/ai-masterclasss/  /services/  301
