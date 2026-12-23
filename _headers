@@ -71,3 +71,6 @@
 
 /assets/elevateai.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/snowblower/*
+  X-Robots-Tag: noindex, nofollow
