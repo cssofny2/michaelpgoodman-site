@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="man" language="en-US">You are waiting in the GoodNet Mike and Dad room. Please stay on the line. The conference will start when another person joins.</Say>
+  <Pause length="5"/>
+  <Say voice="man" language="en-US">Still waiting in the GoodNet Mike and Dad room. Please stay on the line.</Say>
+  <Pause length="5"/>
+</Response>
