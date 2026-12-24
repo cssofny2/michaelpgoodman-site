@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Say voice="man" language="en-US">Connecting you to the GoodNet Mike and Dad room. You are in the phone conference now. Everyone who presses 5 can talk together here.</Say>
+  <Pause length="1"/>
+  <Say voice="man" language="en-US">You are in the GoodNet Mike and Dad room phone conference. If you are the first person here, it will be quiet until someone else presses 5 and joins. You will hear a beep when they join, and then you can talk together. Please stay on the line.</Say>
   <Dial>
-    <Conference beep="onEnter" startConferenceOnEnter="true" endConferenceOnExit="false" maxParticipants="10">goodnet-mike-dad</Conference>
+    <Conference muted="false" beep="true" startConferenceOnEnter="true" endConferenceOnExit="false" maxParticipants="10" waitUrl="https://michaelpgoodman.com/goodnet-wait.xml" waitMethod="GET">goodnet-mike-dad</Conference>
   </Dial>
 </Response>
