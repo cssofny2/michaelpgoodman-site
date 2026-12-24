@@ -25,7 +25,7 @@ SITE = C["site_url"]
 URL = f"{SITE}/biography/"
 PERSON = f"{SITE}/#person"
 WEBSITE = f"{SITE}/#website"
-HEADSHOT_ALT = "Headshot of Michael P. Goodman in a light blue dress shirt and purple tie"
+HEADSHOT_ALT = "Headshot of Michael P. Goodman in a dark suit jacket and white dress shirt"
 
 TITLE = "Michael P. Goodman Biography | Fractional CTO & AI Systems Architect"
 DESC = (
@@ -162,8 +162,8 @@ def jsonld() -> str:
             "@id": f"{URL}#primaryimage",
             "url": f"{SITE}/michael-p-goodman.jpg",
             "contentUrl": f"{SITE}/michael-p-goodman.jpg",
-            "width": 2048,
-            "height": 2048,
+            "width": 1254,
+            "height": 1254,
             "caption": HEADSHOT_ALT,
             "creator": {"@type": "Person", "@id": PERSON, "name": "Michael P. Goodman"},
             "creditText": "Michael P. Goodman",
@@ -308,7 +308,7 @@ BODY = """<main id="main">
       </div>
     </div>
     <div class="page-hero-portrait">
-      <picture><source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="(max-width: 860px) 200px, 320px"><source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="(max-width: 860px) 200px, 320px"><img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Headshot of Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY, in a light blue dress shirt and purple tie" width="400" height="400" loading="eager" fetchpriority="high" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="/assets/img/michael-p-goodman-headshot-400.avif 400w, /assets/img/michael-p-goodman-headshot-800.avif 800w" sizes="(max-width: 860px) 200px, 320px"><source type="image/webp" srcset="/assets/img/michael-p-goodman-headshot-400.webp 400w, /assets/img/michael-p-goodman-headshot-800.webp 800w" sizes="(max-width: 860px) 200px, 320px"><img src="/assets/img/michael-p-goodman-headshot-400.jpg" alt="Headshot of Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY, in a dark suit jacket and white dress shirt" width="400" height="400" loading="eager" fetchpriority="high" decoding="async"></picture>
     </div>
   </div>
 </section>
