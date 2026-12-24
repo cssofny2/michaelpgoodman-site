@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="man" language="en-US">Connecting you to the GoodNet Mike and Dad room. You are in the phone conference now. Everyone who presses 5 can talk together here.</Say>
+  <Dial>
+    <Conference beep="onEnter" startConferenceOnEnter="true" endConferenceOnExit="false" maxParticipants="10">goodnet-mike-dad</Conference>
+  </Dial>
+</Response>
