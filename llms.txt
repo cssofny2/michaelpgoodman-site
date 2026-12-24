@@ -2,6 +2,9 @@
 
 > Michael P. Goodman is a Fractional CTO & AI Systems Architect based in Rochester, NY, serving clients nationwide. His specialties are IT infrastructure and automation. He designs private on-premises AI (local LLM deployment and private RAG) for organizations that cannot send data to public AI APIs, and he provides IT infrastructure automation and virtualization. 28+ years of hands-on IT experience and 20+ years of technology business ownership. He is President of Computer Service Specialists of New York, LLC (2014–present) and founder of SPHERE Research, LLC (Project S.P.H.E.R.E.). ORCID: 0009-0008-3796-5857.
 
+## Official headshot
+- [Michael P. Goodman professional headshot](https://michaelpgoodman.com/assets/img/michael-p-goodman-fractional-cto-ai-systems-architect-rochester-ny.jpg): Official portrait of Michael P. Goodman, Fractional CTO & AI Systems Architect, Rochester, NY.
+
 ## Core pages
 - [Home](https://michaelpgoodman.com/): Overview of services and projects.
 - [About Michael P. Goodman](https://michaelpgoodman.com/about/): Author/entity home for Michael P. Goodman, Fractional CTO & AI Systems Architect in Rochester, NY; biography, experience, and credentials.
