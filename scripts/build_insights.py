@@ -614,7 +614,7 @@ def author_box_html() -> str:
       <div>
         <p class="font-display text-xl font-bold text-white">About Michael P. Goodman</p>
         <p class="mt-3 text-slate-300">Michael P. Goodman is a {CANONICAL_TITLE} based in Rochester, NY, with 28+ years in IT, and President of Computer Service Specialists of New York, LLC (2014–present). He is separately founder of SPHERE Research, LLC. His specialties are infrastructure architecture and infrastructure automation, alongside private AI systems and multi-agent automation for organizations that cannot send sensitive data to public cloud APIs.</p>
-        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:info@michaelpgoodman.com">info@michaelpgoodman.com</a></p>
+        <p class="mt-3 text-sm text-slate-300"><a class="text-accent underline underline-offset-4" href="/about/">Full biography of Michael P. Goodman</a> · <a class="text-accent underline underline-offset-4" href="/services/">Services</a> · <a class="text-accent underline underline-offset-4" href="mailto:michael@michaelpgoodman.com">michael@michaelpgoodman.com</a></p>
         <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300"><a class="hover:text-accent" rel="me noopener" target="_blank" href="{LINKEDIN}">LinkedIn</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="{GITHUB}">GitHub: github.com/cssofny2</a><a class="hover:text-accent" rel="me noopener" target="_blank" href="{ORCID}">ORCID</a></p>
       </div>
     </div>

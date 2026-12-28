@@ -38,7 +38,7 @@ KEYWORDS = "Fractional CTO, AI Systems Architect, Rochester NY, SPHERE Research"
 CONTENT: list[tuple[str, str]] = [
     ("name", "Michael P. Goodman"),
     ("title", "Fractional CTO & AI Systems Architect"),
-    ("contact", "Rochester, NY \u00b7 Remote-first \u00b7 info@michaelpgoodman.com \u00b7 "
+    ("contact", "Rochester, NY \u00b7 Remote-first \u00b7 michael@michaelpgoodman.com \u00b7 "
                 "585-748-0966 \u00b7 michaelpgoodman.com \u00b7 linkedin.com/in/michaelpgoodman-ny \u00b7 github.com/cssofny2"),
     ("h2", "PROFILE"),
     ("body", "Technology architect, systems problem-solver, and entrepreneur with 28+ years in IT "
@@ -63,7 +63,7 @@ CONTENT: list[tuple[str, str]] = [
     ("h2", "SELECTED PROJECTS \u2014 FEATURED"),
     ("h3", "S.P.H.E.R.E. Control Room \u2014 Live, v2.1.0 \u2014 React, TypeScript, Three.js, "
            "Vite \u00b7 lab.spheredesci.org"),
-    ("body", "Interactive 3D metrology lab modeling the planned SPHERE Research, LLC twin-platform "
+    ("body", "Interactive 3D metrology simulator modeling the planned SPHERE Research, LLC twin-platform "
              "acoustic-resonance experiment around a thin hollow copper sphere (101.6 mm OD, "
              "1.5875 mm wall; ~21 kHz estimated breathing mode), with 3D SLDV and Keysight "
              "E5080B VNA instrumentation, Protocol LOC-1 controls, and telemetry overlays. "
