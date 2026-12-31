@@ -94,18 +94,17 @@ body[data-theme="index"]{--bg:#ffffff;--bg2:#ffffff;--card:#ffffff;--ink:#111111
 body[data-theme="index"] .switcher button[aria-pressed="true"]{color:#fff}
 .switcher .sw-note{font-size:.8rem;color:var(--muted);margin-left:auto}
 
-/* hero + legend (shared shell) */
-.hero{padding:34px 0 6px}
-.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.1rem,5.5vw,3.6rem);line-height:1.02;margin:0 0 14px}
+/* slim header + legend (shared shell) */
+.hero{padding:18px 0 2px}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.65rem,3.8vw,2.45rem);line-height:1.05;margin:0 0 8px}
 body[data-theme="index"] .hero h1{text-transform:uppercase;letter-spacing:-.01em}
-.hero .intro{max-width:52rem;font-size:1.05rem}
-.hero figure{margin:22px 0 6px}
-.hero figure img{width:100%;max-height:430px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line)}
-.hero figcaption{font-size:.86rem;color:var(--muted);margin-top:6px}
-.legend{border:1.5px solid var(--accent);border-radius:var(--radius);background:var(--bg2);padding:16px 18px;margin:20px 0}
-.legend h2{margin:0 0 10px;font-family:var(--font-display);font-size:1.35rem}
+.hero .intro{max-width:52rem;font-size:1rem;margin:0}
+.legend{border:1.5px solid var(--accent);border-radius:var(--radius);background:var(--bg2);padding:12px 16px;margin:14px 0 10px}
+.legend h2{margin:0 0 8px;font-family:var(--font-display);font-size:1.15rem}
 .legend p{margin:6px 0}
-.nophotos{border:1px dashed var(--line);border-radius:var(--radius);padding:12px 16px;color:var(--muted);font-size:.94rem;margin:14px 0 4px}
+.legend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 20px}
+@media(max-width:760px){.legend-grid{grid-template-columns:1fr}}
+.nophotos{border:1px dashed var(--line);border-radius:var(--radius);padding:10px 14px;color:var(--muted);font-size:.94rem;margin:10px 0 2px}
 
 /* evidence tags */
 .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:999px;border:1.5px solid var(--line);margin:0 4px 4px 0;white-space:nowrap}
@@ -269,6 +268,60 @@ footer.site a{color:var(--ink)}
 .sw-row.head{background:#111;color:#fff;cursor:default;font-size:.72rem;letter-spacing:.06em}
 .sw-row.head:hover{background:#111}
 @media(max-width:700px){.sw-row{grid-template-columns:40px 1fr .8fr}.sw-row .hide-m{display:none}}
+/* ============ interactive family tree (graph) ============ */
+.gt-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.gt-controls input[type="search"],.gt-controls select{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--bg2);color:var(--ink);min-height:44px}
+.gt-controls input[type="search"]{flex:1 1 210px}
+.gt-controls button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:var(--radius);font-weight:700;min-height:44px;min-width:44px}
+.gt-controls button:hover{border-color:var(--accent)}
+.gt-wrap{position:relative;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--bg2);overflow:hidden}
+.gt-stage{height:580px;touch-action:none;cursor:grab}
+.gt-stage:active{cursor:grabbing}
+.gt-stage svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.gt-stage{height:64vh;min-height:430px}}
+.gt-edge{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.75}
+.gt-edge.dashed{stroke-dasharray:6 5}
+.gt-spouse{stroke:var(--accent);stroke-width:2;opacity:.9}
+.gt-xref{fill:none;stroke:var(--accent2);stroke-width:1.8;stroke-dasharray:7 5;opacity:.85}
+.gt-edge.lit,.gt-spouse.lit{stroke:var(--accent2);stroke-width:3.2;opacity:1}
+.gt-xref.lit{stroke-width:3.2;opacity:1}
+.gt-xlabel{font-size:12.5px;fill:var(--accent2);font-weight:700}
+.gt-clabel{font-size:15px;fill:var(--muted);font-weight:700;letter-spacing:.06em}
+.gt-node{cursor:pointer;outline:none}
+.gt-node rect{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+.gt-node:hover rect,.gt-node:focus rect{stroke:var(--accent);stroke-width:2.2}
+.gt-node.hyp rect{stroke:var(--hyp);stroke-dasharray:6 4}
+.gt-node.sel rect{stroke:var(--accent2);stroke-width:3}
+.gt-node.lit rect{stroke:var(--accent)}
+.gt-node.dim{opacity:.16}
+.gt-edge.dim,.gt-spouse.dim,.gt-xref.dim{opacity:.08}
+.gt-med{fill:var(--accent)}
+.gt-node.hyp .gt-med{fill:var(--hyp)}
+.gt-medtx{fill:var(--bg);font-weight:800;font-size:15px;text-anchor:middle}
+body[data-theme="index"] .gt-medtx{fill:#fff}
+.gt-nm{fill:var(--ink);font-family:var(--font-display);font-weight:700;font-size:15.5px}
+.gt-sub{fill:var(--muted);font-size:11.5px}
+.gt-panel{position:absolute;top:0;right:0;width:min(330px,92%);height:100%;background:var(--bg2);border-left:2px solid var(--accent);padding:16px 18px;overflow:auto;transform:translateX(105%);transition:transform .38s ease;z-index:5}
+.gt-panel.open{transform:translateX(0)}
+@media(max-width:700px){.gt-panel{top:auto;bottom:0;left:0;right:0;width:auto;height:auto;max-height:58%;border-left:0;border-top:2px solid var(--accent);transform:translateY(105%)}.gt-panel.open{transform:translateY(0)}}
+.gt-panel h3{font-family:var(--font-display);font-size:1.45rem;line-height:1.08;margin:0 26px 4px 0}
+.gt-panel .gt-rel{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.gt-panel table{border-collapse:collapse;margin:8px 0;font-size:.93rem}
+.gt-panel th{text-align:left;padding:2px 10px 2px 0;color:var(--muted);font-weight:700;vertical-align:top}
+.gt-panel td{padding:2px 0}
+.gt-panel img{border:1px solid var(--line);border-radius:var(--radius);margin:6px 0}
+.gt-panel .gt-cap{font-size:.8rem;color:var(--muted);margin:2px 0 8px}
+.gt-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.gt-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:.86rem;min-height:38px}
+body[data-theme="index"] .gt-chips button{border-radius:0}
+.gt-chips button:hover{border-color:var(--accent)}
+.gt-panel h4{font-family:var(--font-display);margin:12px 0 2px;font-size:1.05rem}
+.gt-close{position:absolute;top:10px;right:12px;background:var(--accent);color:var(--bg);border:0;border-radius:var(--radius);width:40px;height:40px;font-size:1.1rem;font-weight:900;z-index:2}
+body[data-theme="index"] .gt-close{color:#fff}
+.gt-tray{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.gt-legend{font-size:.86rem;color:var(--muted);margin-top:10px;max-width:52rem}
+.gt-legend b{color:var(--ink)}
+
 </style>
 </head>
 <body data-theme="archive">
@@ -290,15 +343,13 @@ footer.site a{color:var(--ink)}
     <header class="hero">
       <h1>The Goodman–Scaccia–Zarcone Family Tree</h1>
       <p class="intro">Everything found so far about Paul Goodman's family — his parents, brother and sister, grandparents, and the Italian towns behind them — gathered December 2026. On December 30, 2026, Paul provided Lawrence Goodman's 1967 obituary, which identifies the Goodman stepfather who gave Paul his last name, and said the Goodman family came to New York, New York, in 1904 from Russia.</p>
-      <figure>
-        <img src="/family-tree/assets/veroli.jpg" alt="Wide panorama of the hill town of Veroli in the province of Frosinone, Italy, with stone houses and church towers under a blue sky" width="2000" height="600">
-        <figcaption>Veroli, Italy — the town Paul's father came from, by family account. Photo: <a href="https://www.visitlazio.com/en/veroli/" target="_blank" rel="noopener">VisitLazio</a>.</figcaption>
-      </figure>
       <div class="legend" aria-label="How to read the evidence labels">
         <h2>How to read the labels</h2>
+        <div class="legend-grid">
         <p><span class="tag tag-verified">Verified record</span> Found in a record we can point to — census, burial, yearbook, or newspaper.</p>
         <p><span class="tag tag-account">Paul's family account</span> What Paul himself remembers and told us. Trusted, but not yet matched to a document.</p>
         <p><span class="tag tag-hypothesis">Hypothesis — unverified</span> A possible match the records suggest. Not proven. Shown so it isn't lost, never as fact.</p>
+        </div>
         <p>In the tree, solid boxes are Paul's own family; dashed purple boxes are the possible Zarcone family, not proven — kept separate and never merged into Paul's account.</p>
       </div>
       <p class="nophotos"><strong>About pictures:</strong> no family photographs were found in the files searched for this page, so none are shown. The pictures here are the places, the 1940 census document, Giuseppe Zarcone's 1905 ship manifest, and Lawrence Goodman's 1967 obituary clipping, shown under Documents with its full transcription.</p>
@@ -702,6 +753,536 @@ var SOURCES = [
   ["Maria Cristina Zarcone death record — FamilySearch ARK","https://www.familysearch.org/ark:/61903/1:1:QKMQ-WK4R"]
 ];
 
+
+/* ================= interactive tree — data =================
+   VITALS: structured birth/death data transcribed from each person's own
+   dates/facts text above (nothing added that the record does not state).
+   FAMS: descent families. Every parent/spouse edge below restates a
+   relationship the dataset itself states in a person's rel/facts text or in
+   the TREE glance — no link is invented. "dashed" child links are the ones
+   the dataset words as census/household membership rather than proven
+   parentage; "via" names the single parent the dataset names. */
+var VITALS = {
+  "paul-goodman":{b:"May 4, 1942",bp:"Rochester, NY"},
+  "maureen-goodman":{s:"Maureen G. Goodman",b:"about 1944",bp:"Rochester, NY"},
+  "paul-lawrence-goodman":{b:"1967"},
+  "scott-goodman":{tag:"Runs Fields of Green, Rochester"},
+  "mike-goodman":{s:"Michael “Mike” Goodman",tag:"Keeper of this page"},
+  "paul-scaccia":{b:"Nov 2, 1893",bp:"Veroli, Italy",bf:"Nov 2, 1893 · Italy (town: Veroli, by family account)",d:"Jul 13, 1946",dp:"Rochester, NY"},
+  "bertha-zarcone":{s:"Benedetta “Bertha” Zarcone",b:"Mar 6, 1910",bp:"Rochester, NY",d:"Nov 3, 2001",dp:"Rochester, NY"},
+  "nazerine-patricelli":{s:"Nazerine “Naz” Patricelli",b:"1930"},
+  "frank-patricelli":{b:"Jun 13, 1926",d:"Apr 8, 2008",dp:"Spencerport, NY"},
+  "ralph-joseph-scaccia":{b:"Sep 22, 1932",d:"Oct 8, 1999",dp:"Burlington, VT"},
+  "lawrence-goodman":{b:"May 1, 1904",d:"Nov 17, 1967",dp:"Rochester, NY"},
+  "isaac-goodman":{s:"Dr. Isaac Goodman",tag:"Lawrence's brother — Baltimore, MD"},
+  "gertrude-lane":{tag:"Lawrence's sister; Ned's mother"},
+  "ruth-brier":{b:"Mar 2, 1903",d:"Jan 1973",tag:"Of Claremont, California"},
+  "ned-pearlstein":{b:"Jul 1929",bp:"New York City",d:"Oct 15, 2023",dp:"Berkeley, CA"},
+  "morris-goodman":{b:"about 1874–78",d:"1969",tag:"Henry Street, Manhattan (1910)"},
+  "nettie-goodman":{s:"Nettie Kobrin Goodman",b:"1882",d:"1928"},
+  "ralph-scaccia":{tag:"From Italy — Rome, NY, then Rochester"},
+  "grandmother-scaccia":{tag:"Name not yet found"},
+  "anthony-zarcone":{s:"Anthony / Antonio Zarcone",b:"about 1880",tag:"163 Hartford St, Rochester (1920)"},
+  "angelina-zarcone-bondi":{s:"Angelina Zarcone · later Bondi",tag:"Farmed off Ridge Road, Greece, NY"},
+  "grandpa-bondi":{tag:"First name not yet found"},
+  "carlo-uncle":{s:"Carlo Zarcone — “Uncle Carlo”",tag:"Bertha's brother"},
+  "josephine-christine":{s:"Josephine &amp; Christine",b:"about 1911–14",tag:"Bertha's sisters"},
+  "concetta-zarcone":{b:"about 1916",bp:"Rochester, NY",tag:"1920 census household"},
+  "giuseppe-zarcone":{s:"Joseph (Giuseppe) Zarcone",b:"about 1866",bp:"Montedoro, Sicily",d:"Jan 26, 1929",dp:"Rochester, NY"},
+  "carmela-zarcone":{s:"Carmela DiFrancesca Zarcone",b:"about 1875",bp:"Montedoro, Sicily",d:"Sep 23, 1964",dp:"Rochester, NY"},
+  "benedetta-1894":{s:"Benedetta (the first)",b:"1894",bp:"Montedoro, Sicily",d:"Jul 7, 1894",dp:"Montedoro, Sicily"},
+  "benedetta-parisi":{s:"Benedetta Zarcone Parisi",b:"Jan 27, 1896",bp:"Montedoro, Sicily"},
+  "carlo-1898":{s:"Carlo Zarcone (b. 1898)",b:"Apr 29, 1898",bp:"Montedoro, Sicily"},
+  "maria-cristina":{s:"Maria Cristina Zarcone",b:"about 1903",bp:"Sicily",d:"Dec 16, 1905",dp:"Caltanissetta, Sicily"},
+  "rose-zarcone":{b:"about 1899–1900",bp:"Sicily"},
+  "samuel-zarcone":{b:"Oct 9, 1905",d:"Jul 1951"},
+  "angelina-helen":{s:"Angelina “Helen” Zarcone",b:"about 1910",bp:"Rochester, NY"},
+  "charles-zarcone":{s:"Charles N. Zarcone",b:"Aug 8, 1913",bp:"Rochester, NY",d:"Jun 10, 1986",dp:"Rochester, NY"},
+  "joseph-zarcone-1916":{s:"Joseph Zarcone (b. ~1916)",b:"about 1916",bp:"Rochester, NY"},
+  "sarah-zarcone":{b:"about 1919–20",bp:"Rochester, NY"},
+  "salvatore-difrancesco":{tag:"Of Montedoro, Sicily"},
+  "rosa-dello":{tag:"Of Montedoro, Sicily"}
+};
+var DOCIMG = {
+  "lawrence-goodman":{src:"/family-tree/assets/lawrence-goodman-obituary.jpg",alt:"Newspaper clipping of Lawrence Goodman's obituary, Rochester, November 1967",cap:"His 1967 obituary clipping, provided by Paul — full transcription under Documents below."},
+  "paul-scaccia":{src:"/family-tree/assets/census-1940-sheet-3a.jpg",alt:"Full 1940 census sheet 3A, Rochester — Paul Scaccia at line 39, Bertha at line 40",cap:"The 1940 census sheet 3A — Paul at line 39, Bertha at line 40, 2 Hollister Street."},
+  "bertha-zarcone":{src:"/family-tree/assets/census-1940-sheet-3a.jpg",alt:"Full 1940 census sheet 3A, Rochester — Paul Scaccia at line 39, Bertha at line 40",cap:"The 1940 census sheet 3A — Bertha at line 40, with Paul at line 39."},
+  "nazerine-patricelli":{src:"/family-tree/assets/census-1940-sheet-3b.jpg",alt:"Full 1940 census sheet 3B, Rochester — Nazerine at line 41, Ralph at line 42",cap:"The 1940 census sheet 3B — Nazerine at line 41, Ralph at line 42."},
+  "ralph-joseph-scaccia":{src:"/family-tree/assets/census-1940-sheet-3b.jpg",alt:"Full 1940 census sheet 3B, Rochester — Nazerine at line 41, Ralph at line 42",cap:"The 1940 census sheet 3B — Ralph at line 42, Nazerine at line 41."}
+};
+/* children entries: [childId, viaParentId|null, "solid"|"dashed"] */
+var FAMS = [
+  { id:"f-ralph", comp:0, partners:["ralph-scaccia","grandmother-scaccia"], children:[["paul-scaccia",null,"solid"]] },
+  { id:"f-anthony", comp:0, partners:["anthony-zarcone","angelina-zarcone-bondi","grandpa-bondi"], children:[["carlo-uncle",null,"solid"],["josephine-christine",null,"solid"],["concetta-zarcone",null,"dashed"]] },
+  { id:"f-morris", comp:0, partners:["morris-goodman","nettie-goodman"], children:[["ruth-brier",null,"solid"],["lawrence-goodman",null,"solid"],["gertrude-lane",null,"solid"],["isaac-goodman",null,"solid"]] },
+  { id:"f-paulscaccia", comp:0, partners:["paul-scaccia","bertha-zarcone"], children:[["nazerine-patricelli",null,"solid"],["ralph-joseph-scaccia",null,"solid"],["paul-goodman",null,"solid"]] },
+  { id:"f-frank", comp:0, partners:["frank-patricelli","nazerine-patricelli"], children:[] },
+  { id:"f-paulgoodman", comp:0, partners:["paul-goodman","maureen-goodman"], children:[["paul-lawrence-goodman",null,"solid"],["scott-goodman",null,"solid"],["mike-goodman",null,"solid"]] },
+  { id:"f-gertrude", comp:0, partners:["gertrude-lane"], children:[["ned-pearlstein",null,"solid"]] },
+  { id:"f-salvatore", comp:1, partners:["salvatore-difrancesco","rosa-dello"], children:[["carmela-zarcone",null,"solid"]] },
+  { id:"f-giuseppe", comp:1, partners:["giuseppe-zarcone","carmela-zarcone"], children:[["benedetta-1894",null,"solid"],["benedetta-parisi",null,"solid"],["carlo-1898",null,"solid"],["rose-zarcone",null,"solid"],["maria-cristina",null,"solid"],["samuel-zarcone",null,"solid"],["angelina-helen",null,"dashed"],["charles-zarcone","carmela-zarcone","solid"],["joseph-zarcone-1916",null,"dashed"],["sarah-zarcone",null,"dashed"]] }
+];
+var GT_DESCENT = { "paul-scaccia":"f-paulscaccia", "nazerine-patricelli":"f-frank", "paul-goodman":"f-paulgoodman", "gertrude-lane":"f-gertrude", "carmela-zarcone":"f-giuseppe" };
+var GT_XREF_CHILD = [ { child:"bertha-zarcone", fam:"f-anthony" } ];
+var GT_XREF_SPOUSE = [ { a:"lawrence-goodman", b:"bertha-zarcone", label:"m. after 1946" } ];
+var GT_LINES = {
+  goodman:["morris-goodman","nettie-goodman","lawrence-goodman","isaac-goodman","gertrude-lane","ruth-brier","ned-pearlstein","paul-goodman","maureen-goodman","paul-lawrence-goodman","scott-goodman","mike-goodman"],
+  scaccia:["ralph-scaccia","grandmother-scaccia","paul-scaccia","bertha-zarcone","nazerine-patricelli","frank-patricelli","ralph-joseph-scaccia","paul-goodman","paul-lawrence-goodman","scott-goodman","mike-goodman"],
+  zarcone:["anthony-zarcone","angelina-zarcone-bondi","grandpa-bondi","bertha-zarcone","carlo-uncle","josephine-christine","concetta-zarcone","giuseppe-zarcone","carmela-zarcone","benedetta-1894","benedetta-parisi","carlo-1898","maria-cristina","rose-zarcone","samuel-zarcone","angelina-helen","charles-zarcone","joseph-zarcone-1916","sarah-zarcone","salvatore-difrancesco","rosa-dello"]
+};
+var GT_FAMBYID = {}, GT_PARENTS = {}, GT_SPOUSES = {}, GT_CHILDREN = {}, GT_PLACED = {};
+FAMS.forEach(function(f){ GT_FAMBYID[f.id] = f; });
+function gtAddRel(map, k, v){ (map[k] = map[k] || []).push(v); }
+FAMS.forEach(function(f){
+  var couple = f.partners.slice(0, 2);
+  for (var i = 0; i + 1 < f.partners.length; i++) { gtAddRel(GT_SPOUSES, f.partners[i], f.partners[i + 1]); gtAddRel(GT_SPOUSES, f.partners[i + 1], f.partners[i]); }
+  f.partners.forEach(function(id){ GT_PLACED[id] = true; });
+  f.children.forEach(function(c){
+    GT_PLACED[c[0]] = true;
+    var ps = c[1] ? [c[1]] : couple;
+    GT_PARENTS[c[0]] = ps.slice();
+    ps.forEach(function(par){ gtAddRel(GT_CHILDREN, par, c[0]); });
+  });
+});
+GT_XREF_CHILD.forEach(function(x){
+  var f = GT_FAMBYID[x.fam], couple = f.partners.slice(0, 2);
+  GT_PARENTS[x.child] = couple.slice();
+  couple.forEach(function(par){ gtAddRel(GT_CHILDREN, par, x.child); });
+});
+GT_XREF_SPOUSE.forEach(function(x){ gtAddRel(GT_SPOUSES, x.a, x.b); gtAddRel(GT_SPOUSES, x.b, x.a); });
+var GT_UNPLACED = PEOPLE.filter(function(p){ return !GT_PLACED[p.id]; });
+
+function secGraph(){
+  var tray = GT_UNPLACED.map(function(p){ return treeBox({ name:p.name, sub:p.dates, tiers:p.tiers, person:p.id }); }).join("");
+  return '<section class="blk" id="graphtree"><h2 class="sec-h">The Family Tree — Interactive</h2>' +
+  '<p class="sec-sub">The whole tree on one canvas — every person below, connected to their parents, spouses and children exactly as the records on this page state them. Drag to pan; scroll, pinch, or use the buttons to zoom. The chart opens on the full tree, then flies in to Mike\'s direct line. Tap any person to fly to them and open their card.</p>' +
+  '<div class="gt-controls">' +
+    '<input type="search" id="gt-search" list="gt-names" placeholder="Find a person…" aria-label="Find a person">' +
+    '<datalist id="gt-names">' + PEOPLE.map(function(p){ return '<option value="' + p.name.replace(/"/g, "&quot;") + '">'; }).join("") + "</datalist>" +
+    '<select id="gt-line" aria-label="Focus one family line"><option value="all">All lines</option><option value="goodman">Goodman line</option><option value="scaccia">Scaccia line</option><option value="zarcone">Zarcone line</option></select>' +
+    '<button type="button" id="gt-zout" aria-label="Zoom out">−</button>' +
+    '<button type="button" id="gt-zin" aria-label="Zoom in">+</button>' +
+    '<button type="button" id="gt-fit">Fit whole tree</button>' +
+    '<button type="button" id="gt-mike">Mike\'s line</button>' +
+  "</div>" +
+  '<div class="gt-wrap"><div class="gt-stage" id="gt-stage"><svg id="gt-svg" role="group" aria-label="Interactive family tree chart"><g id="gt-world"></g></svg></div>' +
+  '<aside class="gt-panel" id="gt-panel" aria-label="Person details"></aside></div>' +
+  '<p class="gt-legend"><b>How the lines read:</b> solid lines are relationships the records on this page state outright. <b>Dashed lines</b> are census-household links — the person was in the household, in the record\'s own wording, and the chart keeps that wording honest. The one <b>curved red line</b> is a link drawn across the chart (a second marriage, or a daughter placed with her husband). Round medallions carry initials only: no family photographs were found for this page, so nobody is given a face they may not have had. The dashed-purple family at the right is the Montedoro hypothesis household — kept on the chart, kept separate, never merged.</p>' +
+  '<h3 class="group-h">Not yet placed</h3><p class="group-note">These entries have no proven link to anyone in the chart, so they stay off it rather than be guessed onto it. Tap one to open its full record.</p>' +
+  '<div class="gt-tray">' + tray + "</div></section>";
+}
+
+/* ================= interactive tree — engine ================= */
+var GT = { sel:null, view:{ k:1, tx:0, ty:0 }, anim:null, pos:{}, bb:null, edges:[], built:false };
+var GT_NW = 196, GT_NH = 104, GT_PGAP = 16, GT_CGAP = 30, GT_VGAP = 92;
+
+function gtFamWidth(f){
+  if (f._w) return f._w;
+  var pw = f.partners.length * GT_NW + (f.partners.length - 1) * GT_PGAP, cw = 0;
+  f.children.forEach(function(c, i){ cw += gtBlockWidth(c[0]) + (i ? GT_CGAP : 0); });
+  f._w = Math.max(pw, cw, GT_NW);
+  return f._w;
+}
+function gtBlockWidth(childId){
+  var df = GT_DESCENT[childId];
+  return df ? gtFamWidth(GT_FAMBYID[df]) : GT_NW;
+}
+function gtPlace(f, x, y){
+  f._x = x; f._y = y;
+  var pw = f.partners.length * GT_NW + (f.partners.length - 1) * GT_PGAP;
+  var sx = x + (f._w - pw) / 2;
+  f.partners.forEach(function(id, i){ GT.pos[id] = { x:sx + i * (GT_NW + GT_PGAP), y:y }; });
+  if (!f.children.length) return;
+  var cw = 0;
+  f.children.forEach(function(c, i){ cw += gtBlockWidth(c[0]) + (i ? GT_CGAP : 0); });
+  var cx = x + (f._w - cw) / 2, cy = y + GT_NH + GT_VGAP;
+  f.children.forEach(function(c){
+    var bw = gtBlockWidth(c[0]), df = GT_DESCENT[c[0]];
+    if (df) gtPlace(GT_FAMBYID[df], cx, cy);
+    else GT.pos[c[0]] = { x:cx, y:cy };
+    cx += bw + GT_CGAP;
+  });
+}
+function gtLayout(){
+  GT.pos = {};
+  FAMS.forEach(function(f){ gtFamWidth(f); });
+  var roots = FAMS.filter(function(f){
+    return !Object.keys(GT_DESCENT).some(function(k){ return GT_DESCENT[k] === f.id; });
+  });
+  var x = 0, prevComp = null;
+  roots.forEach(function(f){
+    if (prevComp !== null && f.comp !== prevComp) x += 130;
+    else if (prevComp !== null) x += 48;
+    gtPlace(f, x, 70);
+    x += f._w;
+    prevComp = f.comp;
+  });
+  var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  Object.keys(GT.pos).forEach(function(id){
+    var p = GT.pos[id];
+    minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
+    maxX = Math.max(maxX, p.x + GT_NW); maxY = Math.max(maxY, p.y + GT_NH);
+  });
+  GT.bb = { x:minX - 30, y:minY - 66, w:(maxX - minX) + 60, h:(maxY - minY) + 96 };
+  GT.compX = {};
+  FAMS.forEach(function(f){
+    if (GT.compX[f.comp] === undefined) GT.compX[f.comp] = f._x;
+  });
+}
+function gtInitials(p){
+  var v = VITALS[p.id] || {}, nm = (v.s || p.name).replace(/[“”"']/g, " ");
+  var words = nm.split(/[\s·—-]+/).filter(function(w){ return /[A-Za-zÀ-Þ]/.test(w.charAt(0)); });
+  if (!words.length) return "?";
+  var a = words[0].charAt(0).toUpperCase();
+  var b = words.length > 1 ? words[words.length - 1].charAt(0).toUpperCase() : "";
+  return a + b;
+}
+function gtYears(v){
+  var by = v.b && (v.b.match(/\d{4}/) || [])[0], dy = v.d && (v.d.match(/\d{4}/) || [])[0];
+  if (by && dy) return by + "–" + dy;
+  if (by) return "b. " + by;
+  if (dy) return "d. " + dy;
+  return "";
+}
+function gtNameLines(name){
+  var words = name.replace(/&amp;/g, "&").split(" "), lines = [], cur = "";
+  words.forEach(function(w){
+    if (cur && (cur + " " + w).length > 16) { lines.push(cur); cur = w; }
+    else cur = cur ? cur + " " + w : w;
+  });
+  if (cur) lines.push(cur);
+  if (lines.length > 2) { lines = [lines[0], lines.slice(1).join(" ")]; }
+  return lines;
+}
+function gtEsc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function gtNodeSVG(p){
+  var v = VITALS[p.id] || {}, pos = GT.pos[p.id];
+  var short = v.s || p.name;
+  var lines = gtNameLines(short.replace(/&amp;/g, "&"));
+  var yrs = gtYears(v);
+  var subs = [];
+  if (yrs) subs.push(yrs);
+  if (v.bp) subs.push("b. " + v.bp);
+  if (!subs.length && v.tag) subs.push(v.tag);
+  else if (subs.length === 1 && v.tag && !v.bp) subs.push(v.tag);
+  var hyp = p.tiers.indexOf("hypothesis") >= 0 || p.group === 4;
+  var h = '<g class="gt-node' + (hyp ? " hyp" : "") + '" data-gt="' + p.id + '" tabindex="0" focusable="true" role="button" aria-label="' + gtEsc(p.name) + (p.dates ? " — " + gtEsc(p.dates) : "") + '" transform="translate(' + pos.x + "," + pos.y + ')">';
+  h += '<rect width="' + GT_NW + '" height="' + GT_NH + '" rx="10"></rect>';
+  h += '<circle class="gt-med" cx="31" cy="' + (GT_NH / 2) + '" r="21"></circle>';
+  h += '<text class="gt-medtx" x="31" y="' + (GT_NH / 2) + '" dy=".36em">' + gtInitials(p) + "</text>";
+  var ty = lines.length > 1 ? 27 : 34;
+  lines.forEach(function(ln){ h += '<text class="gt-nm" x="62" y="' + ty + '">' + gtEsc(ln) + "</text>"; ty += 17; });
+  ty += 5;
+  subs.slice(0, 2).forEach(function(sn){ h += '<text class="gt-sub" x="62" y="' + ty + '">' + gtEsc(sn) + "</text>"; ty += 15; });
+  return h + "</g>";
+}
+function gtCouplePoint(f){
+  var a = GT.pos[f.partners[0]], b = GT.pos[f.partners[1]];
+  if (!b) return { x:a.x + GT_NW / 2, y:a.y + GT_NH };
+  return { x:(a.x + b.x + GT_NW) / 2, y:a.y + GT_NH };
+}
+function gtBuildSVG(){
+  var s = "";
+  s += '<text class="gt-clabel" x="' + GT.compX[0] + '" y="34">PAUL\'S FAMILY — AS DOCUMENTED</text>';
+  s += '<text class="gt-clabel" x="' + GT.compX[1] + '" y="34">THE POSSIBLE ZARCONE FAMILY OF MONTEDORO — HYPOTHESIS, UNPROVEN</text>';
+  GT.edges = [];
+  FAMS.forEach(function(f){
+    for (var i = 0; i + 1 < f.partners.length; i++) {
+      var a = GT.pos[f.partners[i]], b = GT.pos[f.partners[i + 1]];
+      var y = a.y + GT_NH / 2;
+      s += '<path class="gt-edge gt-spouse" data-e="' + GT.edges.length + '" d="M' + (a.x + GT_NW) + " " + y + " L" + b.x + " " + y + '"></path>';
+      GT.edges.push({ kind:"spouse", nodes:[f.partners[i], f.partners[i + 1]] });
+    }
+    if (!f.children.length) return;
+    var cp = gtCouplePoint(f), barY = cp.y + GT_VGAP * 0.46;
+    f.children.forEach(function(c){
+      var tp = GT.pos[c[0]], tx = tp.x + GT_NW / 2;
+      var ox = c[1] ? GT.pos[c[1]].x + GT_NW / 2 : cp.x;
+      s += '<path class="gt-edge' + (c[2] === "dashed" ? " dashed" : "") + '" data-e="' + GT.edges.length + '" d="M' + ox + " " + cp.y + " L" + ox + " " + barY + " L" + tx + " " + barY + " L" + tx + " " + tp.y + '"></path>';
+      GT.edges.push({ kind:"child", nodes:[c[0]].concat(GT_PARENTS[c[0]] || []) });
+    });
+  });
+  GT_XREF_CHILD.forEach(function(xr){
+    var f = GT_FAMBYID[xr.fam], cp = gtCouplePoint(f), tp = GT.pos[xr.child], tx = tp.x + GT_NW / 2;
+    s += '<path class="gt-xref" data-e="' + GT.edges.length + '" d="M' + cp.x + " " + cp.y + " C " + cp.x + " " + (tp.y - 30) + ", " + tx + " " + (cp.y + 60) + ", " + tx + " " + tp.y + '"></path>';
+    GT.edges.push({ kind:"child", nodes:[xr.child].concat(GT_PARENTS[xr.child] || []) });
+  });
+  GT_XREF_SPOUSE.forEach(function(xs){
+    var a = GT.pos[xs.a], b = GT.pos[xs.b];
+    var acx = a.x + GT_NW / 2, bcx = b.x + GT_NW / 2;
+    var ax, bx, ay = a.y + GT_NH / 2, by = b.y + GT_NH / 2;
+    if (acx < bcx) { ax = a.x + GT_NW; bx = b.x; } else { ax = a.x; bx = b.x + GT_NW; }
+    var mx = (ax + bx) / 2, my = Math.min(ay, by) - 46;
+    s += '<path class="gt-xref" data-e="' + GT.edges.length + '" d="M' + ax + " " + ay + " Q " + mx + " " + my + ", " + bx + " " + by + '"></path>';
+    s += '<text class="gt-xlabel" x="' + mx + '" y="' + (my + 16) + '" text-anchor="middle">' + xs.label + "</text>";
+    GT.edges.push({ kind:"spouse", nodes:[xs.a, xs.b] });
+  });
+  PEOPLE.forEach(function(p){ if (GT_PLACED[p.id]) s += gtNodeSVG(p); });
+  return s;
+}
+/* ---- view / camera ---- */
+function gtStage(){ return document.getElementById("gt-stage"); }
+function gtWorld(){ return document.getElementById("gt-world"); }
+function gtApply(){ var w = gtWorld(); if (w) w.setAttribute("transform", "translate(" + GT.view.tx + "," + GT.view.ty + ") scale(" + GT.view.k + ")"); }
+function gtAnimate(to, dur){
+  if (GT.anim) cancelAnimationFrame(GT.anim);
+  var from = { k:GT.view.k, tx:GT.view.tx, ty:GT.view.ty }, t0 = performance.now();
+  var step = function(t){
+    var u = Math.min(1, (t - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    GT.view = { k:from.k + (to.k - from.k) * e, tx:from.tx + (to.tx - from.tx) * e, ty:from.ty + (to.ty - from.ty) * e };
+    gtApply();
+    if (u < 1) GT.anim = requestAnimationFrame(step); else GT.anim = null;
+  };
+  GT.anim = requestAnimationFrame(step);
+}
+function gtFit(anim){
+  var st = gtStage(); if (!st || !GT.bb) return;
+  var r = st.getBoundingClientRect();
+  var k = Math.min(r.width / GT.bb.w, r.height / GT.bb.h);
+  k = Math.min(k, 1.1);
+  var to = { k:k, tx:(r.width - GT.bb.w * k) / 2 - GT.bb.x * k, ty:(r.height - GT.bb.h * k) / 2 - GT.bb.y * k };
+  if (anim) gtAnimate(to, 750); else { GT.view = to; gtApply(); }
+}
+function gtCenter(id, k, anim){
+  var st = gtStage(), p = GT.pos[id]; if (!st || !p) return;
+  var r = st.getBoundingClientRect();
+  k = k || Math.max(GT.view.k, 0.95);
+  k = Math.min(k, 1.5);
+  var cx = p.x + GT_NW / 2, cy = p.y + GT_NH / 2;
+  var panel = document.getElementById("gt-panel");
+  var shiftX = 0;
+  if (panel && panel.classList.contains("open") && r.width > 700) shiftX = -150;
+  var to = { k:k, tx:r.width / 2 - cx * k + shiftX, ty:r.height / 2 - cy * k };
+  if (anim) gtAnimate(to, 800); else { GT.view = to; gtApply(); }
+}
+/* ---- selection, lineage, panel ---- */
+function gtPathSet(a, b){
+  var adj = {};
+  function link(x, y){ (adj[x] = adj[x] || []).push(y); (adj[y] = adj[y] || []).push(x); }
+  Object.keys(GT_PARENTS).forEach(function(id){ (GT_PARENTS[id] || []).forEach(function(par){ link(id, par); }); });
+  Object.keys(GT_SPOUSES).forEach(function(id){ (GT_SPOUSES[id] || []).forEach(function(sp){ link(id, sp); }); });
+  var prev = {}, q = [a], seen = {}; seen[a] = true;
+  while (q.length) {
+    var cur = q.shift();
+    if (cur === b) break;
+    (adj[cur] || []).forEach(function(n){ if (!seen[n]) { seen[n] = true; prev[n] = cur; q.push(n); } });
+  }
+  var set = {};
+  if (!seen[b]) return set;
+  var c = b;
+  while (c) { set[c] = true; if (c === a) break; c = prev[c]; }
+  return set;
+}
+function gtAncestorSet(id){
+  var set = {}; set[id] = true;
+  var stack = [id];
+  while (stack.length) {
+    var cur = stack.pop();
+    (GT_PARENTS[cur] || []).forEach(function(par){ if (!set[par]) { set[par] = true; stack.push(par); } });
+  }
+  return set;
+}
+function gtHighlight(set){
+  document.querySelectorAll("#gt-world .gt-node").forEach(function(n){
+    n.classList.toggle("lit", !!set[n.getAttribute("data-gt")]);
+  });
+  document.querySelectorAll("#gt-world [data-e]").forEach(function(el){
+    var e = GT.edges[+el.getAttribute("data-e")], lit = false;
+    if (e) {
+      if (e.kind === "spouse") lit = !!set[e.nodes[0]] && !!set[e.nodes[1]];
+      else lit = !!set[e.nodes[0]] && e.nodes.slice(1).some(function(n){ return !!set[n]; });
+    }
+    el.classList.toggle("lit", lit);
+  });
+}
+function gtChips(title, ids){
+  if (!ids || !ids.length) return "";
+  var seen = {}, out = [];
+  ids.forEach(function(id){ if (!seen[id] && byId[id]) { seen[id] = true; out.push(id); } });
+  if (!out.length) return "";
+  return "<h4>" + title + '</h4><div class="gt-chips">' + out.map(function(id){
+    return '<button type="button" data-jump="' + id + '">' + byId[id].name + "</button>";
+  }).join("") + "</div>";
+}
+function gtShowPanel(id){
+  var panel = document.getElementById("gt-panel"), p = byId[id], v = VITALS[id] || {};
+  if (!panel || !p) return;
+  var born = v.bf || ((v.b || "") + (v.bp ? " · " + v.bp : ""));
+  var died = (v.d || "") + (v.dp ? " · " + v.dp : "");
+  var h = '<button type="button" class="gt-close" id="gt-close" aria-label="Close details">×</button>';
+  h += "<h3>" + p.name + "</h3><div>" + tagsHTML(p.tiers) + '</div><p class="gt-rel">' + p.rel + "</p>";
+  var di = p.img || DOCIMG[id];
+  if (di) h += '<img src="' + di.src + '" alt="' + di.alt + '"><p class="gt-cap">' + di.cap + "</p>";
+  if (born || died) {
+    h += "<table>";
+    if (born) h += "<tr><th>Born</th><td>" + born + "</td></tr>";
+    if (died) h += "<tr><th>Died</th><td>" + died + "</td></tr>";
+    h += "</table>";
+  } else {
+    h += '<p class="gt-rel">Dates not yet found — the full record says what is known.</p>';
+  }
+  h += gtChips("Parents", GT_PARENTS[id]);
+  h += gtChips("Spouse", GT_SPOUSES[id]);
+  h += gtChips("Children", GT_CHILDREN[id]);
+  h += '<div class="btn-row"><button type="button" class="btn" id="gt-full">Open the full record</button></div>';
+  panel.innerHTML = h;
+  panel.classList.add("open");
+  document.getElementById("gt-close").addEventListener("click", function(){
+    panel.classList.remove("open");
+    GT.sel = null;
+    document.querySelectorAll("#gt-world .gt-node.sel").forEach(function(n){ n.classList.remove("sel"); });
+    gtHighlight({});
+  });
+  document.getElementById("gt-full").addEventListener("click", function(){ openPerson(id); });
+  panel.querySelectorAll("[data-jump]").forEach(function(btn){
+    btn.addEventListener("click", function(){ gtFocus(btn.getAttribute("data-jump"), true); });
+  });
+}
+function gtSelect(id, openPanel){
+  GT.sel = id;
+  document.querySelectorAll("#gt-world .gt-node").forEach(function(n){
+    n.classList.toggle("sel", n.getAttribute("data-gt") === id);
+  });
+  var set = id === "mike-goodman" ? gtAncestorSet(id) : gtPathSet(id, "mike-goodman");
+  if (!Object.keys(set).length) set = gtAncestorSet(id);
+  gtHighlight(set);
+  if (openPanel) gtShowPanel(id);
+}
+function gtFocus(id, openPanel){
+  if (!GT_PLACED[id]) { openPerson(id); return; }
+  gtSelect(id, openPanel);
+  gtCenter(id, null, true);
+}
+function gtApplyLine(){
+  var sel = document.getElementById("gt-line");
+  var val = sel ? sel.value : "all";
+  var set = val === "all" ? null : {};
+  if (set) (GT_LINES[val] || []).forEach(function(id){ set[id] = true; });
+  document.querySelectorAll("#gt-world .gt-node").forEach(function(n){
+    n.classList.toggle("dim", !!set && !set[n.getAttribute("data-gt")]);
+  });
+  document.querySelectorAll("#gt-world [data-e]").forEach(function(el){
+    var e = GT.edges[+el.getAttribute("data-e")], dim = false;
+    if (set && e) dim = !e.nodes.every(function(n){ return !!set[n]; }) && !e.nodes.some(function(n){ return !!set[n]; });
+    el.classList.toggle("dim", dim);
+  });
+}
+/* ---- init ---- */
+function initGraph(){
+  var stage = gtStage(), world = gtWorld();
+  if (!stage || !world) return;
+  if (!GT.built) { gtLayout(); GT.built = true; }
+  world.innerHTML = gtBuildSVG();
+  GT.view = { k:1, tx:0, ty:0 };
+  gtFit(false);
+  /* pointer pan / pinch / tap */
+  var ptrs = {}, dragMoved = 0, lastPinch = 0, downPos = null, downGt = null;
+  stage.addEventListener("pointerdown", function(e){
+    var g0 = e.target.closest ? e.target.closest("[data-gt]") : null;
+    downGt = g0 ? g0.getAttribute("data-gt") : null;
+    ptrs[e.pointerId] = { x:e.clientX, y:e.clientY };
+    dragMoved = 0;
+    downPos = { x:e.clientX, y:e.clientY };
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (GT.anim) { cancelAnimationFrame(GT.anim); GT.anim = null; }
+  });
+  stage.addEventListener("pointermove", function(e){
+    if (!ptrs[e.pointerId]) return;
+    var prev = ptrs[e.pointerId];
+    ptrs[e.pointerId] = { x:e.clientX, y:e.clientY };
+    var ids = Object.keys(ptrs);
+    if (ids.length === 1) {
+      var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      GT.view.tx += dx; GT.view.ty += dy;
+      gtApply();
+    } else if (ids.length === 2) {
+      var p1 = ptrs[ids[0]], p2 = ptrs[ids[1]];
+      var d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      if (lastPinch > 0) {
+        var r = stage.getBoundingClientRect();
+        var mx = (p1.x + p2.x) / 2 - r.left, my = (p1.y + p2.y) / 2 - r.top;
+        gtZoomAt(mx, my, d / lastPinch);
+      }
+      lastPinch = d;
+      dragMoved = 99;
+    }
+  });
+  function endPtr(e){
+    var wasTap = dragMoved < 6 && downPos;
+    delete ptrs[e.pointerId];
+    if (!Object.keys(ptrs).length) lastPinch = 0;
+    if (wasTap) {
+      var tid = downGt;
+      if (!tid) {
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var g = el && el.closest ? el.closest("[data-gt]") : null;
+        if (g) tid = g.getAttribute("data-gt");
+      }
+      if (tid) gtFocus(tid, true);
+    }
+    downPos = null;
+    downGt = null;
+  }
+  stage.addEventListener("pointerup", endPtr);
+  stage.addEventListener("pointercancel", endPtr);
+  stage.addEventListener("wheel", function(e){
+    e.preventDefault();
+    if (GT.anim) { cancelAnimationFrame(GT.anim); GT.anim = null; }
+    var r = stage.getBoundingClientRect();
+    gtZoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0013));
+  }, { passive:false });
+  function gtZoomAt(mx, my, f){
+    var k0 = GT.view.k, k1 = Math.max(0.05, Math.min(2.8, k0 * f));
+    var wx = (mx - GT.view.tx) / k0, wy = (my - GT.view.ty) / k0;
+    GT.view.k = k1;
+    GT.view.tx = mx - wx * k1;
+    GT.view.ty = my - wy * k1;
+    gtApply();
+  }
+  stage.addEventListener("keydown", function(e){
+    var g = e.target.closest ? e.target.closest("[data-gt]") : null;
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); gtFocus(g.getAttribute("data-gt"), true); }
+  });
+  /* controls */
+  document.getElementById("gt-fit").addEventListener("click", function(){ gtFit(true); });
+  document.getElementById("gt-mike").addEventListener("click", function(){ gtFocus("mike-goodman", true); });
+  document.getElementById("gt-zin").addEventListener("click", function(){
+    var r = stage.getBoundingClientRect();
+    var cx = r.width / 2, cy = r.height / 2, k0 = GT.view.k;
+    var wx = (cx - GT.view.tx) / k0, wy = (cy - GT.view.ty) / k0, k1 = Math.min(2.8, k0 * 1.3);
+    gtAnimate({ k:k1, tx:cx - wx * k1, ty:cy - wy * k1 }, 220);
+  });
+  document.getElementById("gt-zout").addEventListener("click", function(){
+    var r = stage.getBoundingClientRect();
+    var cx = r.width / 2, cy = r.height / 2, k0 = GT.view.k;
+    var wx = (cx - GT.view.tx) / k0, wy = (cy - GT.view.ty) / k0, k1 = Math.max(0.05, k0 / 1.3);
+    gtAnimate({ k:k1, tx:cx - wx * k1, ty:cy - wy * k1 }, 220);
+  });
+  document.getElementById("gt-line").addEventListener("change", gtApplyLine);
+  var search = document.getElementById("gt-search");
+  search.addEventListener("change", function(){
+    var q = search.value.trim().toLowerCase(); if (!q) return;
+    var found = null;
+    PEOPLE.forEach(function(p){
+      var v = VITALS[p.id] || {};
+      if (p.name.toLowerCase() === q || (v.s && v.s.replace(/&amp;/g, "&").toLowerCase() === q)) found = p.id;
+    });
+    if (!found) PEOPLE.forEach(function(p){ if (!found && p.name.toLowerCase().indexOf(q) === 0) found = p.id; });
+    if (found) gtFocus(found, true);
+  });
+  /* intro: fit, then fly to Mike's line (params: ?gtfit=1 stays fitted, ?gtselect=id opens that person) */
+  var params = new URLSearchParams(location.search);
+  var pre = params.get("gtselect");
+  if (GT.sel && byId[GT.sel] && GT_PLACED[GT.sel]) {
+    gtSelect(GT.sel, false);
+  } else if (pre && byId[pre]) {
+    setTimeout(function(){ gtFocus(pre, true); }, 450);
+  } else if (params.get("gtfit") !== "1") {
+    setTimeout(function(){ gtSelect("mike-goodman", false); gtCenter("mike-goodman", 0.95, true); }, 650);
+  }
+}
+
 /* ================= rendering — one dataset, four designs ================= */
 var byId = {}; PEOPLE.forEach(function(p){ byId[p.id] = p; });
 var state = { filter: "everyone" };
@@ -806,9 +1387,9 @@ function secQuestions(){
   });
   return h + "</div></section>";
 }
-function sections(theme){ return secTree() + secPeople(theme) + secTimeline() + secPlaces() + secDocuments() + secQuestions(); }
+function sections(theme){ return secGraph() + secTree() + secPeople(theme) + secTimeline() + secPlaces() + secDocuments() + secQuestions(); }
 var NAVS = [
-  ["tree","The tree"],["people","Everybody"],["goodman","The Goodmans"],["timeline","Timeline"],["places","Places"],["documents","Documents"],["questions","Open questions"]
+  ["graphtree","Interactive tree"],["tree","The tree"],["people","Everybody"],["goodman","The Goodmans"],["timeline","Timeline"],["places","Places"],["documents","Documents"],["questions","Open questions"]
 ];
 function navLinks(){ return NAVS.map(function(n){ return '<a href="#' + n[0] + '">' + n[1] + "</a>"; }).join(""); }
 function render(theme){
@@ -823,14 +1404,15 @@ function render(theme){
       sections(theme);
   } else if (theme === "press") {
     h = '<div class="pr-masthead"><div class="orn">❦</div><div class="pr-title">The Family, Pressed &amp; Bound</div><p class="pr-sub">Being a true &amp; faithful record of the Goodman, Scaccia &amp; Zarcone lines — read it as a book, chapter by chapter.</p></div>' +
-      '<nav class="pr-chapters"><a href="#tree">Chapter I · The Tree</a><a href="#people">Chapter II · Everybody</a><a href="#goodman">Chapter III · The Goodmans</a><a href="#timeline">Chapter IV · Timeline</a><a href="#places">Chapter V · Places</a><a href="#documents">Chapter VI · Documents</a><a href="#questions">Chapter VII · Open Questions</a><a href="#request">Contribute a Leaf</a></nav>' +
+      '<nav class="pr-chapters"><a href="#graphtree">Frontispiece · The Interactive Tree</a><a href="#tree">Chapter I · The Tree</a><a href="#people">Chapter II · Everybody</a><a href="#goodman">Chapter III · The Goodmans</a><a href="#timeline">Chapter IV · Timeline</a><a href="#places">Chapter V · Places</a><a href="#documents">Chapter VI · Documents</a><a href="#questions">Chapter VII · Open Questions</a><a href="#request">Contribute a Leaf</a></nav>' +
       '<div class="pr-book">' + sections(theme) + "</div>";
   } else {
-    h = '<div class="sw-top"><b>Family Index</b><nav><a href="#people">INDEX</a><a href="#timeline">BY YEAR</a><a href="#places">BY PLACE</a><a href="#documents">DOCUMENTS</a><a href="#questions">OPEN</a><a href="#request">+ ADD</a></nav></div>' +
+    h = '<div class="sw-top"><b>Family Index</b><nav><a href="#graphtree">TREE</a><a href="#people">INDEX</a><a href="#timeline">BY YEAR</a><a href="#places">BY PLACE</a><a href="#documents">DOCUMENTS</a><a href="#questions">OPEN</a><a href="#request">+ ADD</a></nav></div>' +
       '<div class="sw-frame">' + sections(theme) + "</div>";
   }
   app.innerHTML = h;
   applyFilter();
+  initGraph();
 }
 /* filter */
 function applyFilter(){
