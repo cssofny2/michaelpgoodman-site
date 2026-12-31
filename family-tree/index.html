@@ -294,6 +294,8 @@ footer.site a{color:var(--ink)}
 .gt-node.sel rect{stroke:var(--accent2);stroke-width:3}
 .gt-node.lit rect{stroke:var(--accent)}
 .gt-node.dim{opacity:.16}
+.gt-node.gt-sum rect{stroke:var(--muted);stroke-dasharray:6 4}
+.gt-node.gt-sum .gt-med{fill:var(--muted)}
 .gt-edge.dim,.gt-spouse.dim,.gt-xref.dim{opacity:.08}
 .gt-med{fill:var(--accent)}
 .gt-node.hyp .gt-med{fill:var(--hyp)}
@@ -408,6 +410,7 @@ body[data-theme="index"] .gt-close{color:#fff}
 <noscript><div class="wrap"><p><strong>This family tree is drawn with JavaScript.</strong> The short version: Paul Goodman (b. May 4, 1942, Rochester) is the son of Paul Scaccia (Nov 2, 1893, Italy – July 13, 1946, Rochester) and Benedetta “Bertha” Zarcone (b. March 6, 1910, Rochester). His siblings are Nazerine Patricelli and Ralph Joseph Scaccia (1932–1999). Enable JavaScript to explore every person, the timeline, the places, the documents and the open questions — or go back to the <a href="/">home page</a>.</p></div></noscript>
 <script>
 /* ================= shared dataset — identical in all four designs ================= */
+/* === GENERATED:PEOPLE:BEGIN — emitted by family-tree/tools/build_dataset.mjs from roster JSON (see family-tree/IMPORT-SPEC.md); do not hand-edit between the markers === */
 var TIER_LABEL = { verified: "Verified record", account: "Paul's family account", hypothesis: "Hypothesis — unverified" };
 var GROUPS = [
   "Paul and his family today",
@@ -598,6 +601,7 @@ var PEOPLE = [
   facts:["Louise A. Zarcone Carafice: born February 13, 1918, Rochester; died March 6, 2008; daughter of Carlo & Concettina Zarcone","Siblings named in her obituary: Mary DiFiore, Caroline Zarcone, Nellie DiJune, Peter Zarcone"],
   conflicts:["Three Carlo Zarcones now stand separately on this page: Bertha's brother (family account), Carlo (b. 1898, Montedoro hypothesis), and this Carlo, husband of Concettina. No record yet says any two are the same man."] }
 ];
+/* === GENERATED:PEOPLE:END === */
 
 /* ---------- Tree at a glance (mirrors Paul's page; hypothesis family kept separate) ---------- */
 var TREE = [
@@ -762,6 +766,7 @@ var SOURCES = [
    the TREE glance — no link is invented. "dashed" child links are the ones
    the dataset words as census/household membership rather than proven
    parentage; "via" names the single parent the dataset names. */
+/* === GENERATED:GRAPH:BEGIN — emitted by family-tree/tools/build_dataset.mjs from roster JSON (see family-tree/IMPORT-SPEC.md); do not hand-edit between the markers === */
 var VITALS = {
   "paul-goodman":{b:"May 4, 1942",bp:"Rochester, NY"},
   "maureen-goodman":{s:"Maureen G. Goodman",b:"about 1944",bp:"Rochester, NY"},
@@ -830,6 +835,7 @@ var GT_LINES = {
   scaccia:["ralph-scaccia","grandmother-scaccia","paul-scaccia","bertha-zarcone","nazerine-patricelli","frank-patricelli","ralph-joseph-scaccia","paul-goodman","paul-lawrence-goodman","scott-goodman","mike-goodman"],
   zarcone:["anthony-zarcone","angelina-zarcone-bondi","grandpa-bondi","bertha-zarcone","carlo-uncle","josephine-christine","concetta-zarcone","giuseppe-zarcone","carmela-zarcone","benedetta-1894","benedetta-parisi","carlo-1898","maria-cristina","rose-zarcone","samuel-zarcone","angelina-helen","charles-zarcone","joseph-zarcone-1916","sarah-zarcone","salvatore-difrancesco","rosa-dello"]
 };
+/* === GENERATED:GRAPH:END === */
 var GT_FAMBYID = {}, GT_PARENTS = {}, GT_SPOUSES = {}, GT_CHILDREN = {}, GT_PLACED = {};
 FAMS.forEach(function(f){ GT_FAMBYID[f.id] = f; });
 function gtAddRel(map, k, v){ (map[k] = map[k] || []).push(v); }
@@ -864,22 +870,68 @@ function secGraph(){
     '<button type="button" id="gt-zin" aria-label="Zoom in">+</button>' +
     '<button type="button" id="gt-fit">Fit whole tree</button>' +
     '<button type="button" id="gt-mike">Mike\'s line</button>' +
+    (GT_BIG ? '<button type="button" id="gt-expandall">Expand all branches</button>' : "") +
   "</div>" +
   '<div class="gt-wrap"><div class="gt-stage" id="gt-stage"><svg id="gt-svg" role="group" aria-label="Interactive family tree chart"><g id="gt-world"></g></svg></div>' +
   '<aside class="gt-panel" id="gt-panel" aria-label="Person details"></aside></div>' +
-  '<p class="gt-legend"><b>How the lines read:</b> solid lines are relationships the records on this page state outright. <b>Dashed lines</b> are census-household links — the person was in the household, in the record\'s own wording, and the chart keeps that wording honest. The one <b>curved red line</b> is a link drawn across the chart (a second marriage, or a daughter placed with her husband). Round medallions carry initials only: no family photographs were found for this page, so nobody is given a face they may not have had. The dashed-purple family at the right is the Montedoro hypothesis household — kept on the chart, kept separate, never merged.</p>' +
+  '<p class="gt-legend"><b>How the lines read:</b> solid lines are relationships the records on this page state outright. <b>Dashed lines</b> are census-household links — the person was in the household, in the record\'s own wording, and the chart keeps that wording honest. The one <b>curved red line</b> is a link drawn across the chart (a second marriage, or a daughter placed with her husband). Round medallions carry initials only: no family photographs were found for this page, so nobody is given a face they may not have had. The dashed-purple family at the right is the Montedoro hypothesis household — kept on the chart, kept separate, never merged.' + (GT_BIG ? ' <b>Folded branches:</b> at this size, side branches start folded behind a “+ N more people” node — tap one to open that branch, or use “Expand all branches” above. Searching for a person opens whatever branch holds them.' : "") + '</p>' +
   '<h3 class="group-h">Not yet placed</h3><p class="group-note">These entries have no proven link to anyone in the chart, so they stay off it rather than be guessed onto it. Tap one to open its full record.</p>' +
   '<div class="gt-tray">' + tray + "</div></section>";
 }
 
 /* ================= interactive tree — engine ================= */
-var GT = { sel:null, view:{ k:1, tx:0, ty:0 }, anim:null, pos:{}, bb:null, edges:[], built:false };
+var GT = { sel:null, view:{ k:1, tx:0, ty:0 }, anim:null, pos:{}, bb:null, edges:[], built:false, collapsed:{}, hidden:{}, sumCount:{}, collapseInit:false };
 var GT_NW = 196, GT_NH = 104, GT_PGAP = 16, GT_CGAP = 30, GT_VGAP = 92;
-
+/* ---- scale pass: collateral-branch collapse for large trees ----
+   At or below GT_SCALE_THRESHOLD placed people the chart behaves exactly
+   as it always has. Above it, families off Mike's direct line start
+   collapsed behind a summary node ("N more people — tap to expand"), so
+   a ~190-person tree stays readable. Search, panel jumps and line focus
+   auto-expand whatever they need. See family-tree/IMPORT-SPEC.md. */
+var GT_SCALE_THRESHOLD = 80;
+var GT_PLACED_COUNT = PEOPLE.filter(function(p){ return GT_PLACED[p.id]; }).length;
+var GT_BIG = GT_PLACED_COUNT > GT_SCALE_THRESHOLD;
+function gtSubtreePeople(f){
+  var set = {}, seenFam = {};
+  (function walk(fam){
+    if (seenFam[fam.id]) return;
+    seenFam[fam.id] = true;
+    fam.children.forEach(function(c){
+      set[c[0]] = true;
+      var df = GT_DESCENT[c[0]];
+      if (df) {
+        var d = GT_FAMBYID[df];
+        d.partners.forEach(function(pid){ set[pid] = true; });
+        walk(d);
+      }
+    });
+  })(f);
+  return Object.keys(set);
+}
+function gtInitCollapse(){
+  if (GT.collapseInit) return;
+  GT.collapseInit = true;
+  GT.collapsed = {};
+  if (!GT_BIG) return;
+  var keep = gtAncestorSet("mike-goodman");
+  keep["mike-goodman"] = true;
+  Object.keys(keep).forEach(function(id){
+    (GT_SPOUSES[id] || []).forEach(function(sp){ keep[sp] = true; });
+  });
+  FAMS.forEach(function(f){
+    if (f.comp !== 0 || !f.children.length) return;
+    var onLine = f.children.some(function(c){ return keep[c[0]]; }) ||
+                 f.partners.some(function(id){ return keep[id]; });
+    if (onLine) return;
+    var hidden = gtSubtreePeople(f);
+    if (hidden.length >= 3) { GT.collapsed[f.id] = true; GT.sumCount[f.id] = hidden.length; }
+  });
+}
 function gtFamWidth(f){
   if (f._w) return f._w;
   var pw = f.partners.length * GT_NW + (f.partners.length - 1) * GT_PGAP, cw = 0;
-  f.children.forEach(function(c, i){ cw += gtBlockWidth(c[0]) + (i ? GT_CGAP : 0); });
+  if (GT.collapsed[f.id] && f.children.length) cw = GT_NW;
+  else f.children.forEach(function(c, i){ cw += gtBlockWidth(c[0]) + (i ? GT_CGAP : 0); });
   f._w = Math.max(pw, cw, GT_NW);
   return f._w;
 }
@@ -893,6 +945,11 @@ function gtPlace(f, x, y){
   var sx = x + (f._w - pw) / 2;
   f.partners.forEach(function(id, i){ GT.pos[id] = { x:sx + i * (GT_NW + GT_PGAP), y:y }; });
   if (!f.children.length) return;
+  if (GT.collapsed[f.id]) {
+    GT.pos["sum:" + f.id] = { x:x + (f._w - GT_NW) / 2, y:y + GT_NH + GT_VGAP };
+    gtSubtreePeople(f).forEach(function(id){ GT.hidden[id] = true; });
+    return;
+  }
   var cw = 0;
   f.children.forEach(function(c, i){ cw += gtBlockWidth(c[0]) + (i ? GT_CGAP : 0); });
   var cx = x + (f._w - cw) / 2, cy = y + GT_NH + GT_VGAP;
@@ -904,8 +961,10 @@ function gtPlace(f, x, y){
   });
 }
 function gtLayout(){
+  gtInitCollapse();
   GT.pos = {};
-  FAMS.forEach(function(f){ gtFamWidth(f); });
+  GT.hidden = {};
+  FAMS.forEach(function(f){ delete f._w; gtFamWidth(f); });
   var roots = FAMS.filter(function(f){
     return !Object.keys(GT_DESCENT).some(function(k){ return GT_DESCENT[k] === f.id; });
   });
@@ -989,26 +1048,41 @@ function gtBuildSVG(){
   FAMS.forEach(function(f){
     for (var i = 0; i + 1 < f.partners.length; i++) {
       var a = GT.pos[f.partners[i]], b = GT.pos[f.partners[i + 1]];
+      if (!a || !b) continue;
       var y = a.y + GT_NH / 2;
       s += '<path class="gt-edge gt-spouse" data-e="' + GT.edges.length + '" d="M' + (a.x + GT_NW) + " " + y + " L" + b.x + " " + y + '"></path>';
       GT.edges.push({ kind:"spouse", nodes:[f.partners[i], f.partners[i + 1]] });
     }
     if (!f.children.length) return;
+    if (!GT.pos[f.partners[0]]) return;
     var cp = gtCouplePoint(f), barY = cp.y + GT_VGAP * 0.46;
+    if (GT.collapsed[f.id]) {
+      var sp = GT.pos["sum:" + f.id];
+      if (sp) {
+        var sx2 = sp.x + GT_NW / 2;
+        s += '<path class="gt-edge dashed" data-e="' + GT.edges.length + '" d="M' + cp.x + " " + cp.y + " L" + cp.x + " " + barY + " L" + sx2 + " " + barY + " L" + sx2 + " " + sp.y + '"></path>';
+        GT.edges.push({ kind:"child", nodes:["sum:" + f.id].concat(f.partners) });
+      }
+      return;
+    }
     f.children.forEach(function(c){
-      var tp = GT.pos[c[0]], tx = tp.x + GT_NW / 2;
+      var tp = GT.pos[c[0]]; if (!tp) return;
+      var tx = tp.x + GT_NW / 2;
       var ox = c[1] ? GT.pos[c[1]].x + GT_NW / 2 : cp.x;
       s += '<path class="gt-edge' + (c[2] === "dashed" ? " dashed" : "") + '" data-e="' + GT.edges.length + '" d="M' + ox + " " + cp.y + " L" + ox + " " + barY + " L" + tx + " " + barY + " L" + tx + " " + tp.y + '"></path>';
       GT.edges.push({ kind:"child", nodes:[c[0]].concat(GT_PARENTS[c[0]] || []) });
     });
   });
   GT_XREF_CHILD.forEach(function(xr){
-    var f = GT_FAMBYID[xr.fam], cp = gtCouplePoint(f), tp = GT.pos[xr.child], tx = tp.x + GT_NW / 2;
+    var f = GT_FAMBYID[xr.fam], cp = gtCouplePoint(f), tp = GT.pos[xr.child];
+    if (!tp) return;
+    var tx = tp.x + GT_NW / 2;
     s += '<path class="gt-xref" data-e="' + GT.edges.length + '" d="M' + cp.x + " " + cp.y + " C " + cp.x + " " + (tp.y - 30) + ", " + tx + " " + (cp.y + 60) + ", " + tx + " " + tp.y + '"></path>';
     GT.edges.push({ kind:"child", nodes:[xr.child].concat(GT_PARENTS[xr.child] || []) });
   });
   GT_XREF_SPOUSE.forEach(function(xs){
     var a = GT.pos[xs.a], b = GT.pos[xs.b];
+    if (!a || !b) return;
     var acx = a.x + GT_NW / 2, bcx = b.x + GT_NW / 2;
     var ax, bx, ay = a.y + GT_NH / 2, by = b.y + GT_NH / 2;
     if (acx < bcx) { ax = a.x + GT_NW; bx = b.x; } else { ax = a.x; bx = b.x + GT_NW; }
@@ -1017,8 +1091,50 @@ function gtBuildSVG(){
     s += '<text class="gt-xlabel" x="' + mx + '" y="' + (my + 16) + '" text-anchor="middle">' + xs.label + "</text>";
     GT.edges.push({ kind:"spouse", nodes:[xs.a, xs.b] });
   });
-  PEOPLE.forEach(function(p){ if (GT_PLACED[p.id]) s += gtNodeSVG(p); });
+  PEOPLE.forEach(function(p){ if (GT_PLACED[p.id] && GT.pos[p.id]) s += gtNodeSVG(p); });
+  Object.keys(GT.collapsed).forEach(function(fid){
+    if (GT.collapsed[fid] && GT.pos["sum:" + fid]) s += gtSumSVG(GT_FAMBYID[fid]);
+  });
   return s;
+}
+function gtSumSVG(f){
+  var pos = GT.pos["sum:" + f.id], n = GT.sumCount[f.id] || gtSubtreePeople(f).length;
+  var h = '<g class="gt-node gt-sum" data-gt="sum:' + f.id + '" tabindex="0" focusable="true" role="button" aria-label="' + n + ' more people in this branch — activate to expand" transform="translate(' + pos.x + "," + pos.y + ')">';
+  h += '<rect width="' + GT_NW + '" height="' + GT_NH + '" rx="10"></rect>';
+  h += '<circle class="gt-med" cx="31" cy="' + (GT_NH / 2) + '" r="21"></circle>';
+  h += '<text class="gt-medtx" x="31" y="' + (GT_NH / 2) + '" dy=".36em">+</text>';
+  h += '<text class="gt-nm" x="62" y="38">' + n + " more people</text>";
+  h += '<text class="gt-sub" x="62" y="62">Branch folded — tap to expand</text>';
+  return h + "</g>";
+}
+function gtRebuild(){
+  var world = gtWorld(); if (!world) return;
+  gtLayout();
+  world.innerHTML = gtBuildSVG();
+  gtApply();
+  gtApplyLine();
+  if (GT.sel && GT.pos[GT.sel]) gtSelect(GT.sel, false);
+}
+function gtExpand(fid, centerOn){
+  if (!GT.collapsed[fid]) return;
+  delete GT.collapsed[fid];
+  gtRebuild();
+  if (centerOn) {
+    var f = GT_FAMBYID[fid];
+    if (f && GT.pos[f.partners[0]]) gtCenter(f.partners[0], null, true);
+  }
+}
+function gtEnsureVisible(id){
+  var guard = 0;
+  while (GT.hidden[id] && guard++ < 60) {
+    var target = null;
+    Object.keys(GT.collapsed).forEach(function(fid){
+      if (!target && GT.collapsed[fid] && gtSubtreePeople(GT_FAMBYID[fid]).indexOf(id) >= 0) target = fid;
+    });
+    if (!target) break;
+    delete GT.collapsed[target];
+    gtRebuild();
+  }
 }
 /* ---- view / camera ---- */
 function gtStage(){ return document.getElementById("gt-stage"); }
@@ -1124,7 +1240,13 @@ function gtShowPanel(id){
   h += gtChips("Parents", GT_PARENTS[id]);
   h += gtChips("Spouse", GT_SPOUSES[id]);
   h += gtChips("Children", GT_CHILDREN[id]);
-  h += '<div class="btn-row"><button type="button" class="btn" id="gt-full">Open the full record</button></div>';
+  var dfId = GT_DESCENT[id], branchBtn = "";
+  if (dfId && GT_FAMBYID[dfId].children.length && (GT_BIG || GT.collapsed[dfId])) {
+    branchBtn = GT.collapsed[dfId]
+      ? '<button type="button" class="btn" id="gt-branch">Expand this branch (' + (GT.sumCount[dfId] || gtSubtreePeople(GT_FAMBYID[dfId]).length) + ' people folded)</button>'
+      : '<button type="button" class="btn" id="gt-branch">Fold this branch</button>';
+  }
+  h += '<div class="btn-row"><button type="button" class="btn" id="gt-full">Open the full record</button>' + branchBtn + "</div>";
   panel.innerHTML = h;
   panel.classList.add("open");
   document.getElementById("gt-close").addEventListener("click", function(){
@@ -1134,6 +1256,16 @@ function gtShowPanel(id){
     gtHighlight({});
   });
   document.getElementById("gt-full").addEventListener("click", function(){ openPerson(id); });
+  var branchEl = document.getElementById("gt-branch");
+  if (branchEl) branchEl.addEventListener("click", function(){
+    if (GT.collapsed[dfId]) { gtExpand(dfId, false); }
+    else {
+      GT.collapsed[dfId] = true;
+      GT.sumCount[dfId] = gtSubtreePeople(GT_FAMBYID[dfId]).length;
+      gtRebuild();
+    }
+    gtShowPanel(id);
+  });
   panel.querySelectorAll("[data-jump]").forEach(function(btn){
     btn.addEventListener("click", function(){ gtFocus(btn.getAttribute("data-jump"), true); });
   });
@@ -1149,7 +1281,9 @@ function gtSelect(id, openPanel){
   if (openPanel) gtShowPanel(id);
 }
 function gtFocus(id, openPanel){
+  if (id.indexOf("sum:") === 0) { gtExpand(id.slice(4), true); return; }
   if (!GT_PLACED[id]) { openPerson(id); return; }
+  if (GT.hidden[id]) gtEnsureVisible(id);
   gtSelect(id, openPanel);
   gtCenter(id, null, true);
 }
@@ -1159,7 +1293,8 @@ function gtApplyLine(){
   var set = val === "all" ? null : {};
   if (set) (GT_LINES[val] || []).forEach(function(id){ set[id] = true; });
   document.querySelectorAll("#gt-world .gt-node").forEach(function(n){
-    n.classList.toggle("dim", !!set && !set[n.getAttribute("data-gt")]);
+    var gid = n.getAttribute("data-gt");
+    n.classList.toggle("dim", !!set && gid.indexOf("sum:") !== 0 && !set[gid]);
   });
   document.querySelectorAll("#gt-world [data-e]").forEach(function(el){
     var e = GT.edges[+el.getAttribute("data-e")], dim = false;
@@ -1247,6 +1382,12 @@ function initGraph(){
   /* controls */
   document.getElementById("gt-fit").addEventListener("click", function(){ gtFit(true); });
   document.getElementById("gt-mike").addEventListener("click", function(){ gtFocus("mike-goodman", true); });
+  var expandAllBtn = document.getElementById("gt-expandall");
+  if (expandAllBtn) expandAllBtn.addEventListener("click", function(){
+    Object.keys(GT.collapsed).forEach(function(fid){ delete GT.collapsed[fid]; });
+    gtRebuild();
+    gtFit(true);
+  });
   document.getElementById("gt-zin").addEventListener("click", function(){
     var r = stage.getBoundingClientRect();
     var cx = r.width / 2, cy = r.height / 2, k0 = GT.view.k;

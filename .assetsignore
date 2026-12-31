@@ -11,6 +11,8 @@ node_modules
 .gitignore
 docs
 AGENTS.md
+family-tree/tools
+family-tree/IMPORT-SPEC.md
 GEMINI.md
 CLAUDE.md
 .vscode
