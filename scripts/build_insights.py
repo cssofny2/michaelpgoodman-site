@@ -709,6 +709,20 @@ def page_shell(chrome: Chrome, *, path: str, title: str, meta: str, og_title: st
   <script type="application/ld+json">
 {ld}
   </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {{
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {{
+        gtag('event', 'generate_lead', {{ method: 'phone_click' }});
+      }}
+    }});
+  </script>
 </head>
 <body class="bg-ink font-body text-slate-200 antialiased">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to main content</a>

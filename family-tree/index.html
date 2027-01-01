@@ -220,6 +220,20 @@ body[data-theme="index"] .btn{color:#fff}
 footer.site{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 34px;color:var(--muted);font-size:.9rem}
 footer.site a{color:var(--ink)}
 </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {
+        gtag('event', 'generate_lead', { method: 'phone_click' });
+      }
+    });
+  </script>
 </head>
 <style>
 /* ============ 01 MIDNIGHT ARCHIVE — left sidebar rail ============ */

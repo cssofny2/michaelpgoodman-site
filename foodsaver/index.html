@@ -32,6 +32,20 @@
   .love{text-align:center;font-size:clamp(30px,7.5vw,44px);font-weight:900;margin-top:34px}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {
+        gtag('event', 'generate_lead', { method: 'phone_click' });
+      }
+    });
+  </script>
 </head>
 <body>
 <main>

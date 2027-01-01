@@ -59,3 +59,19 @@
 /ai-masterclass/*  /services/  301
 /ai-masterclasss  /services/  301
 /ai-masterclasss/  /services/  301
+
+# Legacy blog slugs still ranking in Google (301) — added 2027-01-01
+/blog/local-ai-cloud-gpu  /blog/local-ai-cloud-gpu-subscriptions-guide/  301
+/blog/local-ai-cloud-gpu/  /blog/local-ai-cloud-gpu-subscriptions-guide/  301
+/blog/ai-agent-comparison  /blog/ai-agent-comparison-and-custom-agent-builder/  301
+/blog/ai-agent-comparison/  /blog/ai-agent-comparison-and-custom-agent-builder/  301
+/blog/ai-transformation-advisor  /blog/ai-transformation-advisor-vs-fractional-cto/  301
+/blog/ai-transformation-advisor/  /blog/ai-transformation-advisor-vs-fractional-cto/  301
+/blog/vmware-alternatives  /blog/vmware-alternatives-hyper-v-vs-proxmox/  301
+/blog/vmware-alternatives/  /blog/vmware-alternatives-hyper-v-vs-proxmox/  301
+/blog/early-entrepreneurial-lessons  /about/early-entrepreneurial-lessons/  301
+/blog/early-entrepreneurial-lessons/  /about/early-entrepreneurial-lessons/  301
+
+# iOS touch icon legacy root paths (301) — added 2027-01-01
+/apple-touch-icon.png  /assets/img/apple-touch-icon.png  301
+/apple-touch-icon-precomposed.png  /assets/img/apple-touch-icon.png  301
