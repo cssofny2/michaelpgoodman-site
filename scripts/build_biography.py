@@ -659,6 +659,20 @@ def render() -> str:
   {STYLE}
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="{SITE}/blog/feed.xml">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {{
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {{
+        gtag('event', 'generate_lead', {{ method: 'phone_click' }});
+      }}
+    }});
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>

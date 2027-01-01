@@ -426,6 +426,20 @@
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=mpg-circle-1"><link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico?v=mpg-circle-1"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=mpg-circle-1"><link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=mpg-circle-1">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="https://michaelpgoodman.com/blog/feed.xml">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {
+        gtag('event', 'generate_lead', { method: 'phone_click' });
+      }
+    });
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>

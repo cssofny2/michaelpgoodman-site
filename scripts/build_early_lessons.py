@@ -25,12 +25,12 @@ WEBSITE = f"{SITE}/#website"
 PUBLISHED = "2026-10-20"
 HEADSHOT_ALT = "Headshot of Michael P. Goodman in a dark suit jacket and white dress shirt against a gray background"
 
-TITLE = "Early Entrepreneurial Lessons | Michael P. Goodman"
+TITLE = "Early Entrepreneurial Lessons From Two Teen Businesses | Michael P. Goodman"
 OG_TITLE = "My First Two Businesses Taught Me More Than College Ever Could | Michael P. Goodman"
 HEADLINE = "My First Two Businesses Taught Me More Than College Ever Could"
 DESC = (
-    "Michael P. Goodman shares lessons from launching his first businesses, including a failed Unix hosting "
-    "venture at age 15 and founding Infco Systems at age 18\u2026"
+    "Lessons from a failed Unix hosting venture at 15 and founding Infco Systems at 18: build the audience "
+    "before the product, and other rules Michael P. Goodman still runs on."
 )
 LEDE = "Long before I was managing servers, building AI systems, or designing infrastructure, I was a teenager convinced that technology could become a business."
 
@@ -311,6 +311,20 @@ def render():
   {STYLE}
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Michael P. Goodman: AI Strategy and Infrastructure" href="{SITE}/blog/feed.xml">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTE3MVDTJE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-ZTE3MVDTJE');
+    document.addEventListener('click', function (event) {{
+      var link = event.target.closest('a[href^="tel:"]');
+      if (link) {{
+        gtag('event', 'generate_lead', {{ method: 'phone_click' }});
+      }}
+    }});
+  </script>
 </head>
 <body>
 """
